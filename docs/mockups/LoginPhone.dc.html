@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 48px 20px 32px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px">Сборка Цен</span>
+    <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.15; font-variant-numeric: tabular-nums">160 240 ₽<br>вместо 180 720 ₽</span>
+    <p style="margin: 0; font-size: 16px; color: #5B6470">Сколько стоит ваша сборка ПК, если брать часть деталей новыми в магазинах, а часть б/у на Авито. Следим за ценами и пишем, когда подешевело.</p>
+  </div>
+
+  <div style="display: flex; gap: 4px; padding: 4px; background: #E8EBEE; border-radius: 8px" role="tablist" aria-label="Вход или регистрация">
+    <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: #FFFFFF; font: 600 15px Onest, sans-serif; color: #1B1F24">Вход</button>
+    <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; font: 600 15px Onest, sans-serif; color: #1B1F24">Регистрация</button>
+  </div>
+
+  <form style="display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="l-email" style="font-size: 14px; font-weight: 600">Почта</label>
+      <input id="l-email" type="email" value="email@example.ru" autocomplete="email" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24; background: #FFFFFF">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="l-pass" style="font-size: 14px; font-weight: 600">Пароль</label>
+      <input id="l-pass" type="password" value="••••••••" autocomplete="current-password" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #B42A20; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24; background: #FFFFFF">
+      <span style="font-size: 13px; color: #B42A20">Почта или пароль не подходят. Проверьте раскладку или восстановите пароль.</span>
+    </div>
+    <button type="submit" style="height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Войти</button>
+    <a href="#" style="font-size: 15px; font-weight: 600; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center">Забыли пароль?</a>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

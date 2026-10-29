@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход, десктоп</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F3}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; justify-content: center">
+  <div style="flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 20px">
+    <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px">Сборка Цен</span>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 16px; color: #5B6470">Игровая сборка, всё новое</span>
+      <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 28px; color: #5B6470; font-variant-numeric: tabular-nums"><s>180 720 ₽</s></span>
+      <span style="font-size: 16px; color: #5B6470; margin-top: 8px">Процессор и видеокарта б/у, остальное в магазинах</span>
+      <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 56px; line-height: 1.05; font-variant-numeric: tabular-nums">160 240 ₽</span>
+    </div>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 52ch">Соберите ПК из моделей каталога. Мы следим за ценами в магазинах и на Авито в Москве, проверяем совместимость и пишем на сайт и в Telegram, когда сборка подешевела.</p>
+  </div>
+
+  <section aria-label="Вход" style="flex: 0 1 420px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+    <div role="tablist" aria-label="Вход или регистрация" style="display: flex; gap: 4px; padding: 4px; background: #E8EBEE; border-radius: 8px">
+      <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; font: 600 15px Onest, sans-serif; color: #1B1F24">Вход</button>
+      <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: #FFFFFF; font: 600 15px Onest, sans-serif; color: #1B1F24">Регистрация</button>
+    </div>
+    <form style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="r-email" style="font-size: 14px; font-weight: 600">Почта</label>
+        <input id="r-email" type="email" autocomplete="email" placeholder="name@example.ru" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="r-pass" style="font-size: 14px; font-weight: 600">Пароль</label>
+        <input id="r-pass" type="password" autocomplete="new-password" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif">
+        <span style="font-size: 13px; color: #5B6470">Не короче 10 символов.</span>
+      </div>
+      <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; margin: 0">Согласен с <a href="#">правилами сервиса</a></label>
+      <a href="Builds.dc.html" style="height: 48px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Создать аккаунт</a>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

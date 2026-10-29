@@ -1,0 +1,48 @@
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Данные и бэкапы
+*.sqlite3
+*.dump
+backups/
+pgdata/
+
+# IDE и ОС
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Syncthing (папка репо не должна синхронизироваться, но на всякий случай)
+.stfolder
+.stversions
+
+# Логи, временные файлы, ключи
+*.log
+*.tmp
+*.key
+*.pem

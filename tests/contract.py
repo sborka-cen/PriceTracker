@@ -98,7 +98,6 @@ try:
     put(sp,dict(model_id=mid))
     with conn() as db:
         db.execute("insert into notification_rule(user_id,scope,kind,threshold_rub,to_telegram) values(%s,'default','build_cheaper',1,false)",(me['id'],))
-        db.execute("update price_origin p set origin='магазин' from shop_offer o where p.offer_id=o.id and o.model_id=%s",(mid,))
     s=post(sp+'/searches',dict(url='https://www.avito.ru/moskva?q=ryzen',label='Ryzen'),status=201)
     get(sp+'/searches');sr='/slot-searches/'+str(s['id']);patch(sr,dict(label='AM5'));assert post('/avito/refresh-plan',dict(build_id=build['id']))['to_open']
     ads=[dict(id=str(90001+i),url='https://www.avito.ru/moskva/test_'+str(90001+i),title=cpu['name']+' б/у',price=10000+i*2000,condition='used',is_shop=False) for i in range(3)]
@@ -121,6 +120,15 @@ try:
     assert get(mp+'/listings')['total']==3 and get(search_path)['total']==3
     lid=r['new'][0]['listing']['id'];lp='/listings/'+str(lid)
     assert len(get(lp)['history']) == 1
+    assert not get('/notifications')['items']
+    put(sp, {'source': 'used'})
+    temporary_price = {**payload, 'ads': [{**ads[0], 'price': 11000}, *ads[1:]]}
+    lower_median = {**payload, 'ads': [ads[0], {**ads[1], 'price': 10500}, ads[2]]}
+    post('/listings/sync', {'searches': [temporary_price, lower_median]})
+    assert [entry['price'] for entry in get(lp)['history']] == [10000]
+    assert get(bp+'/summary')['total_best'] == 10500
+    assert get(bp+'/summary')['contains_example_prices']
+    assert any(event['kind'] == 'build_cheaper' and '1500' in event['text'] for event in get('/notifications')['items'])
     first_change = {**payload, 'ads': [{**ads[0], 'price': 11000}, *ads[1:]]}
     last_change = {**payload, 'ads': [{**ads[0], 'price': 11500}, *ads[1:]]}
     post('/listings/sync', {'searches': [first_change, last_change]})

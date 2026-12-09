@@ -114,6 +114,7 @@ def attach(api,U,DB):
         lock_search_owner(db, uid)
         if db.execute("select count(*) n from sync_batch where user_id=%s and received_at>now()-interval '1 minute'",(uid,)).fetchone()['n']>=6:raise HTTPException(429,'До шести обновлений в минуту')
         report={k:[] for k in ['cheaper','pricier','unchanged','new','reserved','not_found','rejected']};changed=set();received=0;accepted=0
+        observations = {}
         for p in packets:
             view=scan(db,p);report['rejected']+=view['rejected'];received+=len(p['ads'])
             pages=p.get('pages', [1])
@@ -134,11 +135,11 @@ def attach(api,U,DB):
                 r=db.execute("""insert into listing(avito_id,url,city_id,model_id,title,snippet,place,condition,seller_name,is_shop,reserved,price) values(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                 on conflict(avito_id) do update set price=excluded.price,last_seen_at=now(),title=excluded.title,model_id=case when %s then excluded.model_id else coalesce(excluded.model_id,listing.model_id) end,reserved=excluded.reserved,status='active',condition=case when excluded.condition='unknown' then listing.condition else excluded.condition end,is_shop=coalesce(excluded.is_shop,listing.is_shop) returning *""",(id,a['url'],city,mid,a['title'],a.get('snippet'),a.get('place'),condition,seller.get('name'),shop,a.get('reserved',False),a['price'],str(id) in overrides)).fetchone()
                 lid=r['id'];seen.add(lid);accepted+=1
-                if old is None or old['price'] != r['price'] or old['reserved'] != r['reserved']:
-                    db.execute('''insert into listing_observation(listing_id,price,reserved,search_id,user_id)
-                        values(%s,%s,%s,%s,%s) on conflict(listing_id,observed_at) do update
-                        set price=excluded.price,reserved=excluded.reserved,search_id=excluded.search_id''',
-                        (lid,r['price'],r['reserved'],sid,uid))
+                previous = (old['price'], old['reserved']) if old else None
+                current = (r['price'], r['reserved'])
+                if previous != current:
+                    initial = observations[lid][0] if lid in observations else previous
+                    observations[lid] = (initial, current, sid)
                 db.execute('insert into listing_in_search(search_id,listing_id) values(%s,%s) on conflict(search_id,listing_id) do update set last_seen_at=now()',(sid,lid))
                 prev=old['price'] if old else None;group='new' if old is None else 'cheaper' if r['price']<prev else 'pricier' if r['price']>prev else 'unchanged'
                 entry=dict(listing=r,old_price=prev,new_price=r['price']);report[group].append(entry)
@@ -148,6 +149,12 @@ def attach(api,U,DB):
                 row=db.execute('select * from listing where id=%s',(missing,)).fetchone()
                 report['not_found'].append(dict(listing=row,old_price=row['price'],new_price=None))
             db.execute('update app_user set userscript_version=%s,userscript_seen_at=now() where id=%s',(str(p.get('version','0.1.0'))[:40],uid))
+        for lid, (initial, current, search_id) in observations.items():
+            if initial != current:
+                db.execute('''insert into listing_observation(listing_id,price,reserved,search_id,user_id)
+                    values(%s,%s,%s,%s,%s) on conflict(listing_id,observed_at) do update
+                    set price=excluded.price,reserved=excluded.reserved,search_id=excluded.search_id''',
+                    (lid, *current, search_id, uid))
         for mid in sorted(changed-{None}):refresh_model(db,mid)
         report.update(build_before=before,build_after=build(db,uid,bid)['total_best'] if bid else None)
         batch=db.execute('insert into sync_batch(user_id,kind,ads_received,ads_accepted,ads_rejected,build_id,report) values(%s,%s,%s,%s,%s,%s,%s) returning id',(uid,kind,received,accepted,len(report['rejected']),bid,Jsonb(jsonable_encoder(report)))).fetchone()['id']

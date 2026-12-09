@@ -184,7 +184,7 @@ def summary(bid:int,uid=U,db=DB):return build(db,uid,bid)
 @api.get('/builds/{bid}/history')
 def history(bid:int,days:int=30,uid=U,db=DB):
     owner(db,uid,bid);days=max(1,min(365,days))
-    return dict(points=db.execute('select * from build_daily where build_id=%s and day>=current_date-%s order by day',(bid,days)).fetchall(),events=db.execute('select at,label as text,delta from price_event where build_id=%s and at::date>=current_date-%s order by at desc',(bid,days)).fetchall())
+    return dict(points=db.execute('select build_id,day,total_new,total_best from build_daily where build_id=%s and day>=current_date-%s order by day',(bid,days)).fetchall(),events=db.execute('select at,label as text,delta from price_event where build_id=%s and at::date>=current_date-%s order by at desc',(bid,days)).fetchall())
 @api.get('/models')
 def catalog(slot:str='',q:str='',build_id:int|None=None,limit:int=100,offset:int=0,uid=U,db=DB):
     existing={}

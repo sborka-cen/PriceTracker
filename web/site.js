@@ -11,6 +11,8 @@ async function showPhoto(target, model, large=false) {
     if (!entry || !target.isConnected) return;
     const image=document.createElement('img');
     image.className=large?'product-photo product-photo-large':'product-photo';
+    image.width=image.height=large?150:72;
+    image.style.objectFit='contain';
     image.alt='';
     image.loading='lazy';
     image.onerror=()=>image.remove();

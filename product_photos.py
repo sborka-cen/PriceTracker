@@ -15,7 +15,7 @@ from database import ROOT, conn
 FOLDER = ROOT / 'web' / 'photos'
 INDEX = FOLDER / 'index.json'
 DIRECT = {
-    'NVIDIA RTX PRO 6000 Blackwell Workstation Edition': 'https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/nvidia-geforce-rtx-pro-6000-bm-l580-d.jpg',
+    'NVIDIA RTX PRO 6000 Blackwell Workstation Edition': 'https://d2vfia6k6wrouk.cloudfront.net/productimages/ae184391-1330-4ab8-bc60-b2a401150855/images/nvidia-rtx-pro-6000-blackwell-workstation-edition-3qtr-top-left.png',
     'Thermalright Phantom Spirit 120 SE': 'https://www.thermalright.com/wp-content/uploads/2026/08/phantom-spirit-120-se.png',
 }
 

@@ -102,14 +102,56 @@ async function period(days){const h=await api('builds/'+bid+'/history?days='+day
 for(const t of $$('button').filter(n=>/дней/.test(n.textContent))){t.setAttribute('aria-selected',String(parseInt(t.textContent)===days));act(t,()=>period(parseInt(t.textContent)))}
 let first=h.points[0],last=h.points.at(-1);repl('170 100 → 160 240 ₽',rub(first?.total_best)+' → '+rub(last?.total_best));for(const n of $$('span'))if(!n.children.length&&/^(Всё новое:|Лучшее сочетание:|За \d+ дней|−9 860 ₽)/.test(n.textContent)){if(n.textContent.startsWith('Всё новое:'))txt(n,'Всё новое: '+rub(first?.total_new)+' → '+rub(last?.total_new));else if(n.textContent.startsWith('Лучшее сочетание:'))txt(n,'Лучшее сочетание: '+rub(first?.total_best)+' → '+rub(last?.total_best));else if(n.textContent.startsWith('За '))txt(n,'Период: '+days+' дней');else txt(n,first?.total_best!=null&&last?.total_best!=null?rub(last.total_best-first.total_best):'Нет полной цены') }}
 await period(30);nav()}
-async function summaryView(){const b=await api('builds/'+bid);repl('Игровая 2026',b.name);repl('160 240 ₽',rub(b.total_best));const strip=$('x-dc>div');for(const sp of $$('span,b,strong',strip)){if(sp.children.length)continue;let t=sp.textContent.trim();if(t.includes('20 480'))txt(sp,'Экономия '+rub(b.savings));else if(t==='180 720 ₽')txt(sp,rub(b.total_new));else if(t.includes('76 740')||t.includes('83 500')){const k=t.includes('76 740')?'new':'used';txt(sp,rub(b.lines.filter(x=>x.chosen===k).reduce((a,x)=>a+(x.price||0),0)))}else if(/^(Новое,|Б\/у,)/.test(t)){const k=t.startsWith('Новое')?'new':'used';txt(sp,(k==='new'?'Новое':'Б/у')+', '+b.lines.filter(x=>x.chosen===k).length+' деталей')}else if(t.includes('154 мм')||t.includes('кулер до')||t.includes('запас 6')||t.includes('850 Вт')||t.includes('AM5, DDR5'))txt(sp,b.compat_issues.map(x=>x.text).join('; ')||'Нет известных конфликтов')}
-const cmp=findText('h2','Совместимость');if(cmp){let par=cmp.parentElement;par.replaceChildren(cmp,...(b.compat_issues.length?b.compat_issues.map(x=>el('p',x.text)):[el('p','Нет известных конфликтов')]))}
-if (b.contains_example_prices) {
-    const note = el('p', examplePriceNote);
-    note.className = 'price-note';
-    strip.prepend(note);
+async function summaryView() {
+    const build = await api('builds/' + bid);
+    const amounts = {};
+    for (const [source, label] of [['new', 'Новое'], ['used', 'Б/у']]) {
+        const lines = build.lines.filter(line => line.chosen === source);
+        amounts[source] = lines.some(line => line.price == null) ? null : lines.reduce((sum, line) => sum + line.price, 0);
+        txt($('[data-summary=' + source + '-label]'), label + ' · позиций: ' + lines.length);
+        txt($('[data-summary=' + source + ']'), rub(amounts[source]));
+    }
+    const bar = $('[data-summary=share]');
+    if (!build.total_best || amounts.new == null || amounts.used == null) bar.remove();
+    else {
+        for (const [index, source] of ['new', 'used'].entries()) {
+            bar.children[index].style.width = (100 * amounts[source] / build.total_best) + '%';
+        }
+        bar.setAttribute('aria-label', 'Новое ' + rub(amounts.new) + ', б/у ' + rub(amounts.used));
+    }
+    txt($('[data-summary=name]'), build.name);
+    txt($('[data-summary=best]'), rub(build.total_best));
+    txt($('[data-summary=all-new]'), rub(build.total_new));
+    const savings = $('[data-summary=savings]');
+    if (build.savings > 0) txt(savings, 'Экономия ' + rub(build.savings) + ' · ' + build.savings_pct + '%');
+    else savings.remove();
+    const freshness = [];
+    if (build.oldest_data_at) freshness.push('Самая ранняя цена от ' + date(build.oldest_data_at));
+    if (build.contains_example_prices) freshness.push(examplePriceNote);
+    txt($('[data-summary=freshness]'), freshness.join(' · '));
+    const compatibility = $('section[aria-label="Совместимость"]');
+    compatibility.replaceChildren($('h2', compatibility));
+    if (!build.compat_issues.length) {
+        compatibility.append(el('span', build.filled_slots ? 'Нет известных конфликтов' : 'Выберите детали для проверки'));
+    }
+    for (const issue of build.compat_issues) {
+        const part = build.slots.find(item => item.slot === issue.slots[0]);
+        const line = el('p', issue.text + ' ');
+        if (part) {
+            const edit = el('a', 'Подобрать замену');
+            edit.href = link('PickDesk', {slot: part.slot, model: part.model_id});
+            line.append(edit);
+        }
+        compatibility.append(line);
+    }
+    const root = $('x-dc');
+    bind(root, {parts: build.lines.map(line => ({
+        model: line.model_name, src: line.chosen ? line.where : 'Нет источника', price: rub(line.price),
+        srcStyle: 'color:var(--' + (line.chosen === 'used' ? 'used' : line.chosen === 'new' ? 'new' : 'muted-foreground') + ')',
+    }))});
+    act(findText('button', 'Скопировать смету'), () => copy(build.estimate_text));
+    nav();
 }
-act(findText('button','Скопировать смету'),()=>copy(b.estimate_text));bind($('x-dc'),{parts:b.lines.map(x=>({model:x.model_name,src:x.where,price:rub(x.price)})),checks:b.compat_issues.map(x=>x.text)});nav()}
 async function savedSearches(){const rows=await api('builds/'+bid+'/slots/'+slot+'/searches'),b=await api('builds/'+bid);const m=b.slots.find(s=>s.slot===slot)?.model;txt($('h1'),m?.name||names[slot]);txt($('h1').previousElementSibling,b.name+' · '+names[slot]);bind($('x-dc'),{searches:rows.map(r=>({...r,name:r.label,badge:r.is_fresh?'из базы':'обновить',fresh:'Обновление: '+date(r.last_synced_at),ads:'Открыть объявления',box:'display:flex;flex-direction:column;gap:var(--space-8);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-16)',badgeStyle:chip+'background:var(--muted)'}))});
 for(const a of $$('[data-key]')){const r=rows.find(x=>x.id===+a.dataset.key);a.href=link('Ads',{search:r.search_id});const bar=el('div');bar.className='row-actions';a.after(bar);btn(bar,'Переименовать',()=>fieldDialog('Переименовать',[['label','Название',r.label]],async d=>{await api('slot-searches/'+r.id,'PATCH',d);location.reload()}));btn(bar,'Удалить',async()=>{if(confirm('Удалить поиск?')){await api('slot-searches/'+r.id,'DELETE');location.reload()}})}
 let input=$('input');txt(input.nextElementSibling,'Ещё можно добавить: '+Math.max(0,5-rows.length));const save=async()=>{await api('builds/'+bid+'/slots/'+slot+'/searches','POST',{url:input.value,label:new URL(input.value).searchParams.get('q')||'Поиск '+names[slot]});location.reload()};btn(input.parentElement,'Сохранить поиск',save);input.onkeydown=e=>{if(e.key==='Enter')save().catch(e=>message(e.message))};nav()}

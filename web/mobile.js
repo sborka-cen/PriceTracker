@@ -1,6 +1,22 @@
-async function mobileDetail(){const m=await api('models/'+mid),b=bid?await api('builds/'+bid):null;bind($('x-dc'),{isPrices:true,isPricesStr:'true',isAdsStr:'false'});txt($('h1'),m.name);showPhoto($('h1'),m,true);$('h1').after(el('small',describeModel(m)));txt($('h1').previousElementSibling,b?.name||names[m.slot]);repl('64 990 ₽',rub(m.price_from));repl('52 000 ₽',rub(m.used_median));repl('27 частников, 2 ч назад',m.used.count+' частных объявлений');repl('Регард, 40 мин назад',m.best_new?m.best_new.shop+' · '+date(m.best_new.updated_at)+' · '+m.best_new.origin:'Нет предложения');
-let shop=findText('a','Регард');if(shop){let row=shop.parentElement.parentElement,parent=row.parentElement,original=row.cloneNode(true);parent.replaceChildren();for(const o of m.offers){let r=original.cloneNode(true);txt($('a',r),o.shop);$('a',r).href=o.url;txt($('a',r).nextElementSibling,(o.in_stock?'В наличии':'Наличие уточняется')+' · '+date(o.updated_at));txt(r.lastElementChild,rub(o.price));parent.append(r)}}
-graph($('x-dc'),await api('models/'+mid+'/history?days=30'),['new_min','used_median']);act(findText('button','Объявления'),()=>go('Ads'));act(findText('button','Сообщить, когда дешевле'),()=>fieldDialog('Создать уведомление',[['price','Целевая цена, ₽',m.price_from,'number']],async d=>{if(+d.price<1)throw Error('Введите цену');await api('rules','POST',{scope:'model',kind:'target_reached',model_id:mid,target_price:+d.price});message('Уведомление включено')}));nav()}
+async function mobileDetail() {
+    const model = await detailHeader();
+    const offers = $('[data-offers]');
+    const proto = offers.firstElementChild.cloneNode(true);
+    offers.replaceChildren();
+    for (const offer of model.offers) {
+        const row = proto.cloneNode(true);
+        const shop = $('a', row);
+        txt(shop, offer.shop);
+        shop.href = offer.url;
+        const stock = offer.in_stock === true ? 'В наличии' : offer.in_stock === false ? 'Нет в наличии' : 'Наличие уточняется';
+        txt(shop.nextElementSibling, [stock, offer.origin, date(offer.updated_at)].join(' · '));
+        txt(row.lastElementChild, rub(offer.price));
+        offers.append(row);
+    }
+    if (!model.offers.length) empty(offers, 'Нет предложений магазинов');
+    modelHistory($('svg[role=img]').parentElement, await api('models/' + mid + '/history?days=30'));
+    nav();
+}
 async function mobileSearch(){const list=await api('builds/'+bid+'/slots/'+slot+'/searches'),b=await api('builds/'+bid);bind($('x-dc'),{isList:true,searches:list.map(r=>({...r,name:r.label,fresh:date(r.last_synced_at),ads:'Открыть объявления'}))});repl('Игровая 2026, видеокарта',b.name+' · '+names[slot]);for(const n of $$('[data-key]')){const r=list.find(x=>x.id===+n.dataset.key);$('a',n).href=link('Ads',{search:r.search_id});act($('button',n),()=>fieldDialog('Изменить поиск',[['label','Название',r.label],['remove','Удалить поиск',false,'checkbox']],async d=>{await api('slot-searches/'+r.id,d.remove?'DELETE':'PATCH',d.remove?undefined:{label:d.label});location.reload()}))}
 const inp=$('#new-search');txt(inp.nextElementSibling,'Свободных поисков: '+(5-list.length));btn(inp.parentElement,'Сохранить поиск',async()=>{await api('builds/'+bid+'/slots/'+slot+'/searches','POST',{url:inp.value,label:new URL(inp.value).searchParams.get('q')||names[slot]});location.reload()});act(findText('button','Обновить с Авито'),()=>go('Avito'));act(findText('button','Вставить из скрипта'),()=>go('Avito',{paste:1}));nav()}
 async function mobileSettings(){for(const [a,b] of [['s-pages','sd-pages'],['s-drop','sd-drop'],['s-below','sd-below']])$('#'+a).id=b;

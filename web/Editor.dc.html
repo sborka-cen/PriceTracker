@@ -6,6 +6,7 @@
 <title>Редактор сборки</title>
 
 <link href="/assets/design-tokens.css" rel="stylesheet"/>
+<link href="/assets/part-card.css" rel="stylesheet"/>
 
 
 <style>
@@ -44,34 +45,39 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
 <a href="#" style="margin-left: auto; color: var(--down); font-weight: 600">История</a>
 </div>
 <template as="s" data-as="s" data-loop="slots" hint-placeholder-count="8" list="{{slots}}">
-<article style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: center">
-<div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.slot}}</span>
-<a href="Model.dc.html" style="font-size: var(--text-model); font-weight: 600; color: var(--foreground); text-decoration: none">{{s.model}}</a>
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.spec}}</span>
-<template data-if="s.warn" hint-placeholder-val="{{false}}" value="{{s.warn}}">
-<span style="align-self: flex-start; margin-top: var(--space-4); padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--used-soft); color: var(--used); font-size: var(--text-small); font-weight: 600">{{s.warn}}</span>
+<article class="part-card" data-slot="{{s.key}}">
+<template data-if="s.filled" hint-placeholder-val="{{true}}" value="{{s.filled}}">
+<div class="part-top">
+<div class="part-photo"><span>Нет фото</span></div>
+<div class="part-info"><span class="part-type">{{s.slot}}</span><h2><a href="{{s.href}}">{{s.model}}</a></h2>
+<div class="part-spec">{{s.spec}}</div>
+</div>
+<div class="part-prices">
+<div data-price="new"><span>Новое{{s.newChoice}}</span><strong>{{s.newPrice}}</strong><small>{{s.newNote}}</small></div>
+<div data-price="used"><span>Б/у{{s.usedChoice}}</span><strong>{{s.usedPrice}}</strong><small>{{s.usedNote}}</small></div>
+</div>
+</div>
+<p class="part-warning" data-warning="">{{s.warn}}</p>
+<div class="part-tools">
+<a class="part-secondary" data-replace="" href="{{s.pick}}">Заменить</a>
+<button class="part-secondary" data-remove="" type="button">Убрать</button>
+<template data-if="s.searches" value="{{s.searches}}"><a class="part-secondary" href="{{s.ads}}">Поиски Авито</a></template>
+</div>
+<div aria-label="Источник цены" class="part-actions" role="group">
+<button aria-pressed="{{s.isNew}}" class="control" data-source="new" type="button">Новое</button>
+<button aria-pressed="{{s.isUsed}}" class="control" data-source="used" type="button">Б/у</button>
+<button aria-pressed="{{s.isAuto}}" class="control" data-source="auto" type="button">Авто</button>
+</div>
 </template>
-</div>
-<div style="{{s.newBox}}">
-<span style="font-size: var(--text-small); color: var(--new); font-weight: 600">{{s.newLabel}}</span>
-<span style="font-size: var(--text-model); font-weight: 600; font-variant-numeric: tabular-nums">{{s.newPrice}}</span>
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.newNote}}</span>
-</div>
-<div style="{{s.usedBox}}">
-<span style="font-size: var(--text-small); color: var(--used); font-weight: 600">{{s.usedLabel}}</span>
-<span style="font-size: var(--text-model); font-weight: 600; font-variant-numeric: tabular-nums">{{s.usedPrice}}</span>
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.usedNote}}</span>
-<template data-if="s.searches" hint-placeholder-val="{{false}}" value="{{s.searches}}">
-<a href="Ads.dc.html" style="font-size: var(--text-small); font-weight: 600">{{s.searches}}</a>
+<template data-if="s.empty" value="{{s.empty}}">
+<div class="part-empty"><h2>{{s.slot}}</h2><a class="control" data-pick="" href="{{s.pick}}">Выбрать</a></div>
 </template>
-</div>
 </article>
 </template>
 </section>
 <aside aria-label="Итог сборки" style="flex: 1 1 300px; max-width: 360px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-20)">
 <div style="display: flex; flex-direction: column; gap: var(--space-8)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+<span data-total-label="" style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
 <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total-large); line-height: 1.1; font-variant-numeric: tabular-nums">160 240 ₽</span>
 <span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums">экономия 20 480 ₽, 11%</span>
 </div>

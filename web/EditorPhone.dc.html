@@ -6,6 +6,7 @@
 <title>Редактор сборки, телефон</title>
 
 <link href="/assets/design-tokens.css" rel="stylesheet"/>
+<link href="/assets/part-card.css" rel="stylesheet"/>
 
 
 <style>
@@ -29,26 +30,40 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
 <span><b>−2 400 ₽ со вчера:</b> видеокарта в Регарде</span>
 </div>
 <template as="s" data-as="s" data-loop="slots" hint-placeholder-count="8" list="{{slots}}">
-<a href="DetailPhone.dc.html" style="display: flex; flex-direction: column; gap: var(--space-8); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.slot}}</span>
-<span style="{{s.badgeStyle}}">{{s.badge}}</span>
+<article class="part-card" data-slot="{{s.key}}">
+<template data-if="s.filled" hint-placeholder-val="{{true}}" value="{{s.filled}}">
+<div class="part-top">
+<div class="part-photo"><span>Нет фото</span></div>
+<div class="part-info"><span class="part-type">{{s.slot}}</span><h2><a href="{{s.href}}">{{s.model}}</a></h2>
+<div class="part-spec">{{s.spec}}</div>
 </div>
-<span style="font-size: var(--text-body); font-weight: 600">{{s.model}}</span>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8)">
-<span style="font-size: var(--text-heading); font-weight: 600; font-variant-numeric: tabular-nums">{{s.price}}</span>
-<span style="font-size: var(--text-small); color: var(--muted-foreground); text-align: right">{{s.other}}</span>
+<div class="part-prices">
+<div data-price="new"><span>Новое{{s.newChoice}}</span><strong>{{s.newPrice}}</strong><small>{{s.newNote}}</small></div>
+<div data-price="used"><span>Б/у{{s.usedChoice}}</span><strong>{{s.usedPrice}}</strong><small>{{s.usedNote}}</small></div>
 </div>
-<template data-if="s.warn" hint-placeholder-val="{{false}}" value="{{s.warn}}">
-<span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--used-soft); color: var(--used); font-size: var(--text-small); font-weight: 600">{{s.warn}}</span>
+</div>
+<p class="part-warning" data-warning="">{{s.warn}}</p>
+<div class="part-tools">
+<a class="part-secondary" data-replace="" href="{{s.pick}}">Заменить</a>
+<button class="part-secondary" data-remove="" type="button">Убрать</button>
+<template data-if="s.searches" value="{{s.searches}}"><a class="part-secondary" href="{{s.ads}}">Поиски Авито</a></template>
+</div>
+<div aria-label="Источник цены" class="part-actions" role="group">
+<button aria-pressed="{{s.isNew}}" class="control" data-source="new" type="button">Новое</button>
+<button aria-pressed="{{s.isUsed}}" class="control" data-source="used" type="button">Б/у</button>
+<button aria-pressed="{{s.isAuto}}" class="control" data-source="auto" type="button">Авто</button>
+</div>
 </template>
-</a>
+<template data-if="s.empty" value="{{s.empty}}">
+<div class="part-empty"><h2>{{s.slot}}</h2><a class="control" data-pick="" href="{{s.pick}}">Выбрать</a></div>
+</template>
+</article>
 </template>
 </div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border)">
 <a href="SummaryPhone.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none; border-bottom: 1px solid var(--muted)">
 <div style="display: flex; flex-direction: column; gap: var(--space-4)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+<span data-total-label="" style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
 <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums; line-height: 1.1">160 240 ₽</span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-4)">

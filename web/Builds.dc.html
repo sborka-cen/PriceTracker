@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Мои сборки</title>
+
+
+
+<style>
+body{margin:0;background:#F2F4F3}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="Builds">
+<x-dc>
+
+<div style="min-height: 980px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+<nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #D9DEE3; background: #FFFFFF">
+<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 18px; padding: 0 12px 20px">Сборка Цен</span>
+<a href="#" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 6px; background: #E8EBEE; color: #1B1F24; text-decoration: none; font-weight: 600"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M9 9h6v6H9z"></path></svg>Сборки</a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #1B1F24; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Импорт объявлений</a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="9"></circle></svg>Настройки</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1200px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">Мои сборки</h1>
+<span style="font-size: 15px; color: #5B6470">3 сборки. Суммы пересчитываются при каждом обновлении цен.</span>
+</div>
+<button style="height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="18"><path d="M12 5v14M5 12h14"></path></svg>Создать сборку</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template as="b" data-as="b" data-loop="builds" hint-placeholder-count="3" list="{{builds}}">
+<article style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<a href="Editor.dc.html" style="font-size: 19px; font-weight: 600; color: #1B1F24; text-decoration: none">{{b.name}}</a>
+<span style="font-size: 14px; color: #5B6470">{{b.note}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+<span style="padding: 3px 10px; border-radius: 999px; background: #E8EBEE; color: #1B1F24; font-size: 13px; font-weight: 600">{{b.filled}}</span>
+<span style="{{b.compatStyle}}">{{b.compat}}</span>
+</div>
+</div>
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5B6470">Всё новое</span>
+<span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{b.allNew}}</span>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5B6470">Лучшее сочетание</span>
+<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums">{{b.best}}</span>
+<span style="font-size: 14px; color: #0B7A52; font-weight: 600; font-variant-numeric: tabular-nums">{{b.save}}</span>
+</div>
+<div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5B6470">За 7 дней</span>
+<span style="{{b.trendStyle}}">{{b.trend}}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Дублировать сборку {{b.name}}" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M4 16V5a1 1 0 0 1 1-1h11"></path></svg></button>
+<button aria-label="Ещё действия: {{b.name}}" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+</div>
+</article>
+</template>
+</div>
+<section aria-label="Дублировать сборку" style="align-self: flex-start; width: 100%; max-width: 520px; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 20px">Дублировать «Офис 60k»</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="dup-name" style="font-size: 14px; font-weight: 600">Название копии</label>
+<input id="dup-name" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 15px Onest, sans-serif; color: #1B1F24" value="Для клиента: Иван"/>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="dup-budget" style="font-size: 14px; font-weight: 600">Бюджет клиента, ₽</label>
+<input id="dup-budget" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 15px Onest, sans-serif; color: #1B1F24; font-variant-numeric: tabular-nums" value="70 000"/>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">Что скопировать</legend>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input checked="checked" style="width: 20px; height: 20px" type="checkbox"/>Модели и выбранные источники</label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input checked="checked" style="width: 20px; height: 20px" type="checkbox"/>Сохранённые поиски Авито</label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input style="width: 20px; height: 20px" type="checkbox"/>Правила уведомлений</label>
+</fieldset>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif">Отмена</button>
+<button style="height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Создать копию</button>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+
+</body>
+</html>

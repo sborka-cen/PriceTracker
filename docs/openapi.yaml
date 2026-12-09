@@ -809,7 +809,7 @@ components:
         telegram:
           type: [object, 'null']
           properties:
-            username: { type: string, example: '@username' }
+            username: { type: string, example: '@gordeev' }
             linked_at: { type: string, format: date-time }
         avito_pages_per_search: { type: integer, minimum: 1, maximum: 10, default: 3 }
         quiet_hours:
@@ -1059,7 +1059,7 @@ components:
       description: Объявление в JSON от userscript (SCREENS.md, формат v0.2)
       required: [id, url, title, price]
       properties:
-        id: { type: string, example: '1000000001' }
+        id: { type: string, example: '8303561201' }
         url: { type: string, format: uri }
         city: { type: [string, 'null'], example: moskva }
         title: { type: string }
@@ -1109,14 +1109,14 @@ components:
         stoppedBecause: pages_limit
         copiedAt: '2026-10-28T12:00:00Z'
         ads:
-          - id: '1000000001'
-            url: 'https://www.avito.ru/moskva/tovary_dlya_kompyutera/msi_geforce_rtx_5070_1000000001'
+          - id: '8303561201'
+            url: 'https://www.avito.ru/moskva/tovary_dlya_kompyutera/msi_geforce_rtx_5070_8303561201'
             city: moskva
             title: Msi geforce rtx 5070 gaming trio
             price: 78990
-            place: 'Москва, ул. Примерная, 1'
+            place: 'Москва, Багратионовский проезд, 7к3'
             snippet: 'Новая Оригинальная…'
-            seller: { name: 'ПримерТех', rating: 4.8, reviews: 245, logo: true, storefront: true }
+            seller: { name: 'IVAM | Выгодная техника', rating: 4.8, reviews: 245, logo: true, storefront: true }
             badges: ['Документы проверены', 'Продвинуто']
             reserved: false
             date: null

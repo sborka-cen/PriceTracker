@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Уведомления, десктоп</title>
+
+
+
+<style>
+body{margin:0;background:#F2F4F3}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="NotifDesk">
+<x-dc>
+
+<div style="min-height: 1000px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+<nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #D9DEE3; background: #FFFFFF">
+<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 18px; padding: 0 12px 20px">Сборка Цен</span>
+<a href="Builds.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Сборки</a>
+<a aria-current="page" href="NotifDesk.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; background: #E8EBEE; color: #1B1F24; text-decoration: none; font-weight: 600">Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #1B1F24; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
+<a href="SettingsDesk.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Настройки</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 16px; max-width: 920px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">Уведомления</h1>
+<span style="font-size: 15px; color: #5B6470">3 непрочитанных. Telegram не привязан: <a href="SettingsDesk.dc.html">привязать</a></span>
+</div>
+<button style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif">Прочитать все</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Все</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Цены</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Авито</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Совместимость</button>
+</div>
+<template as="n" data-as="n" data-loop="items" hint-placeholder-count="5" list="{{items}}">
+<a href="{{n.href}}" style="{{n.box}}">
+<span aria-hidden="true" style="{{n.dot}}"></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+<span style="font-size: 16px; font-weight: 600">{{n.title}}</span>
+<span style="font-size: 15px; color: #5B6470">{{n.text}}</span>
+<span style="font-size: 13px; color: #5B6470">{{n.where}}, {{n.channel}}</span>
+</div>
+<span style="font-size: 14px; color: #5B6470; flex: none">{{n.when}}</span>
+</a>
+</template>
+</main>
+</div>
+</x-dc>
+
+</body>
+</html>

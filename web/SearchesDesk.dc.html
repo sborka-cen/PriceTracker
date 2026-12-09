@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Деталь: поиски Авито</title>
+
+
+
+<style>
+body{margin:0;background:#F2F4F3}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="SearchesDesk">
+<x-dc>
+
+<div style="min-height: 1000px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1280px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="Editor.dc.html" style="font-size: 14px; color: #5B6470; text-decoration: none">Игровая 2026, видеокарта</a>
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">MSI GeForce RTX 4070 Super Ventus 2X</h1>
+<span style="font-size: 15px; color: #5B6470">Поиски привязаны к этому слоту. Одинаковые поиски разных людей обновляются один раз на всех.</span>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="Avito.dc.html" style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Вставить из скрипта</a>
+<a href="Avito.dc.html" style="height: 44px; padding: 0 16px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Обновить с Авито</a>
+</div>
+</div>
+<nav aria-label="Разделы детали" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="Model.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Цены и история</a><a href="Ads.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Объявления</a><a aria-current="page" href="SearchesDesk.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Поиски Авито</a></nav>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px">
+<template as="q" data-as="q" data-loop="searches" hint-placeholder-count="3" list="{{searches}}">
+<a href="Ads.dc.html" style="{{q.box}}">
+<div style="display: flex; justify-content: space-between; gap: 10px">
+<span style="font-size: 17px; font-weight: 600">{{q.name}}</span>
+<span style="{{q.badgeStyle}}">{{q.badge}}</span>
+</div>
+<span style="font-size: 13px; color: #5B6470; word-break: break-all">{{q.url}}</span>
+<span style="{{q.freshStyle}}">{{q.fresh}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #2448C7">{{q.ads}}</span>
+</a>
+</template>
+<div style="display: flex; flex-direction: column; gap: 8px; border: 1px dashed #D9DEE3; border-radius: 10px; padding: 18px">
+<label for="sd-new" style="font-size: 15px; font-weight: 600">Добавить поиск</label>
+<input id="sd-new" placeholder="Ссылка на выдачу Авито по Москве" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 15px Onest, sans-serif; color: #1B1F24; background: #FFFFFF"/>
+<span style="font-size: 13px; color: #5B6470">На Авито включите вид «список» и сортировку «по дате». Ещё можно добавить 2 поиска к этому слоту.</span>
+</div>
+</div>
+<span style="font-size: 14px; color: #5B6470">Нажмите на поиск, чтобы открыть его объявления. На вкладке «Объявления» он будет выбран в фильтре «Поиск».</span>
+</div>
+</x-dc>
+
+</body>
+</html>

@@ -41,8 +41,12 @@ desktop.ini
 .stfolder
 .stversions
 
-# Логи, временные файлы, ключи
-*.log
-*.tmp
+# Локальное состояние сервиса
+/var/
 *.key
+*.log
+*.sqlite
 *.pem
+.env.*
+!.env.example
+/Проверка интерфейса/

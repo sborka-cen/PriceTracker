@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Объявления поиска</title>
+
+
+
+<style>
+body{margin:0;background:#F2F4F3}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="Ads">
+<x-dc>
+
+<div style="min-height: 1400px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="Model.dc.html" style="font-size: 14px; color: #5B6470; text-decoration: none">MSI RTX 4070 Super Ventus 2X, Москва</a>
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">Объявления Авито</h1>
+<span style="font-size: 15px; color: #5B6470">3 поиска, 41 объявление. Медиана 52 000 ₽ по 27 частникам. Не учтены: 9 магазинов, 4 из других городов, 1 забронировано.</span>
+</div>
+<div style="display: flex; gap: 8px"><a href="Avito.dc.html" style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Вставить из скрипта</a><a href="Avito.dc.html" style="height: 44px; padding: 0 16px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Обновить с Авито</a></div>
+</div>
+<nav aria-label="Разделы детали" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="Model.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Цены и история</a><a aria-current="page" href="Ads.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Объявления</a><a href="SearchesDesk.dc.html" style="flex: 0 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Поиски Авито</a></nav>
+<div aria-label="Фильтры и сортировка" role="group" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="ads-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Поиск Авито</label>
+<select id="ads-search" style="height: 40px; padding: 0 10px; border: 1px solid #1B1F24; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">
+<option>Все поиски (3)</option>
+<option>Поиск: 4070 Super, по дате</option>
+<option>Поиск: MSI Ventus 4070 Super</option>
+<option>Поиск: 4070 Super, вся Россия</option>
+</select>
+<button aria-pressed="{{onlyPrivate}}" style="{{privateChip}}">Только частники</button>
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Скрыть «под заказ»</button>
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Только Москва</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Ниже рынка</button>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<label for="ads-sort" style="font-size: 14px; color: #5B6470">Сортировка</label>
+<select id="ads-sort" style="height: 40px; padding: 0 10px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 15px Onest, sans-serif; color: #1B1F24">
+<option>Сначала дешевле</option>
+<option>Сначала новые</option>
+<option>Сильнее ниже рынка</option>
+</select>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Список объявлений" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; color: #5B6470">{{countLabel}}</span>
+<template as="a" data-as="a" data-loop="ads" hint-placeholder-count="6" list="{{ads}}">
+<article style="{{a.cardStyle}}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<button onclick="{{a.pick}}" style="padding: 0; border: 0; background: transparent; text-align: left; font: 600 17px Onest, sans-serif; color: #1B1F24; cursor: pointer">{{a.title}}</button>
+<span style="font-size: 14px; color: #5B6470">{{a.place}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none">
+<span style="font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums">{{a.price}}</span>
+<span style="{{a.deltaStyle}}">{{a.delta}}</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B6470; line-height: 1.45">{{a.snippet}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="{{a.kindStyle}}">{{a.kind}}</span>
+<template as="t" data-as="t" data-loop="a.tags" hint-placeholder-count="2" list="{{a.tags}}">
+<span style="padding: 3px 10px; border-radius: 999px; background: #E8EBEE; color: #1B1F24; font-size: 13px; font-weight: 600">{{t}}</span>
+</template>
+<span style="margin-left: auto; font-size: 13px; color: #5B6470">{{a.seller}}</span>
+</div>
+</article>
+</template>
+</section>
+<aside aria-label="Объявление" style="flex: 1 1 340px; max-width: 420px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #5B6470">{{sel.place}}</span>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600">{{sel.title}}</h2>
+<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums">{{sel.price}}</span>
+<span style="{{sel.deltaStyle}}">{{sel.delta}}</span>
+</div>
+<template data-if="sel.risk" hint-placeholder-val="{{false}}" value="{{sel.risk}}">
+<div role="note" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FFF1D6; color: #8F5200; font-size: 14px">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" style="flex: none" viewBox="0 0 24 24" width="20"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+<span>{{sel.risk}}</span>
+</div>
+</template>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">Цена этого объявления</span>
+<svg aria-label="{{sel.chartLabel}}" role="img" style="width: 100%; height: auto" viewBox="0 0 360 80">
+<line stroke="#E8EBEE" x1="0" x2="360" y1="70" y2="70"></line>
+<polyline fill="none" points="{{sel.points}}" stroke="#8F5200" stroke-linejoin="round" stroke-width="3"></polyline>
+</svg>
+<span style="font-size: 13px; color: #5B6470">{{sel.seen}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #E8EBEE; font-size: 14px">
+<span style="font-weight: 600">Продавец</span>
+<span>{{sel.seller}}</span>
+<a href="#" style="font-weight: 600">{{sel.more}}</a>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; height: 44px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Отслеживать</button>
+<a href="#" style="flex: 1; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Открыть на Авито</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #E8EBEE">
+<span style="font-size: 14px; font-weight: 600">Мы ошиблись?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Это магазин</button>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Это частник</button>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Другая модель</button>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Снято</button>
+</div>
+<span style="font-size: 13px; color: #5B6470">Поправка видна всем и пересчитывает медиану.</span>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+
+</body>
+</html>

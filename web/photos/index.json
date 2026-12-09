@@ -1,0 +1,34 @@
+{
+  "MSI MAG B650 Tomahawk WiFi": {
+    "file": "d31ba3fbf8fbb996c5c6.webp",
+    "source": "https://storage-asset.msi.com/datasheet/mb/global/MAG-B650-TOMAHAWK-WIFI.pdf"
+  },
+  "Thermalright Phantom Spirit 120 SE": {
+    "file": "229a173364cb0dd45543.webp",
+    "source": "https://www.thermalright.com/wp-content/uploads/2026/08/phantom-spirit-120-se.png"
+  },
+  "MSI PRO B760M-P DDR4": {
+    "file": "1402230fb01e427e11ea.webp",
+    "source": "https://storage-asset.msi.com/datasheet/mb/global/PRO-B760M-P-DDR4.pdf"
+  },
+  "ASRock B650M-HDV/M.2": {
+    "file": "6b5ca634f292aa80a474.webp",
+    "source": "https://www.asrock.com/mb/photo/B650M-HDVM.2(L1).png"
+  },
+  "NVIDIA RTX PRO 6000 Blackwell Workstation Edition": {
+    "file": "rtx-pro-6000-workstation.webp",
+    "source": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ae184391-1330-4ab8-bc60-b2a401150855/images/nvidia-rtx-pro-6000-blackwell-workstation-edition-3qtr-top-left.png"
+  },
+  "MSI PRO H610M-E DDR4": {
+    "file": "e1b6c859b9ff24f5f009.webp",
+    "source": "https://storage-asset.msi.com/datasheet/mb/global/PRO-H610M-E-DDR4.pdf"
+  },
+  "ASUS PRO WS W890-SAGE": {
+    "file": "0270244f34e51e02a852.webp",
+    "source": "https://dlcdnwebimgs.asus.com/gain/ec180700-0bab-4547-b5bd-075c7434bd10/"
+  },
+  "MSI PRO B850M-P WIFI": {
+    "file": "c02316bb512ee9676f31.webp",
+    "source": "https://storage-asset.msi.com/datasheet/mb/global/PRO-B850M-P-WIFI.pdf"
+  }
+}

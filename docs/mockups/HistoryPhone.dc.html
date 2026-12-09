@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>История цен сборки</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -11,51 +12,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1100px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 14px">
-  <div style="display: flex; align-items: center; gap: 8px">
-    <a href="EditorPhone.dc.html" aria-label="Назад к сборке" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<div style="width: 390px; height: 1100px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+  <div style="display: flex; align-items: center; gap: var(--space-8)">
+    <a href="EditorPhone.dc.html" aria-label="Назад к сборке" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
     <div style="display: flex; flex-direction: column">
-      <span style="font-size: 13px; color: #5B6470">Игровая 2026</span>
-      <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">История цен</h1>
+      <span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026</span>
+      <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">История цен</h1>
     </div>
   </div>
 
-  <nav aria-label="Разделы сборки" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">История</a></nav>
-  <div role="tablist" aria-label="Период" style="display: flex; gap: 4px; padding: 4px; background: #E8EBEE; border-radius: 8px">
-    <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; font: 600 14px Onest, sans-serif; color: #1B1F24">7 дней</button>
-    <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">30 дней</button>
-    <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; font: 600 14px Onest, sans-serif; color: #1B1F24">90 дней</button>
+  <nav aria-label="Разделы сборки" style="display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border); margin-bottom: var(--space-4)"><a href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); border-bottom: 2px solid var(--foreground); margin-bottom: -1px; font: 600 var(--text-body) var(--font-ui); color: var(--foreground); text-decoration: none">История</a></nav>
+  <div role="tablist" aria-label="Период" style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--muted); border-radius: var(--radius-card)">
+    <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: var(--radius-control); background: transparent; font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">7 дней</button>
+    <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: 0; border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">30 дней</button>
+    <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: var(--radius-control); background: transparent; font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">90 дней</button>
   </div>
 
-  <div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12)">
     <div style="display: flex; justify-content: space-between; align-items: flex-end">
-      <div style="display: flex; flex-direction: column; gap: 2px">
-        <span style="font-size: 13px; color: #5B6470">За 30 дней лучшее сочетание</span>
-        <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 24px; color: #0B7A52; font-variant-numeric: tabular-nums">−9 860 ₽</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">За 30 дней лучшее сочетание</span>
+        <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); color: var(--down); font-variant-numeric: tabular-nums">−9 860 ₽</span>
       </div>
-      <span style="font-size: 13px; color: #5B6470; font-variant-numeric: tabular-nums">170 100 → 160 240 ₽</span>
+      <span style="font-size: var(--text-small); color: var(--muted-foreground); font-variant-numeric: tabular-nums">170 100 → 160 240 ₽</span>
     </div>
     <svg viewBox="0 0 360 170" style="width: 100%; height: auto" role="img" aria-label="Всё новое снизилось с 188 900 до 180 720 рублей, лучшее сочетание со 170 100 до 160 240 рублей за 30 дней">
-      <g stroke="#E8EBEE"><line x1="0" y1="20" x2="360" y2="20"/><line x1="0" y1="80" x2="360" y2="80"/><line x1="0" y1="140" x2="360" y2="140"/></g>
-      <g fill="#5B6470" font-size="11" font-family="Onest, sans-serif"><text x="0" y="14">190 000</text><text x="0" y="74">175 000</text><text x="0" y="134">160 000</text><text x="0" y="166">29 сен</text><text x="300" y="166">28 окт</text></g>
-      <polyline fill="none" stroke="#2448C7" stroke-width="3" stroke-linejoin="round" points="0,24 70,24 110,36 190,36 230,47 300,47 330,55 360,57"/>
-      <polyline fill="none" stroke="#1B1F24" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" points="0,100 60,98 110,112 170,118 230,124 290,128 330,131 360,139"/>
+      <g stroke="var(--muted)"><line x1="0" y1="20" x2="360" y2="20"/><line x1="0" y1="80" x2="360" y2="80"/><line x1="0" y1="140" x2="360" y2="140"/></g>
+      <g fill="var(--muted-foreground)" font-size="var(--text-caption)" font-family="var(--font-ui)"><text x="0" y="14">190 000</text><text x="0" y="74">175 000</text><text x="0" y="134">160 000</text><text x="0" y="166">29 сен</text><text x="300" y="166">28 окт</text></g>
+      <polyline fill="none" stroke="var(--new)" stroke-width="3" stroke-linejoin="round" points="0,24 70,24 110,36 190,36 230,47 300,47 330,55 360,57"/>
+      <polyline fill="none" stroke="var(--foreground)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" points="0,100 60,98 110,112 170,118 230,124 290,128 330,131 360,139"/>
     </svg>
-    <div style="display: flex; gap: 16px; font-size: 13px">
-      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 3px; background: #2448C7"></span>Всё новое</span>
-      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 0; border-top: 3px dashed #1B1F24"></span>Лучшее сочетание</span>
+    <div style="display: flex; gap: var(--space-16); font-size: var(--text-small)">
+      <span style="display: flex; align-items: center; gap: var(--space-8)"><span style="width: 16px; height: 3px; background: var(--new)"></span>Всё новое</span>
+      <span style="display: flex; align-items: center; gap: var(--space-8)"><span style="width: 16px; height: 0; border-top: 3px dashed var(--foreground)"></span>Лучшее сочетание</span>
     </div>
   </div>
 
-  <section aria-label="Что менялось" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 8px 16px; display: flex; flex-direction: column">
+  <section aria-label="Что менялось" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-8) var(--space-16); display: flex; flex-direction: column">
     <sc-for list="{{events}}" as="e" hint-placeholder-count="6">
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #E8EBEE">
-        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-          <span style="font-size: 13px; color: #5B6470">{{e.when}}</span>
-          <span style="font-size: 15px">{{e.text}}</span>
+      <div style="display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+          <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{e.when}}</span>
+          <span style="font-size: var(--text-body)">{{e.text}}</span>
         </div>
         <span style="{{e.dStyle}}">{{e.d}}</span>
       </div>
@@ -66,8 +67,8 @@ a{color:#2448C7}a:hover{color:#1B1F24}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
 class Component extends DCLogic {
 renderVals() {
-  const s = (c) => 'font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;flex:none;color:' + c + ';';
-  const g = s('#0B7A52'), r = s('#B42A20'), m = s('#5B6470');
+  const s = (c) => 'font-size:var(--text-body);font-weight:600;font-variant-numeric:tabular-nums;flex:none;color:' + c + ';';
+  const g = s('var(--down)'), r = s('var(--up)'), m = s('var(--muted-foreground)');
   return { events: [
     { when: 'Вчера', text: 'Видеокарта: Регард снизил цену', d: '−2 400 ₽', dStyle: g },
     { when: '25 окт', text: 'Процессор: медиана б/у по 23 объявлениям', d: '−1 500 ₽', dStyle: g },

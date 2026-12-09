@@ -5,61 +5,62 @@
 <meta charset="utf-8"/>
 <title>Редактор сборки, телефон</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="EditorPhone">
 <x-dc>
 
-<div style="width: 390px; height: 1640px; position: relative; overflow: hidden; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif">
-<div style="box-sizing: border-box; padding: 20px 16px 220px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-<a aria-label="Назад к сборкам" href="#" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
-<h1 style="margin: 0; flex: 1; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 20px">Игровая 2026</h1>
-<button aria-label="Ещё действия" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+<div style="width: 390px; height: 1640px; position: relative; overflow: hidden; background: var(--background); color: var(--foreground); font-family: var(--font-ui)">
+<div style="box-sizing: border-box; padding: var(--space-20) var(--space-16) 220px; display: flex; flex-direction: column; gap: var(--space-8)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
+<a aria-label="Назад к сборкам" href="#" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Игровая 2026</h1>
+<button aria-label="Ещё действия" style="width: 44px; height: var(--touch-target); border: 0; background: transparent; color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
 </div>
-<nav aria-label="Разделы сборки" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a aria-current="page" href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">История</a></nav>
-<div role="status" style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #E2F5EC; color: #0B7A52; font-size: 15px; margin-bottom: 4px">
+<nav aria-label="Разделы сборки" style="display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border); margin-bottom: var(--space-4)"><a aria-current="page" href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); border-bottom: 2px solid var(--foreground); margin-bottom: -1px; font: 600 var(--text-body) var(--font-ui); color: var(--foreground); text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">История</a></nav>
+<div role="status" style="display: flex; gap: var(--space-12); align-items: center; padding: var(--space-12) var(--space-16); border-radius: var(--radius-card); background: var(--down-soft); color: var(--down); font-size: var(--text-body); margin-bottom: var(--space-4)">
 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="m22 17-8.5-8.5-5 5L2 7"></path><path d="M16 17h6v-6"></path></svg>
 <span><b>−2 400 ₽ со вчера:</b> видеокарта в Регарде</span>
 </div>
 <template as="s" data-as="s" data-loop="slots" hint-placeholder-count="8" list="{{slots}}">
-<a href="DetailPhone.dc.html" style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px 16px; color: #1B1F24; text-decoration: none">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-<span style="font-size: 14px; color: #5B6470">{{s.slot}}</span>
+<a href="DetailPhone.dc.html" style="display: flex; flex-direction: column; gap: var(--space-8); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.slot}}</span>
 <span style="{{s.badgeStyle}}">{{s.badge}}</span>
 </div>
-<span style="font-size: 16px; font-weight: 600">{{s.model}}</span>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
-<span style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{s.price}}</span>
-<span style="font-size: 13px; color: #5B6470; text-align: right">{{s.other}}</span>
+<span style="font-size: var(--text-body); font-weight: 600">{{s.model}}</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8)">
+<span style="font-size: var(--text-heading); font-weight: 600; font-variant-numeric: tabular-nums">{{s.price}}</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground); text-align: right">{{s.other}}</span>
 </div>
 <template data-if="s.warn" hint-placeholder-val="{{false}}" value="{{s.warn}}">
-<span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #FFF1D6; color: #8F5200; font-size: 13px; font-weight: 600">{{s.warn}}</span>
+<span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--used-soft); color: var(--used); font-size: var(--text-small); font-weight: 600">{{s.warn}}</span>
 </template>
 </a>
 </template>
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #D9DEE3">
-<a href="SummaryPhone.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; color: #1B1F24; text-decoration: none; border-bottom: 1px solid #E8EBEE">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; color: #5B6470">Лучшее сочетание</span>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1">160 240 ₽</span>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border)">
+<a href="SummaryPhone.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none; border-bottom: 1px solid var(--muted)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums; line-height: 1.1">160 240 ₽</span>
 </div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
-<span style="padding: 3px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">−20 480 ₽</span>
-<span style="font-size: 13px; color: #8F5200; font-weight: 600">1 предупреждение</span>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-4)">
+<span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums">−20 480 ₽</span>
+<span style="font-size: var(--text-small); color: var(--used); font-weight: 600">1 предупреждение</span>
 </div>
 </a>
-<nav aria-label="Основное меню" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 4px 18px">
-<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #1B1F24; text-decoration: none; font-size: 12px; font-weight: 600"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M9 9h6v6H9z"></path></svg>Сборки</a>
-<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Уведомления</a>
-<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Импорт</a>
-<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="9"></circle></svg>Настройки</a>
+<nav aria-label="Основное меню" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--space-8) var(--space-4) var(--space-20)">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-height: 48px; justify-content: center; color: var(--foreground); text-decoration: none; font-size: var(--text-caption); font-weight: 600"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M9 9h6v6H9z"></path></svg>Сборки</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-height: 48px; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-caption)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Уведомления</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-height: 48px; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-caption)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Импорт</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-height: 48px; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-caption)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="9"></circle></svg>Настройки</a>
 </nav>
 </div>
 </div>

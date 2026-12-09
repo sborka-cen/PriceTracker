@@ -5,80 +5,81 @@
 <meta charset="utf-8"/>
 <title>Настройки, десктоп</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
-body{margin:0;background:#F2F4F3}
-a{color:#2448C7}a:hover{color:#1B1F24}
+body{margin:0;background:var(--background)}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="SettingsDesk">
 <x-dc>
 
-<div style="min-height: 1100px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; display: flex; flex-wrap: wrap">
-<nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #D9DEE3; background: #FFFFFF">
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 18px; padding: 0 12px 20px">Сборка Цен</span>
-<a href="Builds.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Сборки</a>
-<a href="NotifDesk.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #1B1F24; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
-<a aria-current="page" href="SettingsDesk.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; background: #E8EBEE; color: #1B1F24; text-decoration: none; font-weight: 600">Настройки</a>
+<div style="min-height: 1100px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); display: flex; flex-wrap: wrap">
+<nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: var(--space-24) var(--space-16); display: flex; flex-direction: column; gap: var(--space-4); border-right: 1px solid var(--border); background: var(--card)">
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-model); padding: 0 var(--space-12) var(--space-20)">Сборка Цен</span>
+<a href="Builds.dc.html" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none">Сборки</a>
+<a href="NotifDesk.dc.html" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none">Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-caption); font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
+<a aria-current="page" href="SettingsDesk.dc.html" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); background: var(--muted); color: var(--foreground); text-decoration: none; font-weight: 600">Настройки</a>
 </nav>
-<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 20px; max-width: 1100px">
-<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">Настройки</h1>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start">
-<section aria-label="Telegram" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-32); display: flex; flex-direction: column; gap: var(--space-20); max-width: 1100px">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-total)">Настройки</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--space-16); align-items: start">
+<section aria-label="Telegram" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
 <div style="display: flex; justify-content: space-between; align-items: center">
-<h2 style="margin: 0; font-size: 18px; font-weight: 600">Telegram</h2>
-<span style="padding: 3px 10px; border-radius: 999px; background: #E8EBEE; color: #5B6470; font-size: 13px; font-weight: 600">не привязан</span>
+<h2 style="margin: 0; font-size: var(--text-model); font-weight: 600">Telegram</h2>
+<span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); color: var(--muted-foreground); font-size: var(--text-small); font-weight: 600">не привязан</span>
 </div>
-<span style="font-size: 15px; color: #5B6470">Откройте бота и отправьте ему код. Код действует 10 минут.</span>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 6px; background: #F2F4F3">
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .08em">K7M-24Q</span>
-<button style="height: 40px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Скопировать</button>
+<span style="font-size: var(--text-body); color: var(--muted-foreground)">Откройте бота и отправьте ему код. Код действует 10 минут.</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--background)">
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); letter-spacing: .08em">K7M-24Q</span>
+<button style="height: 40px; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">Скопировать</button>
 </div>
-<a href="#" style="height: 44px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Открыть бота</a>
+<a href="#" style="height: var(--touch-target); border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; justify-content: center; text-decoration: none">Открыть бота</a>
 </section>
-<section aria-label="Авито" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 600">Авито</h2>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="sd-pages" style="font-size: 14px; font-weight: 600">Страниц на один поиск</label>
-<div style="display: flex; align-items: center; gap: 8px">
-<button aria-label="Меньше страниц" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 20px Onest, sans-serif; color: #1B1F24">−</button>
-<input id="sd-pages" inputmode="numeric" style="width: 64px; height: 44px; box-sizing: border-box; text-align: center; border: 1px solid #D9DEE3; border-radius: 6px; font: 600 18px Onest, sans-serif; color: #1B1F24" value="3"/>
-<button aria-label="Больше страниц" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 20px Onest, sans-serif; color: #1B1F24">+</button>
+<section aria-label="Авито" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-16)">
+<h2 style="margin: 0; font-size: var(--text-model); font-weight: 600">Авито</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<label for="sd-pages" style="font-size: var(--text-small); font-weight: 600">Страниц на один поиск</label>
+<div style="display: flex; align-items: center; gap: var(--space-8)">
+<button aria-label="Меньше страниц" style="width: 44px; height: var(--touch-target); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-heading) var(--font-ui); color: var(--foreground)">−</button>
+<input id="sd-pages" inputmode="numeric" style="width: 64px; height: var(--touch-target); box-sizing: border-box; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-control); font: 600 var(--text-model) var(--font-ui); color: var(--foreground)" value="3"/>
+<button aria-label="Больше страниц" style="width: 44px; height: var(--touch-target); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-heading) var(--font-ui); color: var(--foreground)">+</button>
 </div>
-<span style="font-size: 13px; color: #5B6470">От 1 до 10. Скрипт остановится раньше, если найдёт все отслеживаемые объявления.</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">От 1 до 10. Скрипт остановится раньше, если найдёт все отслеживаемые объявления.</span>
 </div>
-<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 600">Город</span><span>Москва <span style="color: #5B6470">(другие позже)</span></span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #E8EBEE">
-<span style="font-size: 15px; font-weight: 600">Скрипт для браузера</span>
-<span style="padding: 3px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 13px; font-weight: 600">установлен, 0.2.0</span>
+<div style="display: flex; justify-content: space-between; font-size: var(--text-body)"><span style="font-weight: 600">Город</span><span>Москва <span style="color: var(--muted-foreground)">(другие позже)</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-12); border-top: 1px solid var(--muted)">
+<span style="font-size: var(--text-body); font-weight: 600">Скрипт для браузера</span>
+<span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600">установлен, 0.2.0</span>
 </div>
-<a href="#" style="font-size: 15px; font-weight: 600">Как установить или обновить</a>
+<a href="#" style="font-size: var(--text-body); font-weight: 600">Как установить или обновить</a>
 </section>
-<section aria-label="Правила уведомлений" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 600">Когда присылать</h2>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="sd-drop" style="font-size: 14px; font-weight: 600">Сборка подешевела хотя бы на</label>
-<div style="display: flex; gap: 8px">
-<input id="sd-drop" inputmode="numeric" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24" value="1 000"/>
-<select aria-label="Единица" style="height: 44px; padding: 0 10px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 16px Onest, sans-serif; color: #1B1F24"><option>₽</option><option>%</option></select>
+<section aria-label="Правила уведомлений" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-16)">
+<h2 style="margin: 0; font-size: var(--text-model); font-weight: 600">Когда присылать</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<label for="sd-drop" style="font-size: var(--text-small); font-weight: 600">Сборка подешевела хотя бы на</label>
+<div style="display: flex; gap: var(--space-8)">
+<input id="sd-drop" inputmode="numeric" style="flex: 1; min-width: 0; height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)" value="1 000"/>
+<select aria-label="Единица" style="height: var(--touch-target); padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: var(--text-body) var(--font-ui); color: var(--foreground)"><option>₽</option><option>%</option></select>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="sd-below" style="font-size: 14px; font-weight: 600">Объявление ниже медианы на, %</label>
-<input id="sd-below" inputmode="numeric" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24" value="15"/>
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<label for="sd-below" style="font-size: var(--text-small); font-weight: 600">Объявление ниже медианы на, %</label>
+<input id="sd-below" inputmode="numeric" style="height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)" value="15"/>
 </div>
-<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; font-size: 15px">Замена стала несовместимой<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
-<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; font-size: 15px">Не беспокоить с 23:00 до 9:00<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); min-height: var(--touch-target); font-size: var(--text-body)">Замена стала несовместимой<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); min-height: var(--touch-target); font-size: var(--text-body)">Не беспокоить с 23:00 до 9:00<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
 </section>
-<section aria-label="Аккаунт" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 600">Аккаунт</h2>
-<span style="font-size: 15px">email@example.ru</span>
-<a href="#" style="font-size: 15px; font-weight: 600">Сменить пароль</a>
-<button style="align-self: flex-start; height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #FCE8E6; color: #B42A20; font: 600 15px Onest, sans-serif">Выйти</button>
+<section aria-label="Аккаунт" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+<h2 style="margin: 0; font-size: var(--text-model); font-weight: 600">Аккаунт</h2>
+<span style="font-size: var(--text-body)">email@example.ru</span>
+<a href="#" style="font-size: var(--text-body); font-weight: 600">Сменить пароль</a>
+<button style="align-self: flex-start; height: var(--touch-target); padding: 0 var(--space-16); border: 0; border-radius: var(--radius-control); background: var(--up-soft); color: var(--up); font: 600 var(--text-body) var(--font-ui)">Выйти</button>
 </section>
 </div>
-<div style="display: flex; justify-content: flex-end"><button style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Сохранить изменения</button></div>
+<div style="display: flex; justify-content: flex-end"><button style="height: var(--touch-target); padding: 0 var(--space-20); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Сохранить изменения</button></div>
 </main>
 </div>
 </x-dc>

@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Мои сборки, телефон, тёмная</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -11,49 +12,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#8FA8FF}a:hover{color:#E8EBEE}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1100px; position: relative; overflow: hidden; background: #14171B; color: #E8EBEE; font-family: Onest, system-ui, sans-serif">
-  <div style="box-sizing: border-box; padding: 24px 16px 120px; display: flex; flex-direction: column; gap: 10px">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px">
-      <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Мои сборки</h1>
-      <button aria-label="Создать сборку" style="width: 44px; height: 44px; border: 0; border-radius: 6px; background: #E8EBEE; color: #1D2127; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div style="width: 390px; height: 1100px; position: relative; overflow: hidden; background: var(--background); color: var(--foreground); font-family: var(--font-ui)">
+  <div style="box-sizing: border-box; padding: var(--space-24) var(--space-16) var(--space-120); display: flex; flex-direction: column; gap: var(--space-12)">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); margin-bottom: var(--space-4)">
+      <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Мои сборки</h1>
+      <button aria-label="Создать сборку" style="width: 44px; height: var(--touch-target); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
     <sc-for list="{{builds}}" as="b" hint-placeholder-count="3">
-      <div style="background: #1D2127; border: 1px solid #2E343C; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-          <a href="EditorPhone.dc.html" style="font-size: 17px; font-weight: 600; color: #E8EBEE; text-decoration: none">{{b.name}}</a>
-          <button aria-label="Действия: {{b.name}}" style="width: 44px; height: 44px; margin: -12px -12px 0 0; border: 0; background: transparent; color: #E8EBEE; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-8)">
+          <a href="EditorPhone.dc.html" style="font-size: var(--text-model); font-weight: 600; color: var(--foreground); text-decoration: none">{{b.name}}</a>
+          <button aria-label="Действия: {{b.name}}" style="width: 44px; height: var(--touch-target); margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) 0 0; border: 0; background: transparent; color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
-          <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums">{{b.best}}</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8)">
+          <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); font-variant-numeric: tabular-nums">{{b.best}}</span>
           <span style="{{b.trendStyle}}">{{b.trend}}</span>
         </div>
-        <span style="font-size: 14px; color: #9AA3AD">{{b.sub}}</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <span style="padding: 3px 10px; border-radius: 999px; background: #262B32; font-size: 13px; font-weight: 600">{{b.filled}}</span>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{b.sub}}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+          <span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); font-size: var(--text-small); font-weight: 600">{{b.filled}}</span>
           <span style="{{b.compatStyle}}">{{b.compat}}</span>
         </div>
       </div>
     </sc-for>
   </div>
-  <nav aria-label="Основное меню" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 4px 18px; background: #1D2127; border-top: 1px solid #2E343C">
-    <a href="BuildsPhone.dc.html" aria-current="page" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #E8EBEE; text-decoration: none; font-size: 13px; font-weight: 600">Сборки</a>
-    <a href="NotifPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #9AA3AD; text-decoration: none; font-size: 13px">Уведомления, 3</a>
-    <a href="SettingsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #9AA3AD; text-decoration: none; font-size: 13px">Настройки</a>
+  <nav aria-label="Основное меню" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-8) var(--space-4) var(--space-20); background: var(--card); border-top: 1px solid var(--border)">
+    <a href="BuildsPhone.dc.html" aria-current="page" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--foreground); text-decoration: none; font-size: var(--text-small); font-weight: 600">Сборки</a>
+    <a href="NotifPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-small)">Уведомления, 3</a>
+    <a href="SettingsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-small)">Настройки</a>
   </nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
 class Component extends DCLogic {
 renderVals() {
-  const chip = 'padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;';
-  const t = 'font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;';
+  const chip = 'padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;';
+  const t = 'font-size:var(--text-small);font-weight:600;font-variant-numeric:tabular-nums;';
   return { builds: [
-    { name: 'Игровая 2026', best: '160 240 ₽', sub: 'всё новое 180 720 ₽, экономия 20 480 ₽', trend: '−4 150 ₽ за неделю', trendStyle: t + 'color:#4FD19A;', filled: '8 из 8', compat: '1 предупреждение', compatStyle: chip + 'background:#3A2E17;color:#F2B451;' },
-    { name: 'Офис 60k', best: '54 900 ₽', sub: 'шаблон для клиентов, экономия 6 440 ₽', trend: '+1 100 ₽', trendStyle: t + 'color:#FF8A7E;', filled: '7 из 8', compat: 'совместимо', compatStyle: chip + 'background:#17352A;color:#4FD19A;' },
-    { name: 'Апгрейд видеокарты', best: '64 790 ₽', sub: 'только видеокарта и БП', trend: 'без изменений', trendStyle: t + 'color:#9AA3AD;', filled: '2 из 8', compat: 'БП слабее нужного', compatStyle: chip + 'background:#3D211F;color:#FF8A7E;' }
+    { name: 'Игровая 2026', best: '160 240 ₽', sub: 'всё новое 180 720 ₽, экономия 20 480 ₽', trend: '−4 150 ₽ за неделю', trendStyle: t + 'color:var(--down);', filled: '8 из 8', compat: '1 предупреждение', compatStyle: chip + 'background:var(--used-soft);color:var(--used);' },
+    { name: 'Офис 60k', best: '54 900 ₽', sub: 'шаблон для клиентов, экономия 6 440 ₽', trend: '+1 100 ₽', trendStyle: t + 'color:var(--up);', filled: '7 из 8', compat: 'совместимо', compatStyle: chip + 'background:var(--down-soft);color:var(--down);' },
+    { name: 'Апгрейд видеокарты', best: '64 790 ₽', sub: 'только видеокарта и БП', trend: 'без изменений', trendStyle: t + 'color:var(--muted-foreground);', filled: '2 из 8', compat: 'БП слабее нужного', compatStyle: chip + 'background:var(--up-soft);color:var(--up);' }
   ] };
 }
 }

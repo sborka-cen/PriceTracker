@@ -4,69 +4,70 @@
 <meta charset="utf-8">
 <title>Выбор модели, десктоп</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#8A8F96}
-a{color:#2448C7}a:hover{color:#1B1F24}
+body{margin:0;background:var(--muted-foreground)}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="min-height: 1000px; background: rgb(20 23 27 / .45); color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 48px 16px; display: flex; justify-content: center; align-items: flex-start">
-  <section role="dialog" aria-label="Выбор модели" style="width: 100%; max-width: 980px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 28px; display: flex; flex-direction: column; gap: 16px">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <span style="font-size: 14px; color: #5B6470">Игровая 2026</span>
-        <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Материнская плата</h1>
-        <span style="font-size: 14px; color: #5B6470">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
+<div style="min-height: 1000px; background: rgb(20 23 27 / .45); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-48) var(--space-16); display: flex; justify-content: center; align-items: flex-start">
+  <section role="dialog" aria-label="Выбор модели" style="width: 100%; max-width: 980px; background: var(--card); border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); padding: var(--space-28); display: flex; flex-direction: column; gap: var(--space-16)">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-16)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026</span>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Материнская плата</h1>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
       </div>
-      <a href="Editor.dc.html" aria-label="Закрыть" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a href="Editor.dc.html" aria-label="Закрыть" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center">
       <label for="pd-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Поиск модели</label>
-      <input id="pd-q" type="search" value="b650" style="flex: 1 1 260px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24">
-      <button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Подходят к сборке</button>
-      <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">ATX</button>
-      <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Wi-Fi</button>
+      <input id="pd-q" type="search" value="b650" style="flex: 1 1 260px; height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)">
+      <button aria-pressed="true" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Подходят к сборке</button>
+      <button aria-pressed="false" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">ATX</button>
+      <button aria-pressed="false" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Wi-Fi</button>
     </div>
 
     <div style="overflow-x: auto">
-      <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px">
-        <thead><tr style="text-align: left; color: #5B6470; font-size: 13px">
-          <th style="padding: 8px 8px 8px 0; font-weight: 600">Модель</th>
-          <th style="padding: 8px; font-weight: 600">Совместимость</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right">Новое</th>
-          <th style="padding: 8px; font-weight: 600; text-align: right">Б/у, медиана</th>
-          <th style="padding: 8px 0 8px 8px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Действие</span></th>
+      <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: var(--text-body)">
+        <thead><tr style="text-align: left; color: var(--muted-foreground); font-size: var(--text-small)">
+          <th style="padding: var(--space-8) var(--space-8) var(--space-8) 0; font-weight: 600">Модель</th>
+          <th style="padding: var(--space-8); font-weight: 600">Совместимость</th>
+          <th style="padding: var(--space-8); font-weight: 600; text-align: right">Новое</th>
+          <th style="padding: var(--space-8); font-weight: 600; text-align: right">Б/у, медиана</th>
+          <th style="padding: var(--space-8) 0 var(--space-8) var(--space-8)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Действие</span></th>
         </tr></thead>
         <tbody>
           <sc-for list="{{models}}" as="m" hint-placeholder-count="5">
             <tr style="{{m.row}}">
-              <td style="padding: 12px 8px 12px 0"><div style="display: flex; flex-direction: column; gap: 2px"><a href="Model.dc.html" style="font-weight: 600; color: #1B1F24; text-decoration: none">{{m.name}}</a><span style="font-size: 13px; color: #5B6470">{{m.spec}}</span></div></td>
-              <td style="padding: 12px 8px"><span style="{{m.compatStyle}}">{{m.compat}}</span></td>
-              <td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600">{{m.newPrice}}</td>
-              <td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums; color: #8F5200">{{m.usedPrice}}</td>
-              <td style="padding: 12px 0 12px 8px; text-align: right"><button style="{{m.btnStyle}}">{{m.btn}}</button></td>
+              <td style="padding: var(--space-12) var(--space-8) var(--space-12) 0"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="Model.dc.html" style="font-weight: 600; color: var(--foreground); text-decoration: none">{{m.name}}</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">{{m.spec}}</span></div></td>
+              <td style="padding: var(--space-12) var(--space-8)"><span style="{{m.compatStyle}}">{{m.compat}}</span></td>
+              <td style="padding: var(--space-12) var(--space-8); text-align: right; font-variant-numeric: tabular-nums; font-weight: 600">{{m.newPrice}}</td>
+              <td style="padding: var(--space-12) var(--space-8); text-align: right; font-variant-numeric: tabular-nums; color: var(--used)">{{m.usedPrice}}</td>
+              <td style="padding: var(--space-12) 0 var(--space-12) var(--space-8); text-align: right"><button style="{{m.btnStyle}}">{{m.btn}}</button></td>
             </tr>
           </sc-for>
         </tbody>
       </table>
     </div>
-    <span style="font-size: 13px; color: #5B6470">В каталоге около 200 популярных моделей. Нет нужной? <a href="#">Предложить модель</a></span>
+    <span style="font-size: var(--text-small); color: var(--muted-foreground)">В каталоге около 200 популярных моделей. Нет нужной? <a href="#">Предложить модель</a></span>
   </section>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
 class Component extends DCLogic {
 renderVals() {
-  const chip = 'padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;';
-  const ok = chip + 'background:#E2F5EC;color:#0B7A52;';
-  const bad = chip + 'background:#FCE8E6;color:#B42A20;';
-  const b1 = 'height:40px;padding:0 14px;border:0;border-radius:6px;background:#1B1F24;color:#FFFFFF;font:600 14px Onest,sans-serif;';
-  const b2 = 'height:40px;padding:0 14px;border:1px solid #D9DEE3;border-radius:6px;background:#FFFFFF;color:#1B1F24;font:600 14px Onest,sans-serif;';
+  const chip = 'padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;white-space:nowrap;';
+  const ok = chip + 'background:var(--down-soft);color:var(--down);';
+  const bad = chip + 'background:var(--up-soft);color:var(--up);';
+  const b1 = 'height:40px;padding:0 var(--space-16);border:0;border-radius:var(--radius-control);background:var(--primary);color:var(--primary-foreground);font:600 var(--text-small) var(--font-ui);';
+  const b2 = 'height:40px;padding:0 var(--space-16);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--card);color:var(--foreground);font:600 var(--text-small) var(--font-ui);';
   const rows = [
     ['MSI MAG B650 Tomahawk WiFi','AM5, ATX, DDR5, Wi-Fi 6E','21 490 ₽','15 800 ₽',true,'Выбрана'],
     ['ASUS TUF Gaming B650-Plus WiFi','AM5, ATX, DDR5, Wi-Fi 6','19 990 ₽','14 500 ₽',true,'Выбрать'],
@@ -77,7 +78,7 @@ renderVals() {
   return { models: rows.map((r) => ({
     name: r[0], spec: r[1], newPrice: r[2], usedPrice: r[3],
     compat: r[4] ? 'совместима' : 'AM4 ≠ AM5, DDR4 ≠ DDR5', compatStyle: r[4] ? ok : bad,
-    row: 'border-top:1px solid #E8EBEE;' + (r[5] === 'Выбрана' ? 'background:#E6ECFD;' : ''),
+    row: 'border-top:1px solid var(--muted);' + (r[5] === 'Выбрана' ? 'background:var(--new-soft);' : ''),
     btn: r[5], btnStyle: r[5] === 'Выбрать' ? b1 : b2
   })) };
 }

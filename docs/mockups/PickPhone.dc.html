@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Выбор модели</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 1200px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="EditorPhone.dc.html" aria-label="Закрыть выбор" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; color: #5B6470">Игровая 2026</span>
+      <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Материнская плата</h1>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="pick-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Поиск модели</label>
+    <input id="pick-q" type="search" value="b650" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24; background: #FFFFFF">
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <button aria-pressed="true" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Подходят к сборке</button>
+    <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">ATX</button>
+    <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Wi-Fi</button>
+  </div>
+  <span style="font-size: 14px; color: #5B6470">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
+
+  <sc-for list="{{models}}" as="m" hint-placeholder-count="5">
+    <div style="{{m.box}}">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-size: 16px; font-weight: 600">{{m.name}}</span>
+          <span style="font-size: 13px; color: #5B6470">{{m.spec}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; flex: none">
+          <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{m.newPrice}}</span>
+          <span style="font-size: 13px; color: #8F5200; font-variant-numeric: tabular-nums">{{m.usedPrice}}</span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <span style="{{m.compatStyle}}">{{m.compat}}</span>
+        <button style="{{m.btnStyle}}">{{m.btn}}</button>
+      </div>
+    </div>
+  </sc-for>
+
+  <span style="font-size: 13px; color: #5B6470">Не нашли модель? В каталоге пока около 200 популярных моделей. <a href="#">Предложить модель</a></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+  const chip = 'padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;';
+  const ok = chip + 'background:#E2F5EC;color:#0B7A52;';
+  const bad = chip + 'background:#FCE8E6;color:#B42A20;';
+  const box = (on) => 'background:#FFFFFF;border:1px solid #D9DEE3;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;' + (on ? '' : 'border-style:dashed;background:#F2F4F3;');
+  const b1 = 'height:40px;padding:0 14px;border:0;border-radius:6px;background:#1B1F24;color:#FFFFFF;font:600 14px Onest,sans-serif;';
+  const b2 = 'height:40px;padding:0 14px;border:1px solid #D9DEE3;border-radius:6px;background:#FFFFFF;color:#1B1F24;font:600 14px Onest,sans-serif;';
+  const rows = [
+    ['MSI MAG B650 Tomahawk WiFi','AM5, ATX, DDR5, Wi-Fi 6E','от 21 490 ₽','б/у ~15 800 ₽',true,'выбрана'],
+    ['ASUS TUF Gaming B650-Plus WiFi','AM5, ATX, DDR5, Wi-Fi 6','от 19 990 ₽','б/у ~14 500 ₽',true,'Выбрать'],
+    ['Gigabyte B650 Eagle AX','AM5, ATX, DDR5, Wi-Fi 6E','от 16 790 ₽','б/у мало данных',true,'Выбрать'],
+    ['MSI B650M Mortar WiFi','AM5, mATX, DDR5','от 18 490 ₽','б/у ~13 000 ₽',true,'Выбрать'],
+    ['MSI MAG B550 Tomahawk','AM4, ATX, DDR4','от 12 990 ₽','б/у ~8 900 ₽',false,'Всё равно выбрать']
+  ];
+  return { models: rows.map((r) => ({
+    name: r[0], spec: r[1], newPrice: r[2], usedPrice: r[3],
+    compat: r[4] ? 'совместима' : 'не подходит: AM4 ≠ AM5, DDR4 ≠ DDR5',
+    compatStyle: r[4] ? ok : bad, box: box(r[4]),
+    btn: r[5], btnStyle: r[5] === 'Выбрать' ? b1 : b2
+  })) };
+}
+}
+</script>
+</body>
+</html>

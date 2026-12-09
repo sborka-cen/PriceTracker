@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Обновление с Авито</title>
+
+
+
+<style>
+body{margin:0;background:#8A8F96}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="Avito">
+<x-dc>
+
+<div style="min-height: 1100px; background: rgb(20 23 27 / .45); color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 48px 16px; display: flex; justify-content: center; align-items: flex-start">
+<section aria-label="Обновление с Авито" role="dialog" style="width: 100%; max-width: 760px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #5B6470">Игровая 2026, видеокарта</span>
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Обновление с Авито</h1>
+</div>
+<a aria-label="Закрыть" href="Ads.dc.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+</div>
+<ol aria-label="Шаги" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<template as="s" data-as="s" data-loop="steps" hint-placeholder-count="3" list="{{steps}}">
+<li style="{{s.style}}">{{s.label}}</li>
+</template>
+</ol>
+<template data-if="isCheck" hint-placeholder-val="{{true}}" value="{{isCheck}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; border: 1px solid #D9DEE3; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #E8EBEE"><span><b>4070 Super, по дате</b><br/><span style="font-size: 14px; color: #5B6470">обновлён 2 ч назад другим пользователем</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E8EBEE; font-size: 13px; font-weight: 600">из базы</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #E8EBEE"><span><b>MSI Ventus 4070 Super</b><br/><span style="font-size: 14px; color: #5B6470">обновлён вами 40 мин назад</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E8EBEE; font-size: 13px; font-weight: 600">из базы</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px"><span><b>4070 Super до 50 000 ₽</b><br/><span style="font-size: 14px; color: #5B6470">3 дня не обновлялся</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E6ECFD; color: #2448C7; font-size: 13px; font-weight: 600">откроем, 3 стр.</span></div>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px"><input style="width: 20px; height: 20px" type="checkbox"/>Обновить всё равно, даже свежие</label>
+<span style="font-size: 14px; color: #5B6470">Авито откроется в новой вкладке вашего браузера, скрипт сам пролистает страницы и вернёт объявления сюда. Проверку на Авито проходите сами.</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<button onclick="{{goImport}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Вставить из скрипта вручную</button>
+<button onclick="{{goRun}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Начать</button>
+</div>
+</div>
+</template>
+<template data-if="isRun" hint-placeholder-val="{{false}}" value="{{isRun}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>«4070 Super до 50 000 ₽»</span><span style="color: #5B6470; font-variant-numeric: tabular-nums">страница 2 из 3</span></div>
+<div aria-label="Страницы поиска" aria-valuemax="3" aria-valuemin="0" aria-valuenow="2" role="progressbar" style="height: 8px; border-radius: 999px; background: #E8EBEE; overflow: hidden"><div style="width: 66%; height: 100%; background: #2448C7"></div></div>
+<span style="font-size: 14px; color: #5B6470">Найдено 34 объявления, из отслеживаемых 3 из 4. Если Авито покажет проверку, перейдите во вкладку и пройдите её.</span>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button onclick="{{goCheck}}" style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif">Остановить</button>
+<button onclick="{{goReport}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Готово (демо)</button>
+</div>
+</div>
+</template>
+<template data-if="isImport" hint-placeholder-val="{{false}}" value="{{isImport}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="av-json" style="font-size: 14px; font-weight: 600">Данные из скрипта</label>
+<textarea id="av-json" rows="5" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 14px Onest, sans-serif; color: #5B6470">{"source":"sborka-cen-userscript","searchUrl":"https://www.avito.ru/moskva/…?q=4070+super","pages":[1,2],"ads":[…]}</textarea>
+<span style="font-size: 14px; color: #5B6470">На Авито нажмите кнопку скрипта «Скопировать для Сборки Цен». Поиск определится по ссылке: «4070 Super, по дате», 2 страницы, 98 объявлений.</span>
+<div style="display: flex; justify-content: space-between; gap: 8px">
+<button onclick="{{goCheck}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Назад</button>
+<button onclick="{{goReport}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Разобрать и показать изменения</button>
+</div>
+</div>
+</template>
+<template data-if="isReport" hint-placeholder-val="{{false}}" value="{{isReport}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px; border-radius: 10px; background: #F2F4F3">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #5B6470">Сборка, лучшее сочетание</span><span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">159 240 ₽</span><span style="font-size: 14px; color: #5B6470">было 160 240 ₽, медиана б/у 52 000 → 51 000 ₽</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 14px; font-weight: 600">−1 000 ₽</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #0B7A52">Подешевело, 2</b><span style="font-size: 14px">MSI Ventus, чек: 52 000 → 49 000 ₽</span><span style="font-size: 14px">Ventus 2X, коробка: 56 000 → 54 500 ₽</span></div>
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #B42A20">Подорожало, 1</b><span style="font-size: 14px">MSI 4070 Super 12GB: 57 800 → 58 900 ₽</span></div>
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b>Новые, 4</b><span style="font-size: 14px">в т. ч. «MSI 4070 super срочно», 38 000 ₽, ниже рынка на 27%</span><a href="Ads.dc.html" style="font-size: 14px; font-weight: 600">Смотреть</a></div>
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #8F5200">Забронировано, 1</b><span style="font-size: 14px">Gigabyte Windforce, 51 000 ₽. В медиану не берём.</span></div>
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><b>Не найдено в 3 страницах, 1</b><span style="font-size: 14px">4070 Super Palit, 50 500 ₽, видели 3 дня назад</span><span style="display: flex; gap: 8px"><a href="#" style="font-size: 14px; font-weight: 600">Проверить</a><button style="padding: 0; border: 0; background: transparent; font: 600 14px Onest, sans-serif; color: #1B1F24; text-decoration: underline">Отметить снятым</button></span></div>
+<div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #5B6470">Без изменений, 27</b><span style="font-size: 14px; color: #5B6470">свёрнуто</span></div>
+</div>
+<div style="display: flex; justify-content: flex-end"><a href="Editor.dc.html" style="height: 44px; padding: 0 20px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Вернуться к сборке</a></div>
+</div>
+</template>
+</section>
+</div>
+</x-dc>
+
+</body>
+</html>

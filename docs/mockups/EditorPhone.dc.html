@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Редактор сборки, телефон</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 1640px; position: relative; overflow: hidden; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif">
+  <div style="box-sizing: border-box; padding: 20px 16px 220px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+      <a href="#" aria-label="Назад к сборкам" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1 style="margin: 0; flex: 1; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 20px">Игровая 2026</h1>
+      <button aria-label="Ещё действия" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>
+    <nav aria-label="Разделы сборки" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="EditorPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">История</a></nav>
+    <div role="status" style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #E2F5EC; color: #0B7A52; font-size: 15px; margin-bottom: 4px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+      <span><b>−2 400 ₽ со вчера:</b> видеокарта в Регарде</span>
+    </div>
+
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="8">
+      <a href="DetailPhone.dc.html" style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px 16px; color: #1B1F24; text-decoration: none">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <span style="font-size: 14px; color: #5B6470">{{s.slot}}</span>
+          <span style="{{s.badgeStyle}}">{{s.badge}}</span>
+        </div>
+        <span style="font-size: 16px; font-weight: 600">{{s.model}}</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <span style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{s.price}}</span>
+          <span style="font-size: 13px; color: #5B6470; text-align: right">{{s.other}}</span>
+        </div>
+        <sc-if value="{{s.warn}}" hint-placeholder-val="{{false}}">
+          <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #FFF1D6; color: #8F5200; font-size: 13px; font-weight: 600">{{s.warn}}</span>
+        </sc-if>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #D9DEE3">
+    <a href="SummaryPhone.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; color: #1B1F24; text-decoration: none; border-bottom: 1px solid #E8EBEE">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #5B6470">Лучшее сочетание</span>
+        <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1">160 240 ₽</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+        <span style="padding: 3px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">−20 480 ₽</span>
+        <span style="font-size: 13px; color: #8F5200; font-weight: 600">1 предупреждение</span>
+      </div>
+    </a>
+    <nav aria-label="Основное меню" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 4px 18px">
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #1B1F24; text-decoration: none; font-size: 12px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>Сборки</a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Уведомления</a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Импорт</a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 48px; justify-content: center; color: #5B6470; text-decoration: none; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>Настройки</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+renderVals() {
+  const chip = 'padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;';
+  const nw = chip + 'background:#E6ECFD;color:#2448C7;';
+  const us = chip + 'background:#FFF1D6;color:#8F5200;';
+  const rows = [
+    ['Процессор','AMD Ryzen 7 7800X3D','31 500 ₽','б/у, Авито',us,'новое 38 990 ₽',''],
+    ['Видеокарта','MSI RTX 4070 Super Ventus 2X','52 000 ₽','б/у, Авито',us,'новое 64 990 ₽',''],
+    ['Материнская плата','MSI MAG B650 Tomahawk WiFi','21 490 ₽','новое, XCOM-shop',nw,'б/у 15 800 ₽, 9 объявл.',''],
+    ['Память','Kingston Fury Beast 32 ГБ DDR5','10 990 ₽','новое, Регард',nw,'б/у 8 500 ₽',''],
+    ['Накопитель','Samsung 990 Pro 2 ТБ','17 490 ₽','новое, НИКС',nw,'б/у нет данных',''],
+    ['Блок питания','be quiet! Pure Power 12 M 850W','12 790 ₽','новое, Регард',nw,'б/у нет данных',''],
+    ['Корпус','Lian Li Lancool 216','9 990 ₽','новое, CompDay',nw,'б/у мало данных',''],
+    ['Кулер','Thermalright Phantom Spirit 120 SE','3 990 ₽','новое, KNS',nw,'б/у нет данных','запас по высоте 6 мм']
+  ];
+  return { slots: rows.map((r) => ({ slot: r[0], model: r[1], price: r[2], badge: r[3], badgeStyle: r[4], other: r[5], warn: r[6] })) };
+}
+}
+</script>
+</body>
+</html>

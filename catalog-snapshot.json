@@ -1,0 +1,907 @@
+[
+  {
+    "slot": "cpu",
+    "name": "Intel Xeon 6952P OEM",
+    "norm_name": "intel xeon 6952p oem",
+    "brand": "intel",
+    "aliases": [
+      "Intel Xeon 6952P OEM",
+      "Процессор Intel Xeon 6952P OEM (775861)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/intel/INTEL-PK8072006135100-Protsessor-Intel-Xeon-6952P-480Mb-21Ghz-PK8072006135100_997168.html",
+    "price": 443733,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:41:57.294132+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "Intel Core i5-12400F OEM",
+    "norm_name": "intel core i5 12400f oem",
+    "brand": "intel",
+    "aliases": [
+      "Intel Core i5-12400F OEM",
+      "Процессор Intel Core i5 12400F OEM"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/processor-intel-core-i5-12400f-oem/",
+    "price": 12605,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:41:57.605540+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "Intel Core i5-12400",
+    "norm_name": "intel core i5 12400",
+    "brand": "intel",
+    "aliases": [
+      "Intel Core i5-12400",
+      "Процессор Intel Core i5-12400, LGA1700 [CM8071504650608]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/intel_core_i5-12400_894431.html#reviews",
+    "price": 15201,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:04.824047+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "AMD Ryzen 7 9800X3D OEM",
+    "norm_name": "amd ryzen 7 9800x3d oem",
+    "brand": "amd",
+    "aliases": [
+      "AMD Ryzen 7 9800X3D OEM",
+      "Отзывы о процессоре AMD Ryzen 7 9800X3D OEM",
+      "Процессор AMD Ryzen 7 9800X3D OEM"
+    ],
+    "specs": {
+      "tdp": 120,
+      "socket": "AM5"
+    },
+    "key_specs": "AM5, 120 Вт",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/718588/processor-amd-ryzen-7-9800x3d-oem",
+    "price": 41490,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:02.642208+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "Intel Xeon 6960P OEM",
+    "norm_name": "intel xeon 6960p oem",
+    "brand": "intel",
+    "aliases": [
+      "Intel Xeon 6960P OEM",
+      "Процессор Intel Xeon 6960P OEM (PK8072006022800)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/intel/INTEL-PK8072006022800-Protsessor-Intel-Xeon-6960P-432Mb-27Ghz-PK8072006022800_997165.html",
+    "price": 456890,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:04.202303+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "AMD Ryzen 5 5600X OEM",
+    "norm_name": "amd ryzen 5 5600x oem",
+    "brand": "amd",
+    "aliases": [
+      "AMD Ryzen 5 5600X OEM",
+      "Процессор AMD Ryzen 5 5600X OEM"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/processor-amd-ryzen-5-5600x-oem/",
+    "price": 12267,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:04.515722+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition (OEM)",
+    "norm_name": "nvidia rtx pro 6000 blackwell server edition oem",
+    "brand": "профессиональная",
+    "aliases": [
+      "NVIDIA RTX PRO 6000 Blackwell Server Edition (OEM)",
+      "Профессиональная видеокарта NVIDIA RTX PRO 6000 Blackwell Server Edition (OEM)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/svga_prof/96Gb-PCI-E-DDR7-NVIDIA-RTX-PRO-6000-900-2G153-0000-000-Server-Edition-OEM-4xDP_1072511.html",
+    "price": 3662534,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:18.359849+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "Palit NVIDIA GeForce RTX 5070 Ti GamingPro-S OC 16 ГБ",
+    "norm_name": "palit nvidia geforce rtx 5070 ti gamingpro s oc 16 гб",
+    "brand": "palit",
+    "aliases": [
+      "Palit NVIDIA GeForce RTX 5070 Ti GamingPro-S OC 16 ГБ NE7507TS19T2-GB2031U",
+      "Видеокарта Palit nVidia GeForce RTX 5070 Ti GamingPro-S OC 16Gb NE7507TS19T2-GB2031U"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/videokarta-palit-nvidia-geforce-rtx-5070-gamingpro-s-oc-16gb-ne7507ts19t2-gb2031u/",
+    "price": 248936,
+    "in_stock": false,
+    "checked_at": "2026-12-08 18:42:18.557185+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "Palit GeForce RTX 5090, 32 ГБ GDDR7",
+    "norm_name": "palit geforce rtx 5090 32 гб gddr7",
+    "brand": "palit",
+    "aliases": [
+      "Palit GeForce RTX 5090, 32 ГБ GDDR7, [NE75090019R5-GB2020G]",
+      "Видеокарта Palit GeForce RTX 5090, 32 ГБ GDDR7, [NE75090019R5-GB2020G]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/palit_geforce_rtx_5090_gamerock_ne75090019r5-gb2020g_1187980.html",
+    "price": 989900,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:18.907696+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "NVIDIA GeForce RTX 5060 Palit Dual 8 ГБ",
+    "norm_name": "nvidia geforce rtx 5060 palit dual 8 гб",
+    "brand": "nvidia",
+    "aliases": [
+      "NVIDIA GeForce RTX 5060 Palit Dual 8 ГБ (NE75060019P1-GB2063D)",
+      "Видеокарта NVIDIA GeForce RTX 5060 Palit Dual 8GB (NE75060019P1-GB2063D)",
+      "Отзывы о видеокарте NVIDIA GeForce RTX 5060 Palit Dual 8GB (NE75060019P1-GB2063D)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/500482/videokarta-nvidia-geforce-rtx-5060-palit-dual-8gb-ne75060019p1-gb2063d",
+    "price": 68990,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:20.992098+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "norm_name": "nvidia rtx pro 6000 blackwell workstation edition",
+    "brand": "профессиональная",
+    "aliases": [
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "Профессиональная видеокарта NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/svga_prof/96Gb-PCI-E-DDR7-NVIDIA-900-5G144-2500-000-Workstation-Edition-RTL-4xDP-NVIDIA-RTX-PRO-6000_958936.html",
+    "price": 3086154,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:25.227606+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "Afox AMD Radeon RX 580 8 ГБ AFRX580-8192D5H3-V3",
+    "norm_name": "afox amd radeon rx 580 8 гб afrx580 8192d5h3 v3",
+    "brand": "afox",
+    "aliases": [
+      "Afox AMD Radeon RX 580 8 ГБ AFRX580-8192D5H3-V3",
+      "Видеокарта Afox AMD Radeon RX 580 8Gb AFRX580-8192D5H3-V3"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/videokarta-afox-amd-radeon-rx-580-8192mb-afrx580-8192d5h3-v3/",
+    "price": 16116,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:25.691433+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "ASUS NVIDIA GeForce GT 730, 2 ГБ GDDR5",
+    "norm_name": "asus nvidia geforce gt 730 2 гб gddr5",
+    "brand": "asus",
+    "aliases": [
+      "ASUS NVIDIA GeForce GT 730, 2 ГБ GDDR5, [90YV0H20-M0NA00]",
+      "Видеокарта ASUS nVidia GeForce GT 730, 2 ГБ GDDR5, [90YV0H20-M0NA00]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/asus_geforce_gt_730_gt730-4h-sl-2gd5_873459.html",
+    "price": 10043,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:26.015796+03:00"
+  },
+  {
+    "slot": "motherboard",
+    "name": "ASUS PRO WS W890E-SAGE SE",
+    "norm_name": "asus pro ws w890e sage se",
+    "brand": "asus",
+    "aliases": [
+      "ASUS PRO WS W890E-SAGE SE",
+      "Материнская плата ASUS PRO WS W890E-SAGE SE"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/motherboards_asustek/90MB1LH0-M0EAY0-ASUS-Materinskaya-plata-ASUS-PRO-WS-W890E-SAGE-SE_1000727.html",
+    "price": 155743,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:39.271446+03:00"
+  },
+  {
+    "slot": "motherboard",
+    "name": "MSI PRO H610M-E DDR4",
+    "norm_name": "msi pro h610m e ddr4",
+    "brand": "msi",
+    "aliases": [
+      "MSI PRO H610M-E DDR4",
+      "Материнская плата MSI PRO H610M-E DDR4",
+      "Материнская плата MSI PRO H610M-E DDR4, LGA1700, Intel H610, mATX, [PRO H610M-E DDR4]",
+      "Отзывы о материнской плате MSI PRO H610M-E DDR4"
+    ],
+    "specs": {
+      "form": "mATX",
+      "memory": "DDR4",
+      "socket": "LGA1700"
+    },
+    "key_specs": "LGA1700, mATX, DDR4",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/447404/materinskaia-plata-msi-pro-h610m-e-ddr4",
+    "price": 6580,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:45.021173+03:00"
+  },
+  {
+    "slot": "motherboard",
+    "name": "MSI PRO H610M-E DDR4",
+    "norm_name": "msi pro h610m e ddr4",
+    "brand": "msi",
+    "aliases": [
+      "MSI PRO H610M-E DDR4",
+      "Материнская плата MSI PRO H610M-E DDR4",
+      "Материнская плата MSI PRO H610M-E DDR4, LGA1700, Intel H610, mATX, [PRO H610M-E DDR4]",
+      "Отзывы о материнской плате MSI PRO H610M-E DDR4"
+    ],
+    "specs": {
+      "form": "mATX",
+      "memory": "DDR4",
+      "socket": "LGA1700"
+    },
+    "key_specs": "LGA1700, mATX, DDR4",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/msi_pro_h610m-e_ddr4_1017367.html",
+    "price": 6352,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:46.846890+03:00"
+  },
+  {
+    "slot": "motherboard",
+    "name": "ASUS PRO WS W890-SAGE",
+    "norm_name": "asus pro ws w890 sage",
+    "brand": "asus",
+    "aliases": [
+      "ASUS PRO WS W890-SAGE",
+      "Материнская плата ASUS PRO WS W890-SAGE"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/motherboards_asustek/ASUS-PRO-WS-W890-SAGE-RTL-LGA4710-W890-5xPCI-E-2xDP-10GbLAN-plus-25GbLAN-SATA-E-ATX-8DDR5_1000728.html",
+    "price": 101454,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:46.214695+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Kingston ValueRAM KVR16LS11/8WP",
+    "norm_name": "kingston valueram kvr16ls11 8wp",
+    "brand": "kingston",
+    "aliases": [
+      "Kingston ValueRAM KVR16LS11/8WP",
+      "Оперативная память Kingston ValueRAM KVR16LS11/8WP"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/operativnaya-pamyat-kingston-kvr16ls11-8/",
+    "price": 9433,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:46.526962+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Kingston ValueRAM KVR32S22S8/16",
+    "norm_name": "kingston valueram kvr32s22s8 16",
+    "brand": "kingston",
+    "aliases": [
+      "Kingston ValueRAM KVR32S22S8/16",
+      "Оперативная память Kingston ValueRAM KVR32S22S8/16"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/operativnaya-pamyat-kingston-kvr32s22s8-16/",
+    "price": 28426,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:42:53.352940+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Samsung M321RAJA0MB0-CWMNY",
+    "norm_name": "samsung m321raja0mb0 cwmny",
+    "brand": "модуль",
+    "aliases": [
+      "Samsung M321RAJA0MB0-CWMNY",
+      "Модуль памяти Samsung <M321RAJA0MB0-CWMNY>"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/memory_modules_samsung/M321RAJA0MB0-CWMNY-Samsung-DDR5-128GB-5600MHz-RDIMM_931469.html",
+    "price": 609644,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:00.225002+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Crucial CB8GU3200/CB8GU3200E · DDR4 8 ГБ, 3200 МГц",
+    "norm_name": "crucial cb8gu3200 cb8gu3200e ddr4 8 гб 3200 мгц",
+    "brand": "ddr4",
+    "aliases": [
+      "DDR4 8 ГБ (1×8 ГБ) Crucial CB8GU3200/CB8GU3200E, 3200 МГц, [CB8GU3200]",
+      "Оперативная память DDR4 8 ГБ (1×8 ГБ) Crucial CB8GU3200/CB8GU3200E, 3200 МГц, [CB8GU3200]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/crucial_cb8gu3200cb8gu3200e_1086392.html#reviews",
+    "price": 7634,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:07.858546+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Kingston Fury Beast (KF556C36BBEK2-32) · 32 ГБ DDR5 5600 МГц",
+    "norm_name": "kingston fury beast kf556c36bbek2 32 32 гб ddr5 5600 мгц",
+    "brand": "32gb",
+    "aliases": [
+      "32 ГБ DDR5 5600MHz Kingston Fury Beast (KF556C36BBEK2-32) (2x16GB KIT)",
+      "Оперативная память 32GB DDR5 5600MHz Kingston Fury Beast (KF556C36BBEK2-32) (2x16GB KIT)",
+      "Отзывы о оперативной памяти 32GB DDR5 5600MHz Kingston Fury Beast (KF556C36BBEK2-32) (2x16GB KIT)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/458078/operativnaia-pamiat-32gb-ddr5-5600mhz-kingston-fury-beast-kf556c36bbek2-32-2x16gb-kit",
+    "price": 65990,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:05.893483+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Samsung M321RAJA0MB2-CCPWF",
+    "norm_name": "samsung m321raja0mb2 ccpwf",
+    "brand": "модуль",
+    "aliases": [
+      "Samsung M321RAJA0MB2-CCPWF",
+      "Модуль памяти Samsung <M321RAJA0MB2-CCPWF>"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/memory_modules_samsung/Pamyat-operativnaya-Samsung-DDR5-128GB-RDIMM-6400-M321RAJA0MB2-CCPWF_987573.html",
+    "price": 606997,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:07.240709+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "Samsung 870 EVO 500 ГБ MZ-77E500BW",
+    "norm_name": "samsung 870 evo 500 гб mz 77e500bw",
+    "brand": "ssd",
+    "aliases": [
+      "SSD диск Samsung 870 EVO 500Gb MZ-77E500BW",
+      "Samsung 870 EVO 500 ГБ MZ-77E500BW"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/ssd-disk-samsung-870-evo-500gb-mz-77e500bw/",
+    "price": 22377,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:07.547719+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "Kingston A400 240 ГБ SA400S37/240GIN",
+    "norm_name": "kingston a400 240 гб sa400s37 240gin",
+    "brand": "ssd",
+    "aliases": [
+      "Kingston A400 240 ГБ SA400S37/240GIN",
+      "SSD диск Kingston A400 240Gb SA400S37/240GIN"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/ssd-disk-kingston-a400-240gb-sa400s37-240gin/",
+    "price": 8164,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:14.378518+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "Crucial 7450 MAX MTFDKCC12T8TFS-1BC1ZABYY",
+    "norm_name": "crucial 7450 max mtfdkcc12t8tfs 1bc1zabyy",
+    "brand": "ssd",
+    "aliases": [
+      "Crucial 7450 MAX MTFDKCC12T8TFS-1BC1ZABYY",
+      "SSD Crucial 7450 MAX <MTFDKCC12T8TFS-1BC1ZABYY>"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/ssd_crucial/Crucial-MTFDKCC12T8TFS-1BC1ZABYY-SSD-7450-MAX-12800GB-U3-25-15mm-NVMe-PCIe-40-x4_697526.html",
+    "price": 783272,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:21.488882+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "Samsung MZ-V9P1T0BW, PCIe 4.0 x4, [MZ-V9P1T0BW] · 1000 ГБ",
+    "norm_name": "samsung mz v9p1t0bw pcie 4 0 x4 mz v9p1t0bw 1000 гб",
+    "brand": "ssd",
+    "aliases": [
+      "1000 ГБ Samsung MZ-V9P1T0BW, PCIe 4.0 x4, [MZ-V9P1T0BW]",
+      "SSD накопитель 1000 ГБ Samsung MZ-V9P1T0BW, PCIe 4.0 x4, [MZ-V9P1T0BW]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/samsung_mz-v9p1t0bw_1004908.html#reviews",
+    "price": 25887,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:28.999225+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "Kingston NV3 (SNV3S/1000G) · 1 ТБ",
+    "norm_name": "kingston nv3 snv3s 1000g 1 тб",
+    "brand": "ssd",
+    "aliases": [
+      "1 ТБ Kingston NV3 (SNV3S/1000G)",
+      "Накопитель SSD 1TB Kingston NV3 (SNV3S/1000G)",
+      "Отзывы о накопителе SSD 1TB Kingston NV3 (SNV3S/1000G)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/699695/nakopitel-ssd-1tb-kingston-nv3-snv3s-1000g",
+    "price": 16490,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:27.031988+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "PHISON X100P 15360 ГБ NVMe U.3",
+    "norm_name": "phison x100p 15360 гб nvme u 3",
+    "brand": "xp106h0015t3p0116t300",
+    "aliases": [
+      "XP106H0015T3P0116T300 PHISON SSD X100P 15360 ГБ NVMe U.3 (15mm) PCIe NVMe Gen4 1x4 R7400/W6900MB/s 3D TLC 1750K/190K IOP",
+      "XP106H0015T3P0116T300 PHISON SSD X100P 15360GB NVMe U.3 (15mm) PCIe NVMe Gen4 1x4 R7400/W6900MB/s 3D TLC 1750K/190K IOP"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/ssd/XP106H0015T3P0116T300-PHISON-SSD-X100P-15360GB-NVMe-U3-15mm-PCIe-NVMe-Gen4-1x4-R7400-W6900MB-s-3D-TLC-1750K-190K-IOP_894134.html",
+    "price": 849608,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:28.366026+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "Zalman ZM700-TXII",
+    "norm_name": "zalman zm700 txii",
+    "brand": "zalman",
+    "aliases": [
+      "Zalman ZM700-TXII",
+      "Блок питания Zalman ZM700-TXII"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/blok-pitaniya-zalman-zm700-txii/",
+    "price": 4822,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:28.688162+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "DeepCool PF750 750W",
+    "norm_name": "deepcool pf750 750w",
+    "brand": "deepcool",
+    "aliases": [
+      "DeepCool PF750 750W",
+      "Блок питания Deepcool 750W PF750",
+      "Отзывы о блоке питания 750W DeepCool PF750"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/421786/blok-pitaniia-750w-deepcool-pf750",
+    "price": 4340,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:54.513404+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "DeepCool PF750 750W",
+    "norm_name": "deepcool pf750 750w",
+    "brand": "deepcool",
+    "aliases": [
+      "DeepCool PF750 750W",
+      "Блок питания Deepcool 750W PF750",
+      "Отзывы о блоке питания 750W DeepCool PF750"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/blok-pitaniya-deepcool-750w-pf750/",
+    "price": 4738,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:35.649429+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "ACD CR2700 CRPS 2700 Вт",
+    "norm_name": "acd cr2700 crps 2700 вт",
+    "brand": "acd",
+    "aliases": [
+      "ACD CR2700 CRPS 2700 Вт",
+      "Блок питания ACD CR2700 CRPS 2700 Вт"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/power_supply_other/Blok-pitaniya-servernyj-ACD-CR2700-CRPS-2700W-SHVG-735-40-185mm-80PLUS-Platinum-OEM_952511.html",
+    "price": 31881,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:42.073958+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "FSP FSP2500-57APB 2500 Вт (RTL)",
+    "norm_name": "fsp fsp2500 57apb 2500 вт rtl",
+    "brand": "fsp",
+    "aliases": [
+      "FSP FSP2500-57APB 2500 Вт (RTL)",
+      "Блок питания FSP FSP2500-57APB 2500 Вт (RTL)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/power_supply_fsp/Blok-pitaniya-FSP-FSP2500-57APB-2500W-ATX-24-plus-6x4-plus-4x16-plus-3x6-8pin_986262.html",
+    "price": 54521,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:49.326575+03:00"
+  },
+  {
+    "slot": "case",
+    "name": "AeroCool CS-105",
+    "norm_name": "aerocool cs 105",
+    "brand": "matx",
+    "aliases": [
+      "mATX AeroCool CS-105",
+      "Корпус mATX AeroCool CS-105 [4718009152533]"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/aerocool_cs-105_803459.html#reviews",
+    "price": 1490,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:56.494480+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "DeepCool Ice Edge Mini FS V2.0",
+    "norm_name": "deepcool ice edge mini fs v2 0",
+    "brand": "deepcool",
+    "aliases": [
+      "DeepCool Ice Edge Mini FS V2.0",
+      "Кулер Deepcool Ice Edge Mini FS V2.0"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/kuler-deepcool-iceedge-mini-fs-v2-0/",
+    "price": 677,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:43:56.806676+03:00"
+  },
+  {
+    "slot": "case",
+    "name": "Thermaltake AX700 Glass XL-ATX",
+    "norm_name": "thermaltake ax700 glass xl atx",
+    "brand": "bigtower",
+    "aliases": [
+      "Bigtower Thermaltake AX700 Glass XL-ATX без БП с окном",
+      "Корпус Bigtower Thermaltake AX700 Glass XL-ATX без БП с окном"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/cases_thermaltake/CA-11B-00F1WN-00-Thermaltake-AX700-Glass-chernyj-bez-BP-XL-ATX-18x120mm-18x140mm-2x200mm-4xUSB30-audio-bott-PSU_904442.html",
+    "price": 37240,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:03.055175+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "DeepCool Theta 20 PWM",
+    "norm_name": "deepcool theta 20 pwm",
+    "brand": "deepcool",
+    "aliases": [
+      "DeepCool Theta 20 PWM",
+      "Кулер Deepcool Theta 20 PWM"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "kns",
+    "url": "https://www.kns.ru/product/kuler-deepcool-theta-20-pwm/",
+    "price": 592,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:03.465156+03:00"
+  },
+  {
+    "slot": "case",
+    "name": "Zalman ZM-T6 Black",
+    "norm_name": "zalman zm t6 black",
+    "brand": "zalman",
+    "aliases": [
+      "Zalman ZM-T6 Black",
+      "Корпус Zalman ZM-T6 Black",
+      "Отзывы о корпусе Zalman ZM-T6 Black"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/315702/korpus-zalman-zm-t6-black",
+    "price": 3290,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:08.432919+03:00"
+  },
+  {
+    "slot": "case",
+    "name": "PHANTEKS Enthoo Pro II E-ATX",
+    "norm_name": "phanteks enthoo pro ii e atx",
+    "brand": "bigtower",
+    "aliases": [
+      "Bigtower PHANTEKS Enthoo Pro II E-ATX без БП с окном",
+      "Корпус Bigtower PHANTEKS Enthoo Pro II E-ATX без БП с окном"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/cases_phanteks/Bigtower-PHANTEKS-Enthoo-Pro-II-PH-ES620PTG-DBK01-Satin-Black-E-ATX-bez-BP-s-oknom_482316.html",
+    "price": 17908,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:10.073265+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "ID-Cooling SE-224-XTS",
+    "norm_name": "id cooling se 224 xts",
+    "brand": "id",
+    "aliases": [
+      "ID-Cooling SE-224-XTS",
+      "Кулер ID-Cooling SE-224-XTS"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "xcom",
+    "url": "https://www.xcom-shop.ru/id-cooling_se-224-xts_970979.html#reviews",
+    "price": 2023,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:17.699967+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "Thermaltake MAGFloe 360 Ultra (CL-W432-PL12SW-A)",
+    "norm_name": "thermaltake magfloe 360 ultra cl w432 pl12sw a",
+    "brand": "водяное",
+    "aliases": [
+      "Thermaltake MAGFloe 360 Ultra (CL-W432-PL12SW-A)",
+      "Водяное охлаждение Thermaltake MAGFloe MAGFloe 360 Ultra (CL-W432-PL12SW-A)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/thermaltake_coolers/Thermaltake-CL-W432-PL12SW-A-MAGFloe-360-Ultra-ARGB-115x-1200-1700-1851-AM4-AM5-325dB-500-2000ob-min_946177.html",
+    "price": 18297,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:24.064569+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "ID-COOLING SE-224-XTS Black",
+    "norm_name": "id cooling se 224 xts black",
+    "brand": "id",
+    "aliases": [
+      "ID-COOLING SE-224-XTS Black",
+      "Кулер ID-COOLING SE-224-XTS Black",
+      "Отзывы о кулере ID-COOLING SE-224-XTS Black"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "regard",
+    "url": "https://www.regard.ru/product/452936/kuler-id-cooling-se-224-xts-black",
+    "price": 2140,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:29.371302+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "Arctic Liquid Freezer II ACFRE00202A",
+    "norm_name": "arctic liquid freezer ii acfre00202a",
+    "brand": "водяное",
+    "aliases": [
+      "Arctic Liquid Freezer II ACFRE00202A",
+      "Водяное охлаждение Arctic Liquid Freezer II ACFRE00202A (ACFRE00202A)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "nix",
+    "url": "https://www.nix.ru/autocatalog/arctic_cooling/Arctic-ACFRE00202A-Liquid-Freezer-WS360-4710-4pin-4710-4677-600-3000ob-min-vod-ohl_1048395.html",
+    "price": 18141,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:44:31.380166+03:00"
+  },
+  {
+    "slot": "cpu",
+    "name": "AMD Athlon X4 950 OEM",
+    "norm_name": "amd athlon x4 950 oem",
+    "brand": "am4",
+    "aliases": [
+      "AMD Athlon X4 950 OEM",
+      "Процессор AM4 AMD Athlon X4 950 OEM"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/protsessory/186513.htm",
+    "price": 768,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:54:59.508758+03:00"
+  },
+  {
+    "slot": "gpu",
+    "name": "NVIDIA GeForce 210 AFOX 1 ГБ (AF210-1024D3L5)",
+    "norm_name": "nvidia geforce 210 afox 1 гб af210 1024d3l5",
+    "brand": "nvidia",
+    "aliases": [
+      "NVIDIA GeForce 210 AFOX 1 ГБ (AF210-1024D3L5)",
+      "NVIDIA GeForce 210 AFOX 1Gb (AF210-1024D3L5)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/videokarty/533994.htm",
+    "price": 2337,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:55:13.587047+03:00"
+  },
+  {
+    "slot": "motherboard",
+    "name": "Maxsun Milestone B760M D5L V2",
+    "norm_name": "maxsun milestone b760m d5l v2",
+    "brand": "maxsun",
+    "aliases": [
+      "Maxsun Milestone B760M D5L V2"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/materinskie-platy/592902.htm",
+    "price": 2782,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:55:27.764379+03:00"
+  },
+  {
+    "slot": "ram",
+    "name": "Kingston SO-DIMM (KVR16S11/2) · 2 ГБ DDR-III 1600 МГц",
+    "norm_name": "kingston so dimm kvr16s11 2 2 гб ddr iii 1600 мгц",
+    "brand": "2gb",
+    "aliases": [
+      "2 ГБ DDR-III 1600MHz Kingston SO-DIMM (KVR16S11/2)",
+      "Оперативная память 2Gb DDR-III 1600MHz Kingston SO-DIMM (KVR16S11/2)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/moduli-pamyati/287360.htm",
+    "price": 715,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:55:41.536909+03:00"
+  },
+  {
+    "slot": "storage",
+    "name": "ExeGate NextPro (UV500TS60) · 60 ГБ",
+    "norm_name": "exegate nextpro uv500ts60 60 гб",
+    "brand": "ssd",
+    "aliases": [
+      "60 ГБ ExeGate NextPro (UV500TS60)",
+      "Накопитель SSD 60Gb Exegate NextPro (UV500TS60)"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/ssd-nakopiteli/317360.htm",
+    "price": 1494,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:55:55.530359+03:00"
+  },
+  {
+    "slot": "psu",
+    "name": "ExeGate AAA350 350W",
+    "norm_name": "exegate aaa350 350w",
+    "brand": "350w",
+    "aliases": [
+      "ExeGate AAA350 350W",
+      "Блок питания 350W ExeGate AAA350"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/bloki-pitaniya/159085.htm",
+    "price": 583,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:56:09.649903+03:00"
+  },
+  {
+    "slot": "case",
+    "name": "ExeGate BAA-408 Black",
+    "norm_name": "exegate baa 408 black",
+    "brand": "exegate",
+    "aliases": [
+      "ExeGate BAA-408 Black"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/korpusa/563160.htm",
+    "price": 848,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:56:23.532017+03:00"
+  },
+  {
+    "slot": "cooler",
+    "name": "ExeGate EE97379",
+    "norm_name": "exegate ee97379",
+    "brand": "exegate",
+    "aliases": [
+      "ExeGate EE97379",
+      "Кулер Exegate EE97379"
+    ],
+    "specs": {},
+    "key_specs": "",
+    "shop": "compday",
+    "url": "https://www.compday.ru/komplektuyuszie/sistemy-ohlazhdeniya/Kulery_dlya_processorov/321185.htm",
+    "price": 164,
+    "in_stock": true,
+    "checked_at": "2026-12-08 18:56:37.505781+03:00"
+  }
+]

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сохранённые поиски и обновление с Авито</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+</helmet>
+<div style="width: 390px; height: 1640px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="EditorPhone.dc.html" aria-label="Назад к сборке" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; color: #5B6470">Игровая 2026, видеокарта</span>
+      <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Поиски Авито</h1>
+    </div>
+  </div>
+
+  <nav aria-label="Разделы детали" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Цены</a><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Объявления</a><a href="SearchesPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Поиски</a></nav>
+  <sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 15px; color: #5B6470">Сохраните ссылку на выдачу Авито по Москве. Кнопка «Обновить» откроет её в вашем браузере, пролистает страницы и сама вернёт объявления сюда.</p>
+      <sc-for list="{{searches}}" as="q" hint-placeholder-count="3">
+        <div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <span style="font-size: 16px; font-weight: 600">{{q.name}}</span>
+            <button aria-label="Действия с поиском {{q.name}}" style="width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          </div>
+          <span style="font-size: 13px; color: #5B6470; word-break: break-all">{{q.url}}</span>
+          <span style="{{q.freshStyle}}">{{q.fresh}}</span>
+          <a href="Ads.dc.html" style="font-size: 14px; font-weight: 600; min-height: 32px; display: flex; align-items: center">{{q.ads}}</a>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border: 1px dashed #D9DEE3; border-radius: 10px; padding: 14px 16px">
+        <label for="new-search" style="font-size: 14px; font-weight: 600">Добавить поиск</label>
+        <input id="new-search" placeholder="Вставьте ссылку из адресной строки" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 15px Onest, sans-serif; color: #1B1F24">
+        <span style="font-size: 13px; color: #5B6470">Совет: на Авито включите вид «список» и сортировку «по дате». Так видно продавца и описание, а новые объявления всегда на первой странице. Ещё можно добавить 2 поиска.</span>
+      </div>
+      <button onClick="{{goCheck}}" style="height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Обновить с Авито</button>
+      <button style="height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Вставить из скрипта</button>
+      <span style="font-size: 13px; color: #5B6470">Если автоматическое обновление не сработало: на Авито нажмите кнопку скрипта «Скопировать для Сборки Цен» и вставьте сюда. Поиск определится по ссылке.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isCheck}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 20px">
+      <h2 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Что откроем</h2>
+      <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <span><b>2 поиска свежие</b>, возьмём из базы: обновлены 2 ч назад другим пользователем и 40 мин назад вами.</span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2448C7" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        <span><b>1 поиск откроем на Авито</b> в новой вкладке: до 3 страниц, пауза между страницами.</span>
+      </div>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px">Обновить всё равно, даже свежие</label>
+      <span style="font-size: 13px; color: #5B6470">Страниц на поиск меняется в настройках. Капчу на Авито проходите сами, скрипт её не трогает.</span>
+      <div style="display: flex; gap: 8px">
+        <button onClick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif">Отмена</button>
+        <button onClick="{{goRun}}" style="flex: 1; height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Начать</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isRun}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 20px">
+      <h2 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Обновляем</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 15px"><span>«4070 Super, Москва, по дате»</span><span style="font-variant-numeric: tabular-nums; color: #5B6470">стр. 2 из 3</span></div>
+        <div role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-label="Страницы поиска" style="height: 8px; border-radius: 999px; background: #E8EBEE; overflow: hidden"><div style="width: 66%; height: 100%; background: #2448C7"></div></div>
+        <span style="font-size: 13px; color: #5B6470">Найдено 34 объявления, из отслеживаемых 3 из 4</span>
+      </div>
+      <div role="alert" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FFF1D6; color: #8F5200; font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span>Если Авито покажет проверку, перейдите во вкладку и пройдите её. Мы подождём.</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button onClick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif">Остановить</button>
+        <a href="ReportPhone.dc.html" style="flex: 1; height: 48px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Показать отчёт</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px">
+      <span style="font-size: 15px; font-weight: 600">Если скрипт не установлен</span>
+      <span style="font-size: 14px; color: #5B6470">Обновление работает через расширение Tampermonkey и наш скрипт: он открывает Авито в вашем браузере и читает только видимые объявления.</span>
+      <a href="#" style="font-size: 15px; font-weight: 600">Как установить скрипт</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+renderVals() {
+  const step = (this.state && this.state.step) || 'list';
+  const f = 'font-size:13px;font-weight:600;';
+  return {
+    isList: step === 'list', isCheck: step === 'check', isRun: step === 'run',
+    goList: () => this.setState({ step: 'list' }),
+    goCheck: () => this.setState({ step: 'check' }),
+    goRun: () => this.setState({ step: 'run' }),
+    searches: [
+      { name: '4070 Super, по дате', url: 'avito.ru/moskva/tovary_dlya_kompyutera/komplektuyuschie/videokarty?q=4070+super&s=104', fresh: 'Москва, 3 страницы, обновлено 2 ч назад другим пользователем', freshStyle: f + 'color:#5B6470;', ads: '34 объявления, 21 частник' },
+      { name: 'MSI Ventus 4070 Super', url: 'avito.ru/moskva/...videokarty?q=msi+ventus+4070+super&s=104', fresh: 'Москва, 1 страница, обновлено вами 40 мин назад', freshStyle: f + 'color:#5B6470;', ads: '9 объявлений, 6 частников' },
+      { name: '4070 Super, вся Россия', url: 'avito.ru/all/...videokarty?q=4070+super', fresh: 'В ссылке вся Россия: в медиану возьмём только Москву. Поставьте город на Авито.', freshStyle: f + 'color:#8F5200;', ads: '50 объявлений, из Москвы 16' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

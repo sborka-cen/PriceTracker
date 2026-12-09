@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Уведомления</title>
+
+
+
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="NotifPhone">
+<x-dc>
+
+<div style="width: 390px; height: 1100px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Уведомления</h1>
+<button style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Прочитать все</button>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+<button aria-pressed="true" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Все</button>
+<button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Цены</button>
+<button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Авито</button>
+<button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Совместимость</button>
+</div>
+<template as="n" data-as="n" data-loop="items" hint-placeholder-count="6" list="{{items}}">
+<a href="{{n.href}}" style="{{n.box}}">
+<span aria-hidden="true" style="{{n.dot}}"></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+<div style="display: flex; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; color: #5B6470">{{n.where}}</span>
+<span style="font-size: 13px; color: #5B6470; flex: none">{{n.when}}</span>
+</div>
+<span style="font-size: 15px; font-weight: 600">{{n.title}}</span>
+<span style="font-size: 14px; color: #5B6470">{{n.text}}</span>
+<span style="font-size: 12px; color: #5B6470">{{n.channel}}</span>
+</div>
+</a>
+</template>
+<span style="font-size: 13px; color: #5B6470; text-align: center">Уведомления хранятся 90 дней.</span>
+</div>
+</x-dc>
+
+</body>
+</html>

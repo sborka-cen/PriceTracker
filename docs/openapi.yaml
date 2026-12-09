@@ -1,0 +1,1309 @@
+openapi: 3.1.0
+info:
+  title: Сборка Цен API
+  version: 0.1.0-draft
+  description: |
+    Черновик контракта спринта 0 (29.10.2026). Выведен из docs/SCREENS.md (экраны S01–S15)
+    и docs/schema.sql. Из этого файла генерируется TypeScript-клиент; пока сервера нет,
+    клиент работает на моках по примерам отсюда.
+
+    Общие правила:
+    - Все пути с префиксом /api (Caddy пересылает /api в FastAPI).
+    - Авторизация: httpOnly-cookie `session`, выдаётся при входе и регистрации.
+    - Деньги: целые рубли (integer). Время: ISO 8601 UTC.
+    - Чужая сборка: 404 (не 403), чтобы не раскрывать, что такой id есть.
+    - Ошибки в одном формате `Error`.
+servers:
+  - url: /api
+security:
+  - session: []
+
+tags:
+  - name: auth
+    description: S01, S02, S10 профиль
+  - name: builds
+    description: S03, S04, S07, S08, S14
+  - name: catalog
+    description: S05, S06
+  - name: avito
+    description: S11, S12, S12б, S13, S13б, S15
+  - name: notifications
+    description: S09, правила S06/S10
+  - name: service
+
+paths:
+  # ---------------- Вход и профиль ----------------
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Регистрация (S02), сразу ставит cookie
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201':
+          description: Создан, вход выполнен
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Вход (S01)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Вход выполнен
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Выход, удаляет сессию
+      responses:
+        '204': { description: Вышли }
+  /me:
+    get:
+      tags: [auth]
+      summary: Текущий пользователь и настройки (S10, каркас, счётчик уведомлений)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    patch:
+      tags: [auth]
+      summary: Сохранить настройки (S10)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MeUpdate' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /me/password:
+    post:
+      tags: [auth]
+      summary: Сменить пароль (S10)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password: { type: string }
+                new_password: { type: string, minLength: 8 }
+      responses:
+        '204': { description: 'Сменён, остальные сессии закрыты' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /me/telegram/link-code:
+    post:
+      tags: [auth]
+      summary: Код привязки Telegram (S10); пользователь шлёт боту /start <code>
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code, bot_url, expires_at]
+                properties:
+                  code: { type: string, example: K7P2QX }
+                  bot_url: { type: string, format: uri, example: 'https://t.me/sborka_cen_bot?start=K7P2QX' }
+                  expires_at: { type: string, format: date-time }
+  /me/telegram:
+    delete:
+      tags: [auth]
+      summary: Отвязать Telegram (S10)
+      responses:
+        '204': { description: Отвязан }
+
+  # ---------------- Сборки ----------------
+  /builds:
+    get:
+      tags: [builds]
+      summary: Мои сборки (S03)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/BuildListItem' }
+    post:
+      tags: [builds]
+      summary: Создать сборку; сервер создаёт 8 пустых слотов
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BuildCreate' }
+      responses:
+        '201':
+          description: Создана
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Build' }
+  /builds/{build_id}:
+    parameters: [{ $ref: '#/components/parameters/BuildId' }]
+    get:
+      tags: [builds]
+      summary: Сборка со слотами (S04) и коротким итогом
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Build' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [builds]
+      summary: Название, заметка, бюджет
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BuildCreate' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Build' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [builds]
+      summary: Удалить сборку (S03)
+      responses:
+        '204': { description: Удалена }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /builds/{build_id}/duplicate:
+    parameters: [{ $ref: '#/components/parameters/BuildId' }]
+    post:
+      tags: [builds]
+      summary: Дублировать сборку (S14)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DuplicateRequest' }
+      responses:
+        '201':
+          description: Копия
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Build' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /builds/{build_id}/slots/{slot}:
+    parameters:
+      - { $ref: '#/components/parameters/BuildId' }
+      - { $ref: '#/components/parameters/Slot' }
+    put:
+      tags: [builds]
+      summary: Выбрать или заменить модель, переключить источник (S04, S05, S06 «добавить в сборку»)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model_id: { type: [integer, 'null'] }
+                source: { $ref: '#/components/schemas/PriceSource' }
+      responses:
+        '200':
+          description: Слот после изменения (с меткой совместимости)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BuildSlot' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [builds]
+      summary: Убрать модель из слота (поиски и отслеживаемые объявления слота удаляются)
+      responses:
+        '204': { description: Слот пуст }
+  /builds/{build_id}/summary:
+    parameters: [{ $ref: '#/components/parameters/BuildId' }]
+    get:
+      tags: [builds]
+      summary: Итог сборки (S07)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BuildSummary' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /builds/{build_id}/history:
+    parameters:
+      - { $ref: '#/components/parameters/BuildId' }
+      - { $ref: '#/components/parameters/Period' }
+    get:
+      tags: [builds]
+      summary: История цен сборки (S08)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BuildHistory' }
+
+  # ---------------- Каталог ----------------
+  /models:
+    get:
+      tags: [catalog]
+      summary: Выбор модели (S05)
+      parameters:
+        - { name: slot, in: query, required: true, schema: { $ref: '#/components/schemas/SlotKind' } }
+        - { name: q, in: query, schema: { type: string } }
+        - name: build_id
+          in: query
+          description: Если передан, у каждой модели пометка совместимости с остальными слотами
+          schema: { type: integer }
+        - name: specs
+          in: query
+          description: Фильтры слота, например specs[socket]=AM5&specs[memory_type]=DDR5
+          style: deepObject
+          explode: true
+          schema: { type: object, additionalProperties: { type: string } }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ModelListItem' }
+                  total: { type: integer }
+  /models/{model_id}:
+    parameters: [{ $ref: '#/components/parameters/ModelId' }]
+    get:
+      tags: [catalog]
+      summary: Карточка модели (S06)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ModelDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /models/{model_id}/history:
+    parameters:
+      - { $ref: '#/components/parameters/ModelId' }
+      - { $ref: '#/components/parameters/Period' }
+    get:
+      tags: [catalog]
+      summary: 'График модели (S06): мин. новое и медиана б/у по дням'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ModelPricePoint' }
+  /models/{model_id}/listings:
+    parameters: [{ $ref: '#/components/parameters/ModelId' }]
+    get:
+      tags: [catalog, avito]
+      summary: Объявления Авито по модели (S06)
+      parameters:
+        - { $ref: '#/components/parameters/ListingSort' }
+        - { $ref: '#/components/parameters/OnlyPrivate' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListingPage' }
+
+  # ---------------- Поиски Авито ----------------
+  /builds/{build_id}/slots/{slot}/searches:
+    parameters:
+      - { $ref: '#/components/parameters/BuildId' }
+      - { $ref: '#/components/parameters/Slot' }
+    get:
+      tags: [avito]
+      summary: Поиски Авито слота (S12)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/SlotSearch' }
+    post:
+      tags: [avito]
+      summary: Добавить поиск по ссылке (S12); сервер нормализует URL и находит общий avito_search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, format: uri }
+                label: { type: string }
+      responses:
+        '201':
+          description: Добавлен
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SlotSearch' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422':
+          description: Не ссылка на поиск Авито или превышен лимит (5 на слот, 30 всего)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /slot-searches/{slot_search_id}:
+    parameters:
+      - { name: slot_search_id, in: path, required: true, schema: { type: integer } }
+    patch:
+      tags: [avito]
+      summary: Переименовать поиск
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [label]
+              properties:
+                label: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SlotSearch' }
+    delete:
+      tags: [avito]
+      summary: Удалить поиск из слота (общий avito_search остаётся до очистки)
+      responses:
+        '204': { description: Удалён }
+  /searches/{search_id}/listings:
+    parameters:
+      - { name: search_id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [avito]
+      summary: Объявления поиска (S12б) с пояснением медианы
+      parameters:
+        - { $ref: '#/components/parameters/ListingSort' }
+        - { $ref: '#/components/parameters/OnlyPrivate' }
+        - { name: hide_on_order, in: query, schema: { type: boolean, default: false } }
+        - { name: hide_other_cities, in: query, schema: { type: boolean, default: true } }
+        - { name: only_below_market, in: query, schema: { type: boolean, default: false } }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListingPage' }
+
+  # ---------------- Обновление с Авито ----------------
+  /avito/refresh-plan:
+    post:
+      tags: [avito]
+      summary: S13 шаг 1. Какие поиски свежие (берём из базы), какие открыть на Авито
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                build_id: { type: integer }
+                slot: { $ref: '#/components/schemas/SlotKind' }
+                search_ids:
+                  type: array
+                  items: { type: integer }
+                  description: Если пусто, все поиски слота или сборки
+                force: { type: boolean, default: false, description: «Обновить всё равно» }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RefreshPlan' }
+  /listings/sync:
+    post:
+      tags: [avito]
+      summary: Приём объявлений от userscript (S13 авто, S12 «Вставить из скрипта», S11 импорт)
+      description: |
+        До 1000 объявлений за запрос, не чаще 6 запросов в минуту (значения в setting).
+        Записи без id, с URL не на avito.ru или с ценой вне пределов отбрасываются и перечисляются в отчёте.
+        Ответ сохраняется в sync_batch и доступен по GET /sync-batches/{id}.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SyncRequest' }
+      responses:
+        '200':
+          description: Отчёт об изменениях (S13б)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncReport' }
+        '413':
+          description: Больше 1000 объявлений
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /listings/import/preview:
+    post:
+      tags: [avito]
+      summary: S11 разбор вставленного JSON без записи; распознанные модели и отброшенные записи
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ScriptPayload' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ImportPreview' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /sync-batches/{batch_id}:
+    parameters:
+      - { name: batch_id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [avito]
+      summary: Отчёт S13б повторно (по ссылке из уведомления или после перезагрузки)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncReport' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  # ---------------- Объявления ----------------
+  /listings/{listing_id}:
+    parameters: [{ $ref: '#/components/parameters/ListingId' }]
+    get:
+      tags: [avito]
+      summary: Объявление (S15)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListingDetail' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /listings/{listing_id}/corrections:
+    parameters: [{ $ref: '#/components/parameters/ListingId' }]
+    post:
+      tags: [avito]
+      summary: Поправка, общая для всех (S15; «Отметить снятым» в S13б)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind]
+              properties:
+                kind: { $ref: '#/components/schemas/CorrectionKind' }
+                model_id: { type: integer, description: Для other_model }
+      responses:
+        '200':
+          description: Объявление после поправки
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Listing' }
+  /builds/{build_id}/slots/{slot}/tracked/{listing_id}:
+    parameters:
+      - { $ref: '#/components/parameters/BuildId' }
+      - { $ref: '#/components/parameters/Slot' }
+      - { $ref: '#/components/parameters/ListingId' }
+    put:
+      tags: [avito]
+      summary: Отслеживать объявление в слоте
+      responses:
+        '204': { description: Отслеживается }
+    delete:
+      tags: [avito]
+      summary: Перестать отслеживать
+      responses:
+        '204': { description: Не отслеживается }
+
+  # ---------------- Уведомления и правила ----------------
+  /notifications:
+    get:
+      tags: [notifications]
+      summary: Центр уведомлений (S09)
+      parameters:
+        - { name: kind, in: query, schema: { $ref: '#/components/schemas/NotificationKind' } }
+        - { name: unread, in: query, schema: { type: boolean } }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, unread_count]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Notification' }
+                  unread_count: { type: integer }
+  /notifications/{notification_id}/read:
+    parameters:
+      - { name: notification_id, in: path, required: true, schema: { type: integer } }
+    post:
+      tags: [notifications]
+      summary: Отметить прочитанным
+      responses:
+        '204': { description: OK }
+  /notifications/read-all:
+    post:
+      tags: [notifications]
+      summary: Прочитать все
+      responses:
+        '204': { description: OK }
+  /rules:
+    get:
+      tags: [notifications]
+      summary: Правила уведомлений (S10 по умолчанию, S06 по модели)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Rule' }
+    post:
+      tags: [notifications]
+      summary: Создать правило («сообщить, когда дешевле X»)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RuleInput' }
+      responses:
+        '201':
+          description: Создано
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rule' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /rules/{rule_id}:
+    parameters:
+      - { name: rule_id, in: path, required: true, schema: { type: integer } }
+    patch:
+      tags: [notifications]
+      summary: Изменить правило
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RuleInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rule' }
+    delete:
+      tags: [notifications]
+      summary: Удалить правило
+      responses:
+        '204': { description: Удалено }
+
+  # ---------------- Служебное ----------------
+  /health:
+    get:
+      tags: [service]
+      summary: Жив ли API и БД
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  db: { type: boolean }
+  /userscript/latest:
+    get:
+      tags: [service]
+      summary: Актуальная версия userscript и ссылка на установку (S10, S13 «скрипт не найден»)
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, install_url]
+                properties:
+                  version: { type: string, example: 0.2.0 }
+                  install_url: { type: string, format: uri }
+
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: session
+
+  headers:
+    SessionCookie:
+      description: 'session=<token>; HttpOnly; Secure; SameSite=Lax; Path=/'
+      schema: { type: string }
+
+  parameters:
+    BuildId: { name: build_id, in: path, required: true, schema: { type: integer } }
+    ModelId: { name: model_id, in: path, required: true, schema: { type: integer } }
+    ListingId: { name: listing_id, in: path, required: true, schema: { type: integer } }
+    Slot: { name: slot, in: path, required: true, schema: { $ref: '#/components/schemas/SlotKind' } }
+    Period:
+      name: period
+      in: query
+      schema: { type: integer, enum: [7, 30, 90], default: 30 }
+    Limit: { name: limit, in: query, schema: { type: integer, default: 50, maximum: 200 } }
+    Offset: { name: offset, in: query, schema: { type: integer, default: 0 } }
+    ListingSort:
+      name: sort
+      in: query
+      schema: { type: string, enum: [price, deviation, first_seen], default: price }
+    OnlyPrivate:
+      name: only_private
+      in: query
+      schema: { type: boolean, default: true }
+
+  responses:
+    Unauthorized:
+      description: Нет сессии или неверный email/пароль
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Нет такого объекта или он чужой
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Уже существует (email занят, поиск уже добавлен)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Validation:
+      description: Неверные данные
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TooManyRequests:
+      description: Превышен лимит частоты
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    # ---------- Перечисления (как в schema.sql) ----------
+    SlotKind:
+      type: string
+      enum: [cpu, gpu, motherboard, ram, storage, psu, case, cooler]
+    PriceSource:
+      type: string
+      enum: [new, used, auto]
+    ListingStatus:
+      type: string
+      enum: [active, stale, removed]
+    ListingCondition:
+      type: string
+      enum: [new, used, unknown]
+    CorrectionKind:
+      type: string
+      enum: [is_shop, is_private, other_model, removed, still_selling]
+    NotificationKind:
+      type: string
+      enum: [build_cheaper, target_reached, below_median, incompatible_swap, search_stale]
+    StopReason:
+      type: string
+      enum: [pages_limit, all_tracked_found, no_more_pages, captcha, user_stopped]
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, example: search_limit }
+        message: { type: string, example: 'В слоте уже 5 поисков' }
+        details: { type: object }
+
+    # ---------- Пользователь ----------
+    RegisterRequest:
+      type: object
+      required: [email, password, accept_terms]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        accept_terms: { type: boolean, const: true }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    Me:
+      type: object
+      required: [id, email, city, avito_pages_per_search, unread_notifications]
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        city: { type: string, example: moskva }
+        telegram:
+          type: [object, 'null']
+          properties:
+            username: { type: string, example: '@gordeev' }
+            linked_at: { type: string, format: date-time }
+        avito_pages_per_search: { type: integer, minimum: 1, maximum: 10, default: 3 }
+        quiet_hours:
+          type: [object, 'null']
+          properties:
+            from: { type: string, example: '23:00' }
+            to: { type: string, example: '08:00' }
+        userscript:
+          type: [object, 'null']
+          properties:
+            version: { type: string }
+            seen_at: { type: string, format: date-time }
+            outdated: { type: boolean }
+        unread_notifications: { type: integer }
+    MeUpdate:
+      type: object
+      properties:
+        avito_pages_per_search: { type: integer, minimum: 1, maximum: 10 }
+        quiet_hours:
+          type: [object, 'null']
+          properties:
+            from: { type: string }
+            to: { type: string }
+
+    # ---------- Цены ----------
+    NewPrice:
+      type: object
+      description: Лучшая цена нового в слоте/модели
+      properties:
+        price: { type: integer, example: 41990 }
+        shop: { type: string, example: Регард }
+        url: { type: string, format: uri }
+        updated_at: { type: string, format: date-time }
+    UsedMedian:
+      type: object
+      description: Медиана б/у по паре «модель + город»
+      properties:
+        median: { type: integer, example: 34500 }
+        min: { type: integer }
+        max: { type: integer }
+        count: { type: integer, example: 23, description: «по 23 объявлениям» }
+        updated_at: { type: string, format: date-time }
+    CompatIssue:
+      type: object
+      required: [level, text, slots]
+      properties:
+        level: { type: string, enum: [error, warning] }
+        text: { type: string, example: 'Сокет AM4 ≠ AM5' }
+        slots:
+          type: array
+          items: { $ref: '#/components/schemas/SlotKind' }
+
+    # ---------- Сборки ----------
+    BuildCreate:
+      type: object
+      properties:
+        name: { type: string, example: Игровая }
+        note: { type: [string, 'null'] }
+        budget: { type: [integer, 'null'] }
+    BuildTotals:
+      type: object
+      properties:
+        total_new: { type: [integer, 'null'], example: 165580 }
+        total_best: { type: [integer, 'null'], example: 148320 }
+        savings: { type: [integer, 'null'], example: 17260 }
+        savings_pct: { type: [number, 'null'], example: 10.4 }
+    BuildListItem:
+      allOf:
+        - { $ref: '#/components/schemas/BuildTotals' }
+        - type: object
+          required: [id, name, filled_slots, compat_issues, updated_at]
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            note: { type: [string, 'null'] }
+            change_7d: { type: [integer, 'null'], example: -3100, description: изменение «лучшего сочетания» за 7 дней }
+            compat_issues: { type: integer, description: число предупреждений и ошибок }
+            filled_slots: { type: integer, maximum: 8 }
+            updated_at: { type: string, format: date-time }
+    BuildSlot:
+      type: object
+      required: [slot, source]
+      properties:
+        slot: { $ref: '#/components/schemas/SlotKind' }
+        model:
+          oneOf:
+            - { $ref: '#/components/schemas/ModelListItem' }
+            - { type: 'null' }
+        source: { $ref: '#/components/schemas/PriceSource' }
+        chosen: { type: [string, 'null'], enum: [new, used, null], description: что выбрал «авто» или пользователь }
+        best_new: { oneOf: [{ $ref: '#/components/schemas/NewPrice' }, { type: 'null' }] }
+        used: { oneOf: [{ $ref: '#/components/schemas/UsedMedian' }, { type: 'null' }] }
+        tracked_count: { type: integer }
+        searches_count: { type: integer }
+        compat: { type: [string, 'null'], enum: [ok, warning, error, null] }
+    Build:
+      allOf:
+        - { $ref: '#/components/schemas/BuildTotals' }
+        - type: object
+          required: [id, name, slots]
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            note: { type: [string, 'null'] }
+            budget: { type: [integer, 'null'] }
+            slots:
+              type: array
+              minItems: 8
+              maxItems: 8
+              items: { $ref: '#/components/schemas/BuildSlot' }
+            compat_issues:
+              type: array
+              items: { $ref: '#/components/schemas/CompatIssue' }
+            updated_at: { type: string, format: date-time }
+    BuildSummary:
+      allOf:
+        - { $ref: '#/components/schemas/BuildTotals' }
+        - type: object
+          required: [lines, compat_issues, estimate_text]
+          properties:
+            lines:
+              type: array
+              items:
+                type: object
+                properties:
+                  slot: { $ref: '#/components/schemas/SlotKind' }
+                  model_name: { type: string }
+                  chosen: { type: string, enum: [new, used] }
+                  where: { type: string, example: 'Регард' }
+                  price: { type: integer }
+            compat_issues:
+              type: array
+              items: { $ref: '#/components/schemas/CompatIssue' }
+            oldest_data_at: { type: [string, 'null'], format: date-time, description: «на сколько свежие данные» }
+            estimate_text: { type: string, description: смета текстом для «Скопировать» }
+    DuplicateRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, example: 'Для клиента: Иван' }
+        note: { type: [string, 'null'] }
+        budget: { type: [integer, 'null'], example: 70000 }
+        copy_models: { type: boolean, default: true }
+        copy_sources: { type: boolean, default: true }
+        copy_searches: { type: boolean, default: true }
+        copy_rules: { type: boolean, default: false }
+    BuildHistory:
+      type: object
+      required: [points, events]
+      properties:
+        points:
+          type: array
+          items:
+            type: object
+            properties:
+              day: { type: string, format: date }
+              total_new: { type: [integer, 'null'] }
+              total_best: { type: [integer, 'null'] }
+        events:
+          type: array
+          items:
+            type: object
+            properties:
+              at: { type: string, format: date-time }
+              slot: { $ref: '#/components/schemas/SlotKind' }
+              text: { type: string, example: 'Видеокарта: −2 400 ₽ в Регарде' }
+              delta: { type: [integer, 'null'] }
+
+    # ---------- Каталог ----------
+    ModelListItem:
+      type: object
+      required: [id, slot, name]
+      properties:
+        id: { type: integer }
+        slot: { $ref: '#/components/schemas/SlotKind' }
+        brand: { type: string, example: AMD }
+        name: { type: string, example: Ryzen 7 7800X3D }
+        key_specs: { type: [string, 'null'], example: 'AM5 · 8 ядер · 120 Вт' }
+        price_from: { type: [integer, 'null'] }
+        used_median: { type: [integer, 'null'] }
+        incompatible: { type: [string, 'null'], example: 'Сокет AM5 ≠ LGA1700', description: только при build_id }
+    ModelDetail:
+      allOf:
+        - { $ref: '#/components/schemas/ModelListItem' }
+        - type: object
+          properties:
+            specs: { type: object, additionalProperties: true }
+            offers:
+              type: array
+              items: { $ref: '#/components/schemas/Offer' }
+            used: { oneOf: [{ $ref: '#/components/schemas/UsedMedian' }, { type: 'null' }] }
+    Offer:
+      type: object
+      required: [shop, url]
+      properties:
+        shop: { type: string, example: Регард }
+        url: { type: string, format: uri }
+        price: { type: [integer, 'null'] }
+        in_stock: { type: [boolean, 'null'] }
+        updated_at: { type: [string, 'null'], format: date-time }
+    ModelPricePoint:
+      type: object
+      properties:
+        day: { type: string, format: date }
+        new_min: { type: [integer, 'null'] }
+        used_median: { type: [integer, 'null'] }
+        used_count: { type: integer }
+
+    # ---------- Авито ----------
+    SlotSearch:
+      type: object
+      required: [id, search_id, label, url]
+      properties:
+        id: { type: integer, description: id привязки к слоту (build_slot_search) }
+        search_id: { type: integer, description: id общего avito_search }
+        label: { type: string }
+        url: { type: string, format: uri }
+        city: { type: [string, 'null'], example: moskva }
+        city_warning: { type: boolean, description: город в ссылке не Москва }
+        last_synced_at: { type: [string, 'null'], format: date-time }
+        synced_by_me: { type: [boolean, 'null'], description: «вами» или «другим пользователем» }
+        pages_synced: { type: [integer, 'null'] }
+        is_fresh: { type: boolean }
+    RefreshPlan:
+      type: object
+      required: [fresh, to_open, pages_per_search]
+      properties:
+        fresh:
+          type: array
+          description: Берём из базы
+          items: { $ref: '#/components/schemas/SlotSearch' }
+        to_open:
+          type: array
+          description: Открыть во вкладке по очереди (не больше 5 за раз)
+          items:
+            allOf:
+              - { $ref: '#/components/schemas/SlotSearch' }
+              - type: object
+                properties:
+                  tracked_avito_ids:
+                    type: array
+                    items: { type: string }
+                    description: Для остановки all_tracked_found; недавно виденные в других поисках сюда не входят
+        pages_per_search: { type: integer, example: 3 }
+    ScriptAd:
+      type: object
+      description: Объявление в JSON от userscript (SCREENS.md, формат v0.2)
+      required: [id, url, title, price]
+      properties:
+        id: { type: string, example: '8303561201' }
+        url: { type: string, format: uri }
+        city: { type: [string, 'null'], example: moskva }
+        title: { type: string }
+        price: { type: integer }
+        place: { type: [string, 'null'] }
+        snippet: { type: [string, 'null'] }
+        seller:
+          type: [object, 'null']
+          properties:
+            name: { type: [string, 'null'] }
+            rating: { type: [number, 'null'] }
+            reviews: { type: [integer, 'null'] }
+            logo: { type: boolean }
+            storefront: { type: boolean }
+        badges:
+          type: array
+          items: { type: string }
+        reserved: { type: boolean, default: false }
+        date: { type: [string, 'null'] }
+        page: { type: [integer, 'null'] }
+    ScriptPayload:
+      type: object
+      description: Один поиск, как его копирует или передаёт userscript
+      required: [source, version, searchUrl, ads]
+      properties:
+        source: { type: string, const: sborka-cen-userscript }
+        version: { type: string, example: 0.2.0 }
+        searchUrl: { type: string, format: uri }
+        city: { type: [string, 'null'] }
+        view: { type: string, enum: [list, gallery, unknown] }
+        pages:
+          type: array
+          items: { type: integer }
+        stoppedBecause: { $ref: '#/components/schemas/StopReason' }
+        copiedAt: { type: string, format: date-time }
+        ads:
+          type: array
+          maxItems: 1000
+          items: { $ref: '#/components/schemas/ScriptAd' }
+      example:
+        source: sborka-cen-userscript
+        version: 0.2.0
+        searchUrl: 'https://www.avito.ru/moskva/tovary_dlya_kompyutera/komplektuyuschie/videokarty?q=rtx+5070&s=104'
+        city: moskva
+        view: list
+        pages: [1, 2, 3]
+        stoppedBecause: pages_limit
+        copiedAt: '2026-10-28T12:00:00Z'
+        ads:
+          - id: '8303561201'
+            url: 'https://www.avito.ru/moskva/tovary_dlya_kompyutera/msi_geforce_rtx_5070_8303561201'
+            city: moskva
+            title: Msi geforce rtx 5070 gaming trio
+            price: 78990
+            place: 'Москва, Багратионовский проезд, 7к3'
+            snippet: 'Новая Оригинальная…'
+            seller: { name: 'IVAM | Выгодная техника', rating: 4.8, reviews: 245, logo: true, storefront: true }
+            badges: ['Документы проверены', 'Продвинуто']
+            reserved: false
+            date: null
+            page: 1
+    SyncRequest:
+      type: object
+      required: [kind, searches]
+      properties:
+        kind:
+          type: string
+          enum: [refresh, paste, import]
+          description: refresh = S13 авто, paste = «Вставить из скрипта» S12, import = S11
+        build_id: { type: integer, description: Для отчёта «итог до и после» }
+        slot:
+          $ref: '#/components/schemas/SlotKind'
+          description: Только для import, куда привязать
+        model_overrides:
+          type: object
+          description: Только для import, исправленные модели «avito_id → model_id»
+          additionalProperties: { type: integer }
+        searches:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items: { $ref: '#/components/schemas/ScriptPayload' }
+    ReportItem:
+      type: object
+      required: [listing]
+      properties:
+        listing: { $ref: '#/components/schemas/Listing' }
+        old_price: { type: [integer, 'null'] }
+        new_price: { type: [integer, 'null'] }
+    SyncReport:
+      type: object
+      required: [batch_id, cheaper, pricier, unchanged, new, reserved, not_found, rejected]
+      properties:
+        batch_id: { type: integer }
+        cheaper: { type: array, items: { $ref: '#/components/schemas/ReportItem' } }
+        pricier: { type: array, items: { $ref: '#/components/schemas/ReportItem' } }
+        unchanged: { type: array, items: { $ref: '#/components/schemas/ReportItem' } }
+        new: { type: array, items: { $ref: '#/components/schemas/ReportItem' } }
+        reserved: { type: array, items: { $ref: '#/components/schemas/ReportItem' } }
+        not_found:
+          type: array
+          description: Отслеживаемые, не найденные в первых N страницах (не значит «снято»)
+          items: { $ref: '#/components/schemas/ReportItem' }
+        rejected:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: [string, 'null'] }
+              reason: { type: string, example: 'URL не на avito.ru' }
+        build_before: { oneOf: [{ $ref: '#/components/schemas/BuildTotals' }, { type: 'null' }] }
+        build_after: { oneOf: [{ $ref: '#/components/schemas/BuildTotals' }, { type: 'null' }] }
+    ImportPreview:
+      type: object
+      required: [search_url, ads, rejected]
+      properties:
+        search_url: { type: string }
+        city: { type: [string, 'null'] }
+        ads:
+          type: array
+          items:
+            type: object
+            properties:
+              ad: { $ref: '#/components/schemas/ScriptAd' }
+              model:
+                oneOf:
+                  - { $ref: '#/components/schemas/ModelListItem' }
+                  - { type: 'null' }
+                description: null = «не распознано»
+              suggested_slot: { oneOf: [{ $ref: '#/components/schemas/SlotKind' }, { type: 'null' }] }
+        rejected:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: [string, 'null'] }
+              reason: { type: string }
+    Listing:
+      type: object
+      description: Длинная карточка объявления (S06, S12б, S13б)
+      required: [id, avito_id, url, title, price, status]
+      properties:
+        id: { type: integer }
+        avito_id: { type: string }
+        url: { type: string, format: uri }
+        title: { type: string }
+        price: { type: integer }
+        deviation_pct: { type: [number, 'null'], example: -18, description: 'от медианы, «ниже рынка на 18%»' }
+        snippet: { type: [string, 'null'] }
+        place: { type: [string, 'null'] }
+        city: { type: [string, 'null'] }
+        other_city: { type: boolean }
+        condition: { $ref: '#/components/schemas/ListingCondition' }
+        seller:
+          type: object
+          properties:
+            name: { type: [string, 'null'] }
+            rating: { type: [number, 'null'] }
+            reviews: { type: [integer, 'null'] }
+        is_shop: { type: [boolean, 'null'], description: null = не знаем }
+        on_order: { type: boolean }
+        promoted: { type: boolean }
+        avito_guarantee: { type: boolean }
+        reserved: { type: boolean }
+        status: { $ref: '#/components/schemas/ListingStatus' }
+        tracked: { type: boolean, description: отслеживается в какой-то моей сборке }
+        model_id: { type: [integer, 'null'] }
+        first_seen_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time }
+    ListingPage:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Listing' }
+        total: { type: integer }
+        median:
+          type: object
+          description: '«по 11 частникам, не учтены: 5 магазинов, 3 из других городов, 1 забронировано»'
+          properties:
+            value: { type: [integer, 'null'] }
+            counted: { type: integer }
+            excluded_shops: { type: integer }
+            excluded_other_city: { type: integer }
+            excluded_reserved: { type: integer }
+    ListingDetail:
+      allOf:
+        - { $ref: '#/components/schemas/Listing' }
+        - type: object
+          properties:
+            price_history:
+              type: array
+              items:
+                type: object
+                properties:
+                  at: { type: string, format: date-time }
+                  price: { type: integer }
+            found_in:
+              type: array
+              items:
+                type: object
+                properties:
+                  search_id: { type: integer }
+                  label: { type: string }
+                  last_seen_at: { type: string, format: date-time }
+            seller_other_listings: { type: integer, description: «у продавца ещё N объявлений» }
+            risk: { type: [string, 'null'], example: 'Ниже рынка на 27%, у продавца нет отзывов' }
+            my_corrections:
+              type: array
+              items: { $ref: '#/components/schemas/CorrectionKind' }
+
+    # ---------- Уведомления ----------
+    Notification:
+      type: object
+      required: [id, kind, text, created_at]
+      properties:
+        id: { type: integer }
+        kind: { $ref: '#/components/schemas/NotificationKind' }
+        text: { type: string, example: 'Сборка «Игровая»: −3 100 ₽' }
+        build_id: { type: [integer, 'null'] }
+        model_id: { type: [integer, 'null'] }
+        listing_id: { type: [integer, 'null'] }
+        search_id: { type: [integer, 'null'] }
+        created_at: { type: string, format: date-time }
+        read_at: { type: [string, 'null'], format: date-time }
+    RuleInput:
+      type: object
+      required: [scope, kind]
+      properties:
+        scope: { type: string, enum: [default, build, model, listing] }
+        kind: { $ref: '#/components/schemas/NotificationKind' }
+        build_id: { type: [integer, 'null'] }
+        model_id: { type: [integer, 'null'] }
+        listing_id: { type: [integer, 'null'] }
+        threshold_rub: { type: [integer, 'null'] }
+        threshold_pct: { type: [number, 'null'] }
+        target_price: { type: [integer, 'null'] }
+        to_telegram: { type: boolean, default: true }
+        is_enabled: { type: boolean, default: true }
+    Rule:
+      allOf:
+        - { $ref: '#/components/schemas/RuleInput' }
+        - type: object
+          required: [id]
+          properties:
+            id: { type: integer }

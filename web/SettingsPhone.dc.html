@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>Настройки</title>
+
+
+
+<style>
+body{margin:0}
+a{color:#2448C7}a:hover{color:#1B1F24}
+</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
+<body data-page="SettingsPhone">
+<x-dc>
+
+<div style="width: 390px; height: 1400px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Настройки</h1>
+<section aria-label="Telegram" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Telegram</h2>
+<span style="padding: 3px 10px; border-radius: 999px; background: #E8EBEE; color: #5B6470; font-size: 13px; font-weight: 600">не привязан</span>
+</div>
+<span style="font-size: 14px; color: #5B6470">Откройте бота и отправьте ему код. Код действует 10 минут.</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #F2F4F3">
+<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: .08em">K7M-24Q</span>
+<button aria-label="Скопировать код" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M4 16V5a1 1 0 0 1 1-1h11"></path></svg></button>
+</div>
+<a href="#" style="height: 48px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Открыть бота</a>
+</section>
+<section aria-label="Правила уведомлений" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Когда присылать</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-drop" style="font-size: 14px; font-weight: 600">Сборка подешевела хотя бы на</label>
+<div style="display: flex; gap: 8px">
+<input id="s-drop" inputmode="numeric" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24; font-variant-numeric: tabular-nums" value="1 000"/>
+<select aria-label="Единица" style="height: 44px; padding: 0 10px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 16px Onest, sans-serif; color: #1B1F24"><option>₽</option><option>%</option></select>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-below" style="font-size: 14px; font-weight: 600">Объявление ниже медианы на, %</label>
+<input id="s-below" inputmode="numeric" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24" value="15"/>
+</div>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; font-size: 15px">Замена стала несовместимой<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; font-size: 15px">Не беспокоить с 23:00 до 9:00<input checked="checked" style="width: 22px; height: 22px" type="checkbox"/></label>
+</section>
+<section aria-label="Авито" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Авито</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-pages" style="font-size: 14px; font-weight: 600">Страниц на один поиск</label>
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Меньше страниц" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 20px Onest, sans-serif; color: #1B1F24">−</button>
+<input id="s-pages" inputmode="numeric" style="width: 64px; height: 44px; box-sizing: border-box; text-align: center; border: 1px solid #D9DEE3; border-radius: 6px; font: 600 18px Onest, sans-serif; color: #1B1F24" value="3"/>
+<button aria-label="Больше страниц" style="width: 44px; height: 44px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 20px Onest, sans-serif; color: #1B1F24">+</button>
+</div>
+<span style="font-size: 13px; color: #5B6470">От 1 до 10. Больше страниц: дольше обновление и чаще проверка Авито. Скрипт останавливается раньше, если нашёл все отслеживаемые объявления.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600">Город</span>
+<span style="font-size: 15px">Москва</span>
+<span style="font-size: 13px; color: #5B6470">Другие города появятся позже.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid #E8EBEE">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; font-weight: 600">Скрипт для браузера</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 13px; font-weight: 600">установлен, 0.2.0</span>
+</div>
+<span style="font-size: 13px; color: #5B6470">Работает через расширение Tampermonkey. Открывает Авито только по вашему нажатию и читает видимые объявления.</span>
+<a href="#" style="font-size: 15px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Как установить или обновить</a>
+</div>
+</section>
+<section aria-label="Аккаунт" style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Аккаунт</h2>
+<span style="font-size: 15px">email@example.ru</span>
+<a href="#" style="font-size: 15px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Сменить пароль</a>
+<button style="height: 44px; border: 0; border-radius: 6px; background: #FCE8E6; color: #B42A20; font: 600 15px Onest, sans-serif">Выйти</button>
+</section>
+</div>
+</x-dc>
+
+</body>
+</html>

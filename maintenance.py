@@ -1,0 +1,17 @@
+"""Обслуживание ограниченного окна наблюдений и уведомлений."""
+def maintain(db):
+    cur=db.execute("""select distinct b.user_id,ss.search_id,ss.label from build_slot_search ss join build b on b.id=ss.build_id join avito_search s on s.id=ss.search_id join notification_rule r on r.user_id=b.user_id and r.kind='search_stale' and r.is_enabled where coalesce(s.last_synced_at,s.created_at)<now()-interval '6 hours' and not exists(select 1 from notification n where n.search_id=s.id and n.user_id=b.user_id and n.kind='search_stale' and n.created_at>=current_date)""")
+    for x in cur.fetchall():db.execute("insert into notification(user_id,kind,text,search_id) values(%s,'search_stale',%s,%s)",(x['user_id'],'Пора обновить поиск: '+x['label'],x['search_id']))
+    db.execute("delete from notification where created_at<now()-interval '90 days'")
+    db.execute("delete from user_session where expires_at<now()")
+    db.execute("delete from telegram_link_code where expires_at<now()")
+    db.execute("update listing set status='stale' where status='active' and last_seen_at<now()-interval '14 days'")
+    db.execute("""delete from avito_search s where coalesce(s.last_synced_at,s.created_at)<now()-interval '21 days' and not exists(select 1 from build_slot_search ss where ss.search_id=s.id)""")
+    db.execute("""delete from listing l where last_seen_at<now()-interval '21 days' and not exists(select 1 from tracked_listing t where t.listing_id=l.id) and not exists(select 1 from listing_in_search ls join build_slot_search bs on bs.search_id=ls.search_id where ls.listing_id=l.id)""")
+def below_market(db,mid):
+    from pricing import model
+    median=model(db,mid)['used_median']
+    if not median:return
+    rows=db.execute("""select distinct b.user_id,l.id,l.title,l.price,r.threshold_pct from build b join build_slot bs on bs.build_id=b.id join notification_rule r on r.user_id=b.user_id and r.kind='below_median' and r.is_enabled join listing l on l.model_id=bs.model_id where bs.model_id=%s and l.status='active' and l.city_id=1 and not l.reserved and l.price <= %s*(1-coalesce(r.threshold_pct,15)/100) and (r.build_id is null or r.build_id=b.id) and (r.model_id is null or r.model_id=bs.model_id) and (r.listing_id is null or r.listing_id=l.id) and not exists(select 1 from notification n where n.user_id=b.user_id and n.listing_id=l.id and n.kind='below_median' and (n.payload->>'price')::int=l.price)""",(mid,median)).fetchall()
+    from psycopg.types.json import Jsonb
+    for r in rows:db.execute("insert into notification(user_id,kind,text,model_id,listing_id,payload) values(%s,'below_median',%s,%s,%s,%s)",(r['user_id'],r['title']+': ниже медианы, '+str(r['price'])+' ₽',mid,r['id'],Jsonb({'price':r['price']})))

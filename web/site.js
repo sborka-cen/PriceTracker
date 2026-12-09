@@ -127,14 +127,96 @@ const confirm=pw.parentElement.cloneNode(true);const cp=$('input',confirm);cp.id
 const draw=()=>{tabs.forEach((v,i)=>{v.setAttribute('aria-selected',String(i===Number(reg)));v.style.background=i===Number(reg)?'var(--card)':'transparent'});consent.closest('label').hidden=!reg;consent.closest('label').style.display=reg?'':'none';confirm.style.display=reg?'':'none';txt(submit,reg?'Создать аккаунт':'Войти');pw.autocomplete=reg?'new-password':'current-password'};
 tabs.forEach((v,i)=>act(v,()=>{reg=!!i;draw()}));async function send(){if(!email.value.includes('@'))throw Error('Введите почту');if(reg&&pw.value!==cp.value)throw Error('Пароли различаются');await api('auth/'+(reg?'register':'login'),'POST',{email:email.value,password:pw.value,accept_terms:consent.checked});location.replace(link('Builds',{}))}
 act(submit,send);form.onsubmit=e=>{e.preventDefault();send().catch(e=>message(e.message))};act(findText('a','правилами сервиса'),()=>message('Учебный сервис хранит адрес почты и ваши личные сборки. Цены зависят от источников.'));findText('a','Забыли пароль?')?.remove();for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Почта или пароль не подходят'))n.remove();draw()}
-function buildForm(mode,b={}){const dup=mode==='duplicate',create=mode==='new';const title=dup?'Дублировать сборку':create?'Создать сборку':'Изменить сборку';fieldDialog(title,[['name','Название',dup?b.name+' — копия':b.name||''],['note','Заметка',b.note],['budget','Бюджет, ₽',b.budget,'number'],...(dup?[['copy_models','Копировать модели',true,'checkbox'],['copy_sources','Копировать источники цен',true,'checkbox'],['copy_searches','Копировать поиски Авито',true,'checkbox'],['copy_rules','Копировать правила',false,'checkbox']]:[])],async d=>{let r=await api(dup?'builds/'+b.id+'/duplicate':create?'builds':'builds/'+b.id,create||dup?'POST':'PATCH',{...d,budget:d.budget?+d.budget:null});go('Editor',{build:r.id,model:null})})}
+function buildForm(mode, build = {}) {
+    const duplicate = mode === 'duplicate';
+    const creating = mode === 'new';
+    const title = duplicate ? 'Дублировать сборку' : creating ? 'Создать сборку' : 'Изменить сборку';
+    const fields = [
+        ['name', 'Название', duplicate ? build.name.slice(0, 112) + ' — копия' : build.name],
+        ['note', 'Заметка', build.note],
+        ['budget', 'Бюджет, ₽', build.budget, 'number'],
+    ];
+    if (duplicate) fields.push(
+        ['copy_models', 'Копировать модели', true, 'checkbox'],
+        ['copy_sources', 'Копировать источники цен', true, 'checkbox'],
+        ['copy_searches', 'Копировать поиски Авито', true, 'checkbox'],
+        ['copy_rules', 'Копировать правила', false, 'checkbox'],
+    );
+    fieldDialog(title, fields, async values => {
+        values.name = values.name.trim();
+        if (!values.name) throw Error('Введите название сборки');
+        values.budget = values.budget === '' ? null : Number(values.budget);
+        const path = creating ? 'builds' : 'builds/' + build.id + (duplicate ? '/duplicate' : '');
+        const result = await api(path, creating || duplicate ? 'POST' : 'PATCH', values);
+        if (!creating && !duplicate && page.startsWith('Builds')) location.reload();
+        else go('Editor', {build: result.id, model: null, slot: null});
+    });
+    const dialog = $('dialog[open]');
+    dialog.setAttribute('aria-label', title);
+    const [name, note, budget] = $$('input', dialog);
+    name.required = true;
+    name.maxLength = 120;
+    note.maxLength = 1500;
+    budget.min = 0;
+    budget.max = 2000000000;
+    if (mode === 'edit' && page.startsWith('Builds')) {
+        const remove = btn($('.row-actions', dialog), 'Удалить', async () => {
+            if (!confirm('Удалить сборку «' + build.name + '»?')) return;
+            await api('builds/' + build.id, 'DELETE');
+            location.reload();
+        });
+        remove.style.color = 'var(--destructive)';
+    }
+}
 const chip='padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;';
 const examplePriceNote = 'В сравнении есть демонстрационные цены';
-async function builds(){let data=await api('builds');$('section[aria-label="Дублировать сборку"]')?.remove();
-bind($('x-dc'),{builds:data.map(b=>({...b,best:rub(b.total_best),allNew:rub(b.total_new),filled:b.filled_slots+' из 8 слотов',compat:b.compat_issues?b.compat_issues+' замечаний':'Без замечаний',compatStyle:chip+'background:var(--down-soft)',save:'экономия '+rub(b.savings),trend:b.change_7d==null?'нет истории':rub(b.change_7d),sub:[b.note,b.contains_example_prices?examplePriceNote:null].filter(Boolean).join(' · '),trendStyle:'color:var(--muted-foreground)'}))});nav();const h=$('h1');if(h.nextElementSibling?.tagName==='SPAN')txt(h.nextElementSibling,data.length+' сборок. Суммы пересчитываются при обновлении цен.');
-let plus=findText('button','Создать сборку')||$('button[aria-label*="оздать"]')||$('a[aria-label*="оздать"]');if(!plus)plus=btn(h.parentElement,'Создать сборку',()=>buildForm('new'));act(plus,()=>buildForm('new'));
-for(const row of $$('[data-key]')){let b=data.find(x=>x.id===+row.dataset.key);const a=row.matches('a')?row:$('a',row);if(a)a.href=link('Editor',{build:b.id,model:null});act($('button[aria-label^="Дублировать"]',row),()=>buildForm('duplicate',b));act($('button[aria-label^="Ещё"],button[aria-label^="Действия"]',row),()=>fieldDialog('Изменить сборку',[['name','Название',b.name],['note','Заметка',b.note],['delete','Удалить эту сборку',false,'checkbox']],async d=>{if(d.delete){if(!confirm('Удалить «'+b.name+'»?'))return;await api('builds/'+b.id,'DELETE')}else await api('builds/'+b.id,'PATCH',d);location.reload()}))}
-if(!data.length)empty($('main')||h.parentElement,'Создайте первую сборку, затем выберите комплектующие.')}
+async function builds() {
+    const list = $('.build-list');
+    const template = $('template', list);
+    template.remove();
+    nav();
+    act($('[data-create]'), () => buildForm('new'));
+    const status = el('p', 'Загружаем сборки…');
+    status.setAttribute('role', 'status');
+    list.append(status);
+    list.setAttribute('aria-busy', 'true');
+
+    let data;
+    try {
+        data = await api('builds');
+    } catch (error) {
+        txt(status, error.message);
+        btn(list, 'Повторить загрузку', () => location.reload());
+        return;
+    } finally {
+        list.removeAttribute('aria-busy');
+    }
+    status.remove();
+    if (!data.length) {
+        const emptyState = el('section');
+        emptyState.className = 'build-empty';
+        emptyState.append(el('h2', 'Создайте первую сборку'), el('p', 'Выберите комплектующие, чтобы сравнить стоимость новых и б/у деталей.'));
+        list.append(emptyState);
+        return;
+    }
+    list.append(template);
+    bind(template, {builds: data.map(build => ({
+        ...build,
+        best: rub(build.total_best),
+        allNew: rub(build.total_new),
+        save: rub(build.savings),
+        filled: build.filled_slots + ' из 8 слотов',
+        compat: build.compat_issues ? 'Замечаний: ' + build.compat_issues : build.filled_slots ? 'Без известных конфликтов' : 'Детали не выбраны',
+        trend: build.change_7d == null ? 'Нет истории' : (build.change_7d > 0 ? '+' : '') + rub(build.change_7d),
+        updated: ['Изменена ' + date(build.updated_at), build.contains_example_prices ? examplePriceNote : ''].filter(Boolean).join(' · '),
+    }))});
+    for (const row of $$('[data-key]', list)) {
+        const build = data.find(item => item.id === Number(row.dataset.key));
+        $('h2 a', row).href = link('Editor', {build: build.id, model: null, slot: null});
+        act($('[data-duplicate]', row), () => buildForm('duplicate', build));
+        act($('[data-edit]', row), () => buildForm('edit', build));
+    }
+}
 const box=on=>'display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-12);border-radius:var(--radius-control);'+(on?'background:var(--new-soft);box-shadow:inset 0 0 0 2px var(--new)':'');
 async function editor(){const b=await api('builds/'+bid);const rows=b.slots.map((s,i)=>({id:i+1,slot:names[s.slot],model:s.model?.name||'Выбрать модель',spec:describeModel(s.model),warn:b.compat_issues.filter(x=>x.slots.includes(s.slot)).map(x=>x.text).join(' · '),newLabel:'Новое'+(s.chosen==='new'?', выбрано':''),usedLabel:'Б/у'+(s.chosen==='used'?', выбрано':''),newPrice:rub(s.best_new?.price),usedPrice:rub(s.used?.median),newNote:s.best_new?[s.best_new.shop,s.best_new.origin,date(s.best_new.updated_at)].join(' · '):'Нет предложения',usedNote:s.model?usedNote(s.used):'',newBox:box(s.chosen==='new'),usedBox:box(s.chosen==='used'),searches:s.searches_count?s.searches_count+' поисков':'',badge:s.source,price:rub(b.lines.find(x=>x.slot===s.slot)?.price),other:s.best_new?.origin||''}));
 bind($('x-dc'),{slots:rows});nav();txt($('h1'),b.name);let next=$('h1').nextElementSibling;if(next?.tagName==='SPAN')txt(next,b.filled_slots+' из 8 слотов'+(b.note?' · '+b.note:''));
@@ -158,19 +240,116 @@ const pairs=[...groups[1].children];txt(pairs[0].lastElementChild,rub(b.total_ne
 groups[2].replaceChildren(el('b','Совместимость'),...((b.compat_issues.length?b.compat_issues.map(x=>x.text):[b.filled_slots?'Конфликтов по известным характеристикам нет':'Выберите детали для проверки']).map(x=>el('span',x))));}
 repl('160 240 ₽',rub(b.total_best));repl('−20 480 ₽',rub(b.savings));repl('1 предупреждение','Замечаний: '+b.compat_issues.length);
 act($('button[aria-label="Ещё действия"]'),()=>buildForm('edit',b));act(findText('button','Дублировать'),()=>buildForm('duplicate',b));act(findText('button','Скопировать смету'),()=>copy(b.estimate_text));act(findText('button','Открыть итог'),()=>go('SummaryPhone'));btn($('h1').parentElement,'Изменить название и бюджет',()=>buildForm('edit',b))}
-async function picker(){let data=await api('models?slot='+slot+'&limit=500&build_id='+bid),b=await api('builds/'+bid),selection=b.slots.find(x=>x.slot===slot);const q=$('input[type=search]')||$('input');q.value='';txt($('h1'),names[slot]);repl('Игровая 2026',b.name);for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Процессор Ryzen 7'))txt(n,'Сравнение с выбранными компонентами сборки');
-const template=$('template[data-loop=models]'),parent=template.parentElement;let orig=template.cloneNode(true);template.remove();const filters=$$('button[aria-pressed]');const flags=filters.map(f=>f.getAttribute('aria-pressed')==='true');function draw(){parent.querySelectorAll('[data-key],.empty').forEach(e=>e.remove());const ms=data.items.filter(m=>[m.name,m.key_specs,...(m.aliases||[])].join(' ').toLowerCase().includes(q.value.toLowerCase())&&(!flags[0]||(!m.incompatible.length&&!m.warnings?.length))&&(!flags[1]||m.specs.form==='ATX')&&(!flags[2]||/wi.?fi/i.test(m.name+' '+m.key_specs)));let t=orig.cloneNode(true);parent.append(t);bind(t,{models:ms.map(m=>({id:m.id,name:m.name,spec:describeModel(m),newPrice:rub(m.price_from),usedPrice:rub(m.used_median),compat:[...m.incompatible,...(m.warnings||[])].map(x=>x.text).join('; ')||'Нет известных конфликтов',compatStyle:chip+'color:'+(m.incompatible.length?'var(--up)':m.warnings?.length?'var(--used)':'var(--down)'),btn:selection.model_id===m.id?'Выбрана':m.incompatible.length?'Недоступно':'Выбрать',btnStyle:'padding:var(--space-8) var(--space-16);border:0;border-radius:var(--radius-control);background:var(--primary);color:var(--primary-foreground)',row:'border-top:1px solid var(--muted)'}))});for(let r of $$('[data-key]',parent)){const id=+r.dataset.key;showPhoto($('td a',r)||$('span',r),ms.find(m=>m.id===id));for(const a of $$('a',r))a.href=link('Model',{model:id});const button=$('button',r);if(ms.find(m=>m.id===id)?.incompatible.length){button.disabled=true;button.style.opacity='.5';continue}act(button||r,async()=>{await api('builds/'+bid+'/slots/'+slot,'PUT',{model_id:id,source:'auto'});go('Editor')})}if(!ms.length)empty(parent,'Подходящих моделей не найдено')}
-q.oninput=draw;
-filters.forEach((f,i)=>{
-    if(i>0&&slot!=='motherboard')f.hidden=true;
-    act(f,()=>{
-        flags[i]=!flags[i];
-        f.setAttribute('aria-pressed',String(flags[i]));
-        f.style.background=flags[i]?'var(--primary)':'var(--card)';
-        f.style.color=flags[i]?'var(--primary-foreground)':'var(--foreground)';
-        f.style.borderColor=flags[i]?'var(--primary)':'var(--border)';
+async function picker() {
+    const search = $('.picker-search input');
+    const back = $('.pick-back');
+    const count = $('.pick-count');
+    const body = $('.pick-table tbody');
+    const template = $('template', body);
+    template.remove();
+    const filters = $$('.pick-filters button');
+    const results = $('.pick-table');
+    const emptyState = $('.pick-empty');
+    const tools = $('.pick-tools');
+    txt($('#pick-title'), names[slot] || 'Выбор модели');
+    back.href = link('Editor', {build: bid, slot, model: mid || null});
+    txt(count, 'Загружаем модели…');
+    results.hidden = true;
+    tools.hidden = true;
+    count.setAttribute('aria-busy', 'true');
+    let build, models;
+    try {
+        const query = new URLSearchParams({slot, build_id: bid, limit: 500});
+        const catalog = 'models?' + query;
+        let first;
+        [build, first] = await Promise.all([api('builds/' + bid), api(catalog)]);
+        models = first.items;
+        while (models.length < first.total) {
+            const next = await api(catalog + '&offset=' + models.length);
+            if (!next.items.length) break;
+            models.push(...next.items);
+        }
+    } catch (error) {
+        txt(count, error.message);
+        btn($('.pick-panel'), 'Повторить загрузку', () => location.reload());
+        return;
+    } finally {
+        count.removeAttribute('aria-busy');
+    }
+    const selected = build.slots.find(part => part.slot === slot);
+    if (!selected) {
+        txt(count, 'Такого слота в сборке нет');
+        return;
+    }
+    txt(back, '← ' + build.name);
+    back.href = link('Editor', {build: bid, slot, model: selected.model_id});
+    tools.hidden = false;
+    const compatible = $('[data-filter=compatible]');
+    const atx = $('[data-filter=atx]');
+    const wifi = $('[data-filter=wifi]');
+    atx.hidden = wifi.hidden = slot !== 'motherboard';
+    const pressed = button => !button.hidden && button.getAttribute('aria-pressed') === 'true';
+    const byId = new Map(models.map(model => [model.id, model]));
+
+    function draw() {
+        const term = search.value.trim().toLocaleLowerCase('ru');
+        const visible = models.filter(model => {
+            const searchable = [model.name, describeModel(model), ...(model.aliases || [])].join(' ').toLocaleLowerCase('ru');
+            return searchable.includes(term) && !(pressed(compatible) && model.incompatible.length)
+                && (!pressed(atx) || model.specs?.form?.toUpperCase() === 'ATX')
+                && (!pressed(wifi) || /wi[ -]?fi/i.test(searchable));
+        });
+        body.replaceChildren();
+        results.hidden = !visible.length;
+        emptyState.hidden = !!visible.length;
+        txt(count, 'Показано ' + visible.length + ' из ' + models.length);
+        const rows = visible.map(model => {
+            const incompatible = model.incompatible.length > 0;
+            const warnings = model.warnings || [];
+            const offer = model.best_new;
+            const problems = [...model.incompatible, ...warnings].map(issue => issue.text);
+            return {
+                id: model.id, name: model.name, spec: describeModel(model),
+                level: incompatible ? 'error' : warnings.length ? 'warning' : 'ok',
+                compat: problems.join(' · ') || (build.filled_slots ? 'Без известных конфликтов' : ''),
+                newPrice: rub(model.price_from), usedPrice: rub(model.used_median),
+                origin: offer ? [offer.origin === 'пример каталога' ? 'Пример каталога' : offer.shop, date(offer.updated_at)].join(' · ') : '',
+                sample: model.used_median == null ? (model.used.count ? model.used.count + ' из 3 объявлений' : 'Нет объявлений за 14 дней') : model.used.count + ' объявл. · ' + date(model.used.updated_at),
+                btn: selected.model_id === model.id ? 'В сборке' : incompatible ? 'Не подходит' : 'Выбрать',
+            };
+        });
+        const copy = template.cloneNode(true);
+        body.append(copy);
+        bind(copy, {models: rows});
+        for (const row of $$('[data-key]', body)) {
+            const model = byId.get(Number(row.dataset.key));
+            const anchor = $('.model-cell a', row);
+            anchor.href = link('Model', {build: bid, slot, model: model.id});
+            showPhoto(anchor, model);
+            const choose = $('button', row);
+            choose.disabled = model.incompatible.length > 0 || selected.model_id === model.id;
+            act(choose, async () => {
+                choose.disabled = true;
+                try {
+                    await api('builds/' + bid + '/slots/' + slot, 'PUT', {model_id: model.id, source: 'auto'});
+                    go('Editor', {build: bid, slot, model: model.id});
+                } catch (error) {
+                    choose.disabled = false;
+                    throw error;
+                }
+            });
+        }
+    }
+    search.oninput = draw;
+    for (const button of filters) act(button, () => {
+        button.setAttribute('aria-pressed', String(!pressed(button)));
         draw();
     });
-});
-const suggest=findText('a','Предложить модель');if(suggest)txt(suggest.parentElement,'В категории моделей: '+data.total);draw();nav()}
-
+    act($('[data-reset]'), () => {
+        search.value = '';
+        for (const button of filters) button.setAttribute('aria-pressed', 'false');
+        draw();
+        search.focus();
+    });
+    draw();
+}

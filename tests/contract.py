@@ -32,6 +32,25 @@ try:
     patch=lambda p,d=None,**kw:req('PATCH',p,d,**kw)
     delete=lambda p,**kw:req('DELETE',p,status=204,**kw)
     get('/health');get('/userscript/latest')
+    guest_client = TestClient(app)
+    guest = post('/auth/guest', client=guest_client)
+    assert guest['is_guest'] and guest['email'] is None
+    assert post('/auth/guest', client=guest_client)['id'] == guest['id']
+    guest_build = post('/builds', {'name': 'Guest PC'}, client=guest_client, status=201)
+    guest_build_path = '/builds/' + str(guest_build['id'])
+    visitor = TestClient(app)
+    post('/auth/guest', client=visitor)
+    get(guest_build_path, client=visitor, status=404)
+    post('/auth/logout', client=visitor, status=204)
+    get('/me', client=visitor, status=401)
+    details = dict(email='guest@example.invalid', password='saved-guest-account', accept_terms=True, upgrade_guest=True)
+    post('/auth/register', details, client=visitor, status=401)
+    account = post('/auth/register', details, client=guest_client, status=201)
+    assert account['id'] == guest['id'] and not account['is_guest']
+    assert not post('/auth/guest', client=guest_client)['is_guest']
+    post('/auth/logout', client=guest_client, status=204)
+    post('/auth/login', details, client=guest_client)
+    assert get(guest_build_path, client=guest_client)['name'] == 'Guest PC'
     for client,name in [(c,'one'),(b,'other')]:post('/auth/register',dict(email=name+'@example.invalid',password='test-strong-password',accept_terms=True),client=client,status=201)
     me=get('/me');patch('/me',dict(avito_pages_per_search=4));post('/me/password',dict(current_password='test-strong-password',new_password='test-changed-password'),status=204)
     patch('/me', {'avito_pages_per_search': 5, 'quiet_hours': []}, status=422)

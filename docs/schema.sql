@@ -186,8 +186,8 @@ CREATE TABLE model_price_daily (                 -- агрегат по дням
 
 CREATE TABLE app_user (                          -- S01, S02, S10
   id                     bigserial PRIMARY KEY,
-  email                  text NOT NULL,
-  password_hash          text NOT NULL,          -- argon2
+  email                  text,
+  password_hash          text,                   -- argon2; у гостя нет учётных данных
   city_id                smallint NOT NULL REFERENCES city(id),   -- MVP: Москва
   tg_chat_id             bigint UNIQUE,
   tg_username            text,
@@ -197,7 +197,8 @@ CREATE TABLE app_user (                          -- S01, S02, S10
   quiet_to               time,
   userscript_version     text,                   -- последняя версия, которую видел сервер
   userscript_seen_at     timestamptz,
-  terms_accepted_at      timestamptz NOT NULL,   -- согласие с правилами S02
+  terms_accepted_at      timestamptz,            -- согласие при регистрации S02
+  CONSTRAINT account_credentials CHECK (num_nonnulls(email,password_hash,terms_accepted_at) IN (0,3)),
   created_at             timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX app_user_email_idx ON app_user (lower(email));

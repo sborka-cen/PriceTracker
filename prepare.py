@@ -16,7 +16,7 @@ for path in (ROOT/'docs/mockups').glob('*.dc.html'):
         else:t['data-if']=t['value'].strip('{}')
     for t in s.select('[onclick]'):del t['onclick']
     for t in s.select('link[href*="google"]'):t.decompose()
-    for t in s.select('link[href="../../web/design-tokens.css"], link[href="../../web/part-card.css"]'):
+    for t in s.select('link[href="../../web/design-tokens.css"], link[href="../../web/part-card.css"], link[href="../../web/auth.css"]'):
         t['href'] = '/assets/' + Path(t['href']).name
     s.head.append(s.new_tag('meta',attrs={'name':'viewport','content':'width=device-width, initial-scale=1'}))
     s.head.append(s.new_tag('link',attrs={'rel':'stylesheet','href':'/assets/ui.css'}))

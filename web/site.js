@@ -138,14 +138,92 @@ for (const [index, key] of keys.entries()) {
     drawSegment();
 }
 add('text',{x:5,y:16},rub(hi));add('text',{x:45,y:173},date(points[0].day));add('text',{x:540,y:173},date(points.at(-1).day))}
-async function login(){const form=$('form')||$('section');const tabs=$$('[role=tab]');let reg=page==='LoginDesk';const email=$('input[type=email]')||$('input'),pw=$('input[type=password]');
-if(page==='LoginPhone'){email.value='';pw.value=''}let consent=$('input[type=checkbox]');if(!consent){const l=el('label','Согласен с правилами сервиса ');consent=el('input');consent.type='checkbox';l.append(consent);form.append(l)}
-let submit=$('a[href*="Builds"]',form)||$$('button',form).find(x=>x.textContent.trim()==='Войти');
-if(submit.tagName==='A'){const b=el('button');b.style.cssText=submit.style.cssText;b.style.border='0';submit.replaceWith(b);submit=b}
-const confirm=pw.parentElement.cloneNode(true);const cp=$('input',confirm);cp.id='repeat-password';cp.value='';txt($('label',confirm),'Повтор пароля');$('label',confirm)?.setAttribute('for',cp.id);$('span',confirm)?.remove();pw.parentElement.after(confirm);
-const draw=()=>{tabs.forEach((v,i)=>{v.setAttribute('aria-selected',String(i===Number(reg)));v.style.background=i===Number(reg)?'var(--card)':'transparent'});consent.closest('label').hidden=!reg;consent.closest('label').style.display=reg?'':'none';confirm.style.display=reg?'':'none';txt(submit,reg?'Создать аккаунт':'Войти');pw.autocomplete=reg?'new-password':'current-password'};
-tabs.forEach((v,i)=>act(v,()=>{reg=!!i;draw()}));async function send(){if(!email.value.includes('@'))throw Error('Введите почту');if(reg&&pw.value!==cp.value)throw Error('Пароли различаются');await api('auth/'+(reg?'register':'login'),'POST',{email:email.value,password:pw.value,accept_terms:consent.checked});location.replace(link('Builds',{}))}
-act(submit,send);form.onsubmit=e=>{e.preventDefault();send().catch(e=>message(e.message))};act(findText('a','правилами сервиса'),()=>message('Учебный сервис хранит адрес почты и ваши личные сборки. Цены зависят от источников.'));findText('a','Забыли пароль?')?.remove();for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Почта или пароль не подходят'))n.remove();draw()}
+function login(upgrade = false) {
+    const form = $('#auth-form');
+    const email = $('#auth-email'), password = $('#auth-password'), repeat = $('#repeat-password');
+    const consent = form.elements.consent, submit = $('button[type=submit]', form);
+    const guest = $('[data-guest]'), error = $('#auth-error');
+    const tabs = $$('.auth-tabs [role=tab]');
+    let registration, pending = false;
+    function feedback(text = '') {
+        txt(error, text);
+        error.hidden = !text;
+    }
+    function draw(isRegistration) {
+        registration = isRegistration;
+        feedback();
+        tabs.forEach((tab, i) => {
+            const selected = i === Number(registration);
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            if (selected) form.setAttribute('aria-labelledby', tab.id);
+        });
+        $$('[data-register]', form).forEach(n => n.hidden = !registration);
+        repeat.disabled = consent.disabled = !registration;
+        repeat.required = consent.required = registration;
+        repeat.setCustomValidity('');
+        password.autocomplete = registration ? 'new-password' : 'current-password';
+        if (registration) {
+            password.minLength = 10;
+            password.maxLength = 256;
+            password.setAttribute('aria-describedby', 'password-hint');
+        } else {
+            for (const attr of ['minlength', 'maxlength', 'aria-describedby']) password.removeAttribute(attr);
+        }
+        txt(submit, registration ? 'Создать аккаунт' : 'Войти');
+    }
+    tabs.forEach((tab, i) => {
+        tab.onclick = () => draw(!!i);
+        tab.onkeydown = event => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - i;
+            draw(!!next);
+            tabs[next].focus();
+        };
+    });
+    async function enter(route, data) {
+        if (pending) return;
+        pending = true;
+        feedback();
+        for (const button of [submit, guest, ...tabs]) button.disabled = true;
+        try {
+            await api('auth/' + route, 'POST', data);
+            location.replace(link('Builds', {build: null, model: null, slot: null, search: null, upgrade: null}));
+        } catch (e) {
+            feedback(e.message);
+            pending = false;
+            for (const button of [submit, guest, ...tabs]) button.disabled = false;
+        }
+    }
+    form.oninput = () => {
+        repeat.setCustomValidity('');
+        feedback();
+    };
+    form.onsubmit = event => {
+        event.preventDefault();
+        if (registration && repeat.value !== password.value) {
+            repeat.setCustomValidity('Пароли различаются');
+            repeat.reportValidity();
+            return;
+        }
+        const data = {email: email.value.trim(), password: password.value};
+        if (registration) Object.assign(data, {accept_terms: consent.checked, upgrade_guest: upgrade});
+        enter(registration ? 'register' : 'login', data);
+    };
+    guest.onclick = () => enter('guest');
+    act($('[data-terms]'), () => $('#service-terms').showModal());
+    if (upgrade) {
+        $('.auth-tabs').hidden = true;
+        $('.auth-guest').hidden = true;
+        const title = el('h2', 'Сохранить гостевые сборки');
+        form.before(title);
+        const back = el('a', 'Вернуться к сборкам');
+        back.href = link('Builds', {upgrade: null});
+        form.after(back);
+    }
+    draw(upgrade || page === 'LoginDesk');
+}
 function buildForm(mode,b={}){const dup=mode==='duplicate',create=mode==='new';const title=dup?'Дублировать сборку':create?'Создать сборку':'Изменить сборку';fieldDialog(title,[['name','Название',dup?b.name+' — копия':b.name||''],['note','Заметка',b.note],['budget','Бюджет, ₽',b.budget,'number'],...(dup?[['copy_models','Копировать модели',true,'checkbox'],['copy_sources','Копировать источники цен',true,'checkbox'],['copy_searches','Копировать поиски Авито',true,'checkbox'],['copy_rules','Копировать правила',false,'checkbox']]:[])],async d=>{let r=await api(dup?'builds/'+b.id+'/duplicate':create?'builds':'builds/'+b.id,create||dup?'POST':'PATCH',{...d,budget:d.budget?+d.budget:null});go('Editor',{build:r.id,model:null})})}
 const chip='padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;';
 const examplePriceNote = 'В сравнении есть демонстрационные цены';

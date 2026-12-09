@@ -50,9 +50,28 @@ function describeModel(m) {
     return fields.join(' · ');
 }
 
-function usedNote(used) {
-    const count=used?.count||0;
-    return count<3?'Для медианы Б/У: '+count+' из 3 частных объявлений за 14 дней':'Частных объявлений за 14 дней: '+count;
+function partFields(model) {
+    const offer = model.best_new;
+    const used = model.used;
+    const count = used.count;
+    const sample = count < 3 ? 'Объявлений для медианы: ' + count + ' из 3' : count + ' объявл.' + (count < 5 ? ' · мало данных' : '');
+    return {
+        slot: names[model.slot], model: model.name, spec: describeModel(model),
+        newPrice: offer ? rub(offer.price) : 'Нет цены',
+        newNote: offer ? [offer.shop, offer.origin, date(offer.updated_at)].join(' · ') : 'Нет предложения в наличии',
+        usedPrice: used.median == null ? 'Нет цены' : rub(used.median),
+        usedNote: ['Авито', sample + ' за 14 дней', used.updated_at && date(used.updated_at)].filter(Boolean).join(' · ')
+    };
+}
+
+async function partPhoto(card, model) {
+    const frame = $('.part-photo', card);
+    const entry = (await photoIndex)[model.name];
+    if (!entry || !frame.isConnected) return;
+    const img = new Image();
+    img.alt = model.name;
+    img.onload = () => frame.replaceChildren(img);
+    img.src = '/assets/photos/' + encodeURIComponent(entry.file);
 }
 function link(screen,changes={}){const p=new URLSearchParams(params);for(const [k,v] of Object.entries(changes))if(v==null)p.delete(k);else p.set(k,v);
 const dest=mobile&&phoneMap[screen]||screen;return '/'+dest+'.dc.html'+(p.size?'?'+p:'')}
@@ -135,29 +154,89 @@ bind($('x-dc'),{builds:data.map(b=>({...b,best:rub(b.total_best),allNew:rub(b.to
 let plus=findText('button','Создать сборку')||$('button[aria-label*="оздать"]')||$('a[aria-label*="оздать"]');if(!plus)plus=btn(h.parentElement,'Создать сборку',()=>buildForm('new'));act(plus,()=>buildForm('new'));
 for(const row of $$('[data-key]')){let b=data.find(x=>x.id===+row.dataset.key);const a=row.matches('a')?row:$('a',row);if(a)a.href=link('Editor',{build:b.id,model:null});act($('button[aria-label^="Дублировать"]',row),()=>buildForm('duplicate',b));act($('button[aria-label^="Ещё"],button[aria-label^="Действия"]',row),()=>fieldDialog('Изменить сборку',[['name','Название',b.name],['note','Заметка',b.note],['delete','Удалить эту сборку',false,'checkbox']],async d=>{if(d.delete){if(!confirm('Удалить «'+b.name+'»?'))return;await api('builds/'+b.id,'DELETE')}else await api('builds/'+b.id,'PATCH',d);location.reload()}))}
 if(!data.length)empty($('main')||h.parentElement,'Создайте первую сборку, затем выберите комплектующие.')}
-const box=on=>'display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-12);border-radius:var(--radius-control);'+(on?'background:var(--new-soft);box-shadow:inset 0 0 0 2px var(--new)':'');
-async function editor(){const b=await api('builds/'+bid);const rows=b.slots.map((s,i)=>({id:i+1,slot:names[s.slot],model:s.model?.name||'Выбрать модель',spec:describeModel(s.model),warn:b.compat_issues.filter(x=>x.slots.includes(s.slot)).map(x=>x.text).join(' · '),newLabel:'Новое'+(s.chosen==='new'?', выбрано':''),usedLabel:'Б/у'+(s.chosen==='used'?', выбрано':''),newPrice:rub(s.best_new?.price),usedPrice:rub(s.used?.median),newNote:s.best_new?[s.best_new.shop,s.best_new.origin,date(s.best_new.updated_at)].join(' · '):'Нет предложения',usedNote:s.model?usedNote(s.used):'',newBox:box(s.chosen==='new'),usedBox:box(s.chosen==='used'),searches:s.searches_count?s.searches_count+' поисков':'',badge:s.source,price:rub(b.lines.find(x=>x.slot===s.slot)?.price),other:s.best_new?.origin||''}));
-bind($('x-dc'),{slots:rows});nav();txt($('h1'),b.name);let next=$('h1').nextElementSibling;if(next?.tagName==='SPAN')txt(next,b.filled_slots+' из 8 слотов'+(b.note?' · '+b.note:''));
-if (b.contains_example_prices) {
-    const note = el('p', examplePriceNote);
-    note.className = 'price-note';
-    const header = $('h1');
-    (header.nextElementSibling?.tagName === 'SPAN' ? header.nextElementSibling : header).after(note);
+async function editor() {
+    const b = await api('builds/' + bid);
+    const rows = b.slots.map(s => {
+        const context = {build: bid, slot: s.slot, model: s.model_id, search: null};
+        return {
+            id: s.slot, key: s.slot, slot: names[s.slot], filled: !!s.model, empty: !s.model,
+            ...(s.model && partFields(s.model)),
+            href: link('Model', context), pick: link('PickDesk', {...context, model: null}),
+            ads: link('SearchesDesk', context), searches: s.searches_count,
+            warn: b.compat_issues.filter(x => x.slots.includes(s.slot)).map(x => x.text).join(' · '),
+            newChoice: s.chosen === 'new' ? ' · в расчёте' : '', usedChoice: s.chosen === 'used' ? ' · в расчёте' : '',
+            isNew: String(s.source === 'new'), isUsed: String(s.source === 'used'), isAuto: String(s.source === 'auto')
+        };
+    });
+    bind($('x-dc'), {slots: rows});
+    nav();
+    const title = $('h1');
+    txt(title, b.name);
+    const count = b.filled_slots + ' из ' + b.slots.length;
+    const subtitle = title.nextElementSibling;
+    if (subtitle?.tagName === 'SPAN') txt(subtitle, [count + ' слотов', b.note].filter(Boolean).join(' · '));
+    if (b.contains_example_prices) {
+        const note = el('p', examplePriceNote);
+        note.className = 'price-note';
+        (subtitle?.tagName === 'SPAN' ? subtitle : title.parentElement).after(note);
+    }
+    txt($('[data-total-label]'), 'По выбранным деталям · ' + count);
+    $('[role=status]')?.remove();
+    for (const card of $$('[data-slot]')) {
+        const s = b.slots.find(item => item.slot === card.dataset.slot);
+        if (!s.model) continue;
+        partPhoto(card, s.model);
+        const path = 'builds/' + bid + '/slots/' + s.slot;
+        const buttons = $$('[data-source]', card);
+        for (const button of buttons) {
+            act(button, async () => {
+                if (button.dataset.source === s.source) return;
+                buttons.forEach(n => n.disabled = true);
+                try {
+                    await api(path, 'PUT', {source: button.dataset.source});
+                    location.reload();
+                } catch (error) {
+                    buttons.forEach(n => n.disabled = false);
+                    button.focus();
+                    throw error;
+                }
+            });
+        }
+        act($('[data-remove]', card), () => fieldDialog('Убрать «' + s.model.name + '»?', [], async () => {
+            await api(path, 'DELETE');
+            location.reload();
+        }));
+    }
+    const total = b.total_best == null ? 'Нет полной цены' : rub(b.total_best);
+    const aside = $('aside');
+    if (aside) {
+        const [summary, breakdown, compatibility] = aside.children;
+        txt(summary.children[1], total);
+        const saving = summary.children[2];
+        saving.hidden = !b.savings;
+        txt(saving, b.savings ? 'Экономия ' + rub(b.savings) + ', ' + b.savings_pct + '%' : '');
+        txt(breakdown.children[0].lastElementChild, rub(b.total_new));
+        for (const [index, key, label] of [[1, 'new', 'Новое'], [2, 'used', 'Б/у']]) {
+            const lines = b.lines.filter(line => line.chosen === key);
+            const pair = breakdown.children[index];
+            txt(pair.firstElementChild, label + ' · ' + lines.length + ' из ' + b.filled_slots);
+            txt(pair.lastElementChild, lines.some(line => line.price == null) ? 'Нет цены' :
+                rub(lines.reduce((sum, line) => sum + line.price, 0)));
+        }
+        const issues = b.compat_issues.map(issue => issue.text);
+        if (!issues.length) issues.push(b.filled_slots ? 'Конфликтов по известным характеристикам нет' : 'Выберите детали для проверки');
+        compatibility.replaceChildren(el('b', 'Совместимость'), ...issues.map(issue => el('span', issue)));
+    }
+    repl('160 240 ₽', total);
+    repl('−20 480 ₽', b.savings ? 'Экономия ' + rub(b.savings) : '');
+    repl('1 предупреждение', 'Замечаний: ' + b.compat_issues.length);
+    const more = $('button[aria-label="Ещё действия"]');
+    act(more, () => buildForm('edit', b));
+    act(findText('button', 'Дублировать'), () => buildForm('duplicate', b));
+    act(findText('button', 'Скопировать смету'), () => copy(b.estimate_text));
+    act(findText('button', 'Открыть итог'), () => go('SummaryPhone'));
+    if (!more) btn(title.parentElement, 'Изменить название и бюджет', () => buildForm('edit', b));
 }
-const status=$('[role=status]');if(status)status.remove();repl('−2 400 ₽ со вчера: видеокарта в Регарде','Заполнено слотов: '+b.filled_slots+' из 8');
-for(const row of $$('[data-key]')){const s=b.slots[+row.dataset.key-1];const a=$('a',row);
-if(s.model){
-    const title=row.matches('a')?row.children[1]:a;
-    showPhoto(title,s.model);
-    if(row.matches('a'))title.after(el('small',describeModel(s.model)),el('small',usedNote(s.used)));
-}
-if(a)a.href=link(s.model?'Model':'PickDesk',{slot:s.slot,model:s.model_id});if(row.matches('a'))row.href=link(s.model?'Model':'PickDesk',{slot:s.slot,model:s.model_id});
-const tools=el('div');tools.className='row-actions';(row.firstElementChild||row).append(tools);btn(tools,s.model?'Заменить':'Выбрать',()=>go('PickDesk',{slot:s.slot,model:null}));if(s.model&&row.matches('a'))btn(tools,'Карточка',()=>go('Model',{slot:s.slot,model:s.model_id}));if(s.model){const sel=el('select');sel.className='control';sel.ariaLabel='Источник цены';for(const [k,n] of [['auto','Авто'],['new','Новое'],['used','Б/у']])sel.add(new Option(n,k));sel.value=s.source;sel.onchange=async()=>{try{await api('builds/'+bid+'/slots/'+s.slot,'PUT',{source:sel.value});location.reload()}catch(e){message(e.message)}};tools.append(sel);btn(tools,'Убрать',async()=>{await api('builds/'+bid+'/slots/'+s.slot,'DELETE');location.reload()})}}
-const aside=$('aside');if(aside){const groups=[...aside.children];const spans=$$('span',groups[0]);txt(spans[1],rub(b.total_best));txt(spans[2],b.savings==null?'Недостаточно данных':'Экономия '+rub(b.savings)+', '+b.savings_pct+'%');
-const pairs=[...groups[1].children];txt(pairs[0].lastElementChild,rub(b.total_new));for(const [i,k,label] of [[1,'new','Новое'],[2,'used','Б/у']]){let ls=b.lines.filter(x=>x.chosen===k);txt(pairs[i].firstElementChild,label+', '+ls.length+' деталей');txt(pairs[i].lastElementChild,ls.some(x=>x.price==null)?'нет цены':rub(ls.reduce((a,x)=>a+x.price,0)))}
-groups[2].replaceChildren(el('b','Совместимость'),...((b.compat_issues.length?b.compat_issues.map(x=>x.text):[b.filled_slots?'Конфликтов по известным характеристикам нет':'Выберите детали для проверки']).map(x=>el('span',x))));}
-repl('160 240 ₽',rub(b.total_best));repl('−20 480 ₽',rub(b.savings));repl('1 предупреждение','Замечаний: '+b.compat_issues.length);
-act($('button[aria-label="Ещё действия"]'),()=>buildForm('edit',b));act(findText('button','Дублировать'),()=>buildForm('duplicate',b));act(findText('button','Скопировать смету'),()=>copy(b.estimate_text));act(findText('button','Открыть итог'),()=>go('SummaryPhone'));btn($('h1').parentElement,'Изменить название и бюджет',()=>buildForm('edit',b))}
 async function picker(){let data=await api('models?slot='+slot+'&limit=500&build_id='+bid),b=await api('builds/'+bid),selection=b.slots.find(x=>x.slot===slot);const q=$('input[type=search]')||$('input');q.value='';txt($('h1'),names[slot]);repl('Игровая 2026',b.name);for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Процессор Ryzen 7'))txt(n,'Сравнение с выбранными компонентами сборки');
 const template=$('template[data-loop=models]'),parent=template.parentElement;let orig=template.cloneNode(true);template.remove();const filters=$$('button[aria-pressed]');const flags=filters.map(f=>f.getAttribute('aria-pressed')==='true');function draw(){parent.querySelectorAll('[data-key],.empty').forEach(e=>e.remove());const ms=data.items.filter(m=>[m.name,m.key_specs,...(m.aliases||[])].join(' ').toLowerCase().includes(q.value.toLowerCase())&&(!flags[0]||(!m.incompatible.length&&!m.warnings?.length))&&(!flags[1]||m.specs.form==='ATX')&&(!flags[2]||/wi.?fi/i.test(m.name+' '+m.key_specs)));let t=orig.cloneNode(true);parent.append(t);bind(t,{models:ms.map(m=>({id:m.id,name:m.name,spec:describeModel(m),newPrice:rub(m.price_from),usedPrice:rub(m.used_median),compat:[...m.incompatible,...(m.warnings||[])].map(x=>x.text).join('; ')||'Нет известных конфликтов',compatStyle:chip+'color:'+(m.incompatible.length?'var(--up)':m.warnings?.length?'var(--used)':'var(--down)'),btn:selection.model_id===m.id?'Выбрана':m.incompatible.length?'Недоступно':'Выбрать',btnStyle:'padding:var(--space-8) var(--space-16);border:0;border-radius:var(--radius-control);background:var(--primary);color:var(--primary-foreground)',row:'border-top:1px solid var(--muted)'}))});for(let r of $$('[data-key]',parent)){const id=+r.dataset.key;showPhoto($('td a',r)||$('span',r),ms.find(m=>m.id===id));for(const a of $$('a',r))a.href=link('Model',{model:id});const button=$('button',r);if(ms.find(m=>m.id===id)?.incompatible.length){button.disabled=true;button.style.opacity='.5';continue}act(button||r,async()=>{await api('builds/'+bid+'/slots/'+slot,'PUT',{model_id:id,source:'auto'});go('Editor')})}if(!ms.length)empty(parent,'Подходящих моделей не найдено')}
 q.oninput=draw;

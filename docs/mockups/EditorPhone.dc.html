@@ -5,6 +5,7 @@
 <title>Редактор сборки, телефон</title>
 <script src="./support.js"></script>
 <link href="../../web/design-tokens.css" rel="stylesheet">
+<link href="../../web/part-card.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -29,27 +30,41 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
     </div>
 
     <sc-for list="{{slots}}" as="s" hint-placeholder-count="8">
-      <a href="DetailPhone.dc.html" style="display: flex; flex-direction: column; gap: var(--space-8); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
-          <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.slot}}</span>
-          <span style="{{s.badgeStyle}}">{{s.badge}}</span>
+      <article class="part-card" data-slot="{{s.key}}">
+        <sc-if value="{{s.filled}}" hint-placeholder-val="{{true}}">
+          <div class="part-top">
+        <div class="part-photo"><span>Нет фото</span></div>
+        <div class="part-info"><span class="part-type">{{s.slot}}</span><h2><a href="{{s.href}}">{{s.model}}</a></h2>
+          <div class="part-spec">{{s.spec}}</div>
         </div>
-        <span style="font-size: var(--text-body); font-weight: 600">{{s.model}}</span>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8)">
-          <span style="font-size: var(--text-heading); font-weight: 600; font-variant-numeric: tabular-nums">{{s.price}}</span>
-          <span style="font-size: var(--text-small); color: var(--muted-foreground); text-align: right">{{s.other}}</span>
+        <div class="part-prices">
+          <div data-price="new"><span>Новое{{s.newChoice}}</span><strong>{{s.newPrice}}</strong><small>{{s.newNote}}</small></div>
+          <div data-price="used"><span>Б/у{{s.usedChoice}}</span><strong>{{s.usedPrice}}</strong><small>{{s.usedNote}}</small></div>
         </div>
-        <sc-if value="{{s.warn}}" hint-placeholder-val="{{false}}">
-          <span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--used-soft); color: var(--used); font-size: var(--text-small); font-weight: 600">{{s.warn}}</span>
+      </div>
+          <p class="part-warning" data-warning>{{s.warn}}</p>
+          <div class="part-tools">
+            <a class="part-secondary" data-replace href="{{s.pick}}">Заменить</a>
+            <button type="button" class="part-secondary" data-remove>Убрать</button>
+            <sc-if value="{{s.searches}}"><a class="part-secondary" href="{{s.ads}}">Поиски Авито</a></sc-if>
+          </div>
+          <div class="part-actions" role="group" aria-label="Источник цены">
+            <button type="button" class="control" data-source="new" aria-pressed="{{s.isNew}}">Новое</button>
+            <button type="button" class="control" data-source="used" aria-pressed="{{s.isUsed}}">Б/у</button>
+            <button type="button" class="control" data-source="auto" aria-pressed="{{s.isAuto}}">Авто</button>
+          </div>
         </sc-if>
-      </a>
+        <sc-if value="{{s.empty}}">
+          <div class="part-empty"><h2>{{s.slot}}</h2><a class="control" data-pick href="{{s.pick}}">Выбрать</a></div>
+        </sc-if>
+      </article>
     </sc-for>
   </div>
 
   <div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border)">
     <a href="SummaryPhone.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-16); color: var(--foreground); text-decoration: none; border-bottom: 1px solid var(--muted)">
       <div style="display: flex; flex-direction: column; gap: var(--space-4)">
-        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)" data-total-label>Лучшее сочетание</span>
         <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums; line-height: 1.1">160 240 ₽</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-4)">
@@ -69,20 +84,22 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
 class Component extends DCLogic {
 renderVals() {
-  const chip = 'padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;';
-  const nw = chip + 'background:var(--new-soft);color:var(--new);';
-  const us = chip + 'background:var(--used-soft);color:var(--used);';
   const rows = [
-    ['Процессор','AMD Ryzen 7 7800X3D','31 500 ₽','б/у, Авито',us,'новое 38 990 ₽',''],
-    ['Видеокарта','MSI RTX 4070 Super Ventus 2X','52 000 ₽','б/у, Авито',us,'новое 64 990 ₽',''],
-    ['Материнская плата','MSI MAG B650 Tomahawk WiFi','21 490 ₽','новое, XCOM-shop',nw,'б/у 15 800 ₽, 9 объявл.',''],
-    ['Память','Kingston Fury Beast 32 ГБ DDR5','10 990 ₽','новое, Регард',nw,'б/у 8 500 ₽',''],
-    ['Накопитель','Samsung 990 Pro 2 ТБ','17 490 ₽','новое, НИКС',nw,'б/у нет данных',''],
-    ['Блок питания','be quiet! Pure Power 12 M 850W','12 790 ₽','новое, Регард',nw,'б/у нет данных',''],
-    ['Корпус','Lian Li Lancool 216','9 990 ₽','новое, CompDay',nw,'б/у мало данных',''],
-    ['Кулер','Thermalright Phantom Spirit 120 SE','3 990 ₽','новое, KNS',nw,'б/у нет данных','запас по высоте 6 мм']
+    ['Процессор','AMD Ryzen 7 7800X3D','AM5, 8 ядер, 120 Вт','38 990 ₽','KNS, 40 мин назад','31 500 ₽','по 23 объявл., 2 дня назад','used','2 поиска Авито',''],
+    ['Видеокарта','MSI RTX 4070 Super Ventus 2X','12 ГБ, 242 мм, 220 Вт','64 990 ₽','Регард, −2 400 ₽ вчера','52 000 ₽','по 41 объявл., 2 ч назад','used','3 поиска Авито',''],
+    ['Материнская плата','MSI MAG B650 Tomahawk WiFi','AM5, ATX, DDR5','21 490 ₽','XCOM-shop, 40 мин назад','15 800 ₽','по 9 объявл., 5 дней назад','new','1 поиск Авито',''],
+    ['Память','Kingston Fury Beast 32 ГБ','DDR5-6000, 2×16 ГБ','10 990 ₽','Регард, 1 ч назад','8 500 ₽','по 12 объявл., 3 дня назад','new','',''],
+    ['Накопитель','Samsung 990 Pro 2 ТБ','M.2 NVMe, PCIe 4.0','17 490 ₽','НИКС, 40 мин назад','нет данных','добавьте поиск Авито','new','',''],
+    ['Блок питания','be quiet! Pure Power 12 M 850W','850 Вт, ATX 3.0','12 790 ₽','Регард, 1 ч назад','нет данных','добавьте поиск Авито','new','',''],
+    ['Корпус','Lian Li Lancool 216','ATX, кулер до 160 мм','9 990 ₽','CompDay, 3 ч назад','7 000 ₽','мало данных: 3 объявл.','new','',''],
+    ['Кулер','Thermalright Phantom Spirit 120 SE','башня 154 мм','3 990 ₽','KNS, 40 мин назад','нет данных','добавьте поиск Авито','new','','запас по высоте 6 мм']
   ];
-  return { slots: rows.map((r) => ({ slot: r[0], model: r[1], price: r[2], badge: r[3], badgeStyle: r[4], other: r[5], warn: r[6] })) };
+  return { slots: rows.map(([slot, model, spec, newPrice, newNote, usedPrice, usedNote, source, searches, warn]) => ({
+    filled: true, slot, model, spec, newPrice, newNote, usedPrice, usedNote, searches, warn,
+    newChoice: source === 'new' ? ' · в расчёте' : '', usedChoice: source === 'used' ? ' · в расчёте' : '',
+    isNew: source === 'new', isUsed: source === 'used', isAuto: source === 'auto',
+    href: 'Model.dc.html', pick: 'PickDesk.dc.html', ads: 'Ads.dc.html'
+  })) };
 }
 }
 </script>

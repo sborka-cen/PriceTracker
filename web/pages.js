@@ -1,9 +1,102 @@
-async function product(){const m=await api('models/'+mid),b=bid?await api('builds/'+bid):null;const root=$('x-dc>div');const top=root.children[0];txt($('h1'),m.name);txt($('h1').nextElementSibling,describeModel(m)||'Характеристики уточняются');const crumb=$('a',top);txt(crumb,(b?.name||'Модели')+' · '+names[m.slot]);const cards=root.children[2].children;showPhoto($('h1'),m,true);
-const n=m.best_new,u=m.used;txt(cards[0].children[1],rub(n?.price));txt(cards[0].children[2],n?[n.shop,n.origin,date(n.updated_at)].join(' · '):'Нет подтверждённого предложения в наличии');txt(cards[1].children[1],rub(u.median));txt(cards[1].children[2],'Частных б/у объявлений за 14 дней: '+u.count);txt(cards[1].children[3],'Посмотреть объявления');txt(cards[2].children[1],u.count?rub(u.min)+' — '+rub(u.max):'Нет данных');txt(cards[2].children[2],u.count<3?'Для оценки нужны минимум 3 объявления':'По московским объявлениям');
-const tb=$('tbody');const proto=$('tr',tb).cloneNode(true);tb.replaceChildren();for(const o of m.offers){const row=proto.cloneNode(true),a=$('a',row);txt(a,o.shop);a.href=o.url;a.target='_blank';a.rel='noopener';txt(row.cells[1],o.in_stock===true?'в наличии':o.in_stock===false?'нет в наличии':'не подтверждено');txt(row.cells[2],date(o.updated_at)+' · '+o.origin);txt(row.cells[3],rub(o.price));tb.append(row)}
-const action=$$('button',top);act(action[0],()=>fieldDialog('Создать уведомление',[['price','Целевая цена, ₽',m.price_from??'','number']],async d=>{if(+d.price<1)throw Error('Введите положительную цену');await api('rules','POST',{scope:'model',kind:'target_reached',model_id:mid,target_price:+d.price});message('Уведомление включено')}));
-txt(action[1],b?.slots.some(s=>s.model_id===mid)?'В сборке':'Добавить в сборку');act(action[1],async()=>{if(!bid)return go('Builds');await api('builds/'+bid+'/slots/'+m.slot,'PUT',{model_id:mid,source:'auto'});go('Editor')});
-const area=$('section[aria-label="История цен"]');async function period(days){let hist=await api('models/'+mid+'/history?days='+days);graph(area,hist,['new_min','used_median']);for(const t of $$('button',area)){t.setAttribute('aria-selected',String(parseInt(t.textContent)===days));act(t,()=>period(parseInt(t.textContent)))}}await period(30);nav()}
+async function detailHeader() {
+    const [model, build] = await Promise.all([api('models/' + mid), bid ? api('builds/' + bid) : null]);
+    const card = $('[data-detail]');
+    const fields = partFields(model);
+    if (model.used.count > 1 && model.used.min !== model.used.max) {
+        fields.usedNote += ' · от ' + rub(model.used.min) + ' до ' + rub(model.used.max);
+    }
+    bind(card, {s: fields});
+    partPhoto(card, model);
+    const context = {build: bid || null, slot: model.slot, model: mid, search: null};
+    const back = $('[data-back]');
+    back.href = build ? link('Editor', context) : link('Builds', {build: null, slot: null, model: null, search: null});
+    txt(back, build ? '← ' + build.name : '← Мои сборки');
+    $('[data-ads]').href = link('Ads', context);
+    const searches = $('[data-search]');
+    if (build) searches.href = link('SearchesDesk', context);
+    else searches.remove();
+
+    const add = $('[data-add]');
+    const selected = build?.slots.find(s => s.slot === model.slot)?.model_id === mid;
+    txt(add, build ? (selected ? 'Вернуться к сборке' : 'Добавить в сборку') : 'Выбрать сборку');
+    act(add, async () => {
+        if (!build) {
+            const builds = await api('builds');
+            const dialog = el('dialog');
+            dialog.setAttribute('aria-label', 'Выбрать сборку');
+            dialog.append(el('h2', 'Выбрать сборку'));
+            for (const item of builds) {
+                const a = el('a', item.name);
+                a.className = 'part-back';
+                a.href = link('Model', {...context, build: item.id});
+                dialog.append(a);
+            }
+            if (!builds.length) {
+                empty(dialog, 'Сначала создайте сборку');
+                btn(dialog, 'Мои сборки', () => go('Builds', {build: null, slot: null, model: null}));
+            }
+            btn(dialog, 'Закрыть', () => dialog.close());
+            dialog.addEventListener('close', () => dialog.remove());
+            document.body.append(dialog);
+            dialog.showModal();
+            return;
+        }
+        if (!selected) await api('builds/' + bid + '/slots/' + model.slot, 'PUT', {model_id: mid, source: 'auto'});
+        go('Editor', context);
+    });
+    act($('[data-alert]'), () => fieldDialog('Создать уведомление', [
+        ['price', 'Целевая цена, ₽', model.price_from ?? '', 'number']
+    ], async data => {
+        const price = Number(data.price);
+        if (!Number.isInteger(price) || price < 1) throw Error('Введите положительную цену в рублях');
+        await api('rules', 'POST', {scope: 'model', kind: 'target_reached', model_id: mid, target_price: price});
+        message('Уведомление включено');
+    }));
+    return model;
+}
+
+function modelHistory(area, points) {
+    const chart = $('svg.chart, svg[role=img]', area);
+    if (!points.some(point => point.new_min != null || point.used_median != null)) {
+        chart.style.display = 'none';
+        if (!$('.empty', area)) empty(area, 'За выбранный период данных нет');
+        return;
+    }
+    $('.empty', area)?.remove();
+    graph(area, points, ['new_min', 'used_median']);
+}
+
+async function product() {
+    const model = await detailHeader();
+    const table = $('tbody');
+    const template = $('tr', table).cloneNode(true);
+    table.replaceChildren();
+    for (const offer of model.offers) {
+        const row = template.cloneNode(true);
+        const shop = $('a', row);
+        txt(shop, offer.shop);
+        shop.href = offer.url;
+        shop.target = '_blank';
+        shop.rel = 'noopener';
+        txt(row.cells[1], offer.in_stock === true ? 'В наличии' : offer.in_stock === false ? 'Нет в наличии' : 'Не подтверждено');
+        txt(row.cells[2], date(offer.updated_at) + ' · ' + offer.origin);
+        txt(row.cells[3], rub(offer.price));
+        table.append(row);
+    }
+    if (!model.offers.length) empty(table.closest('section'), 'Нет предложений магазинов');
+    const area = $('section[aria-label="История цен"]');
+    async function period(days) {
+        const history = await api('models/' + mid + '/history?days=' + days);
+        modelHistory(area, history);
+        for (const tab of $$('button', area)) {
+            const value = parseInt(tab.textContent);
+            tab.setAttribute('aria-selected', String(value === days));
+            act(tab, () => period(value));
+        }
+    }
+    await period(30);
+    nav();
+}
 async function historyView(){const b=await api('builds/'+bid);repl('Игровая 2026',b.name);let loop=$('template[data-loop]');const orig=loop?.cloneNode(true),area=loop?.parentElement;loop?.remove();
 async function period(days){const h=await api('builds/'+bid+'/history?days='+days);const g=$('[aria-label="График"]')||$('x-dc');graph(g,h.points,['total_new','total_best']);if(area){area.querySelectorAll('[data-key],.empty').forEach(e=>e.remove());let t=orig.cloneNode(true);area.append(t);bind(t,{events:h.events.map((e,i)=>({id:i+1,text:e.text,when:date(e.at),d:e.delta==null?'':rub(e.delta)}))});if(!h.events.length)empty(area,'За этот период событий нет')}
 for(const t of $$('button').filter(n=>/дней/.test(n.textContent))){t.setAttribute('aria-selected',String(parseInt(t.textContent)===days));act(t,()=>period(parseInt(t.textContent)))}

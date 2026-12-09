@@ -5,6 +5,7 @@
 <title>Редактор сборки, тёмная</title>
 <script src="./support.js"></script>
 <link href="../../web/design-tokens.css" rel="stylesheet">
+<link href="../../web/part-card.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -48,35 +49,40 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
       </div>
 
       <sc-for list="{{slots}}" as="s" hint-placeholder-count="8">
-        <article style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: center">
-          <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
-            <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.slot}}</span>
-            <a href="Model.dc.html" style="font-size: var(--text-model); font-weight: 600; color: var(--foreground); text-decoration: none">{{s.model}}</a>
-            <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.spec}}</span>
-            <sc-if value="{{s.warn}}" hint-placeholder-val="{{false}}">
-              <span style="align-self: flex-start; margin-top: var(--space-4); padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--used-soft); color: var(--used); font-size: var(--text-small); font-weight: 600">{{s.warn}}</span>
-            </sc-if>
+      <article class="part-card" data-slot="{{s.key}}">
+        <sc-if value="{{s.filled}}" hint-placeholder-val="{{true}}">
+          <div class="part-top">
+        <div class="part-photo"><span>Нет фото</span></div>
+        <div class="part-info"><span class="part-type">{{s.slot}}</span><h2><a href="{{s.href}}">{{s.model}}</a></h2>
+          <div class="part-spec">{{s.spec}}</div>
+        </div>
+        <div class="part-prices">
+          <div data-price="new"><span>Новое{{s.newChoice}}</span><strong>{{s.newPrice}}</strong><small>{{s.newNote}}</small></div>
+          <div data-price="used"><span>Б/у{{s.usedChoice}}</span><strong>{{s.usedPrice}}</strong><small>{{s.usedNote}}</small></div>
+        </div>
+      </div>
+          <p class="part-warning" data-warning>{{s.warn}}</p>
+          <div class="part-tools">
+            <a class="part-secondary" data-replace href="{{s.pick}}">Заменить</a>
+            <button type="button" class="part-secondary" data-remove>Убрать</button>
+            <sc-if value="{{s.searches}}"><a class="part-secondary" href="{{s.ads}}">Поиски Авито</a></sc-if>
           </div>
-          <div style="{{s.newBox}}">
-            <span style="font-size: var(--text-small); color: var(--new); font-weight: 600">{{s.newLabel}}</span>
-            <span style="font-size: var(--text-model); font-weight: 600; font-variant-numeric: tabular-nums">{{s.newPrice}}</span>
-            <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.newNote}}</span>
+          <div class="part-actions" role="group" aria-label="Источник цены">
+            <button type="button" class="control" data-source="new" aria-pressed="{{s.isNew}}">Новое</button>
+            <button type="button" class="control" data-source="used" aria-pressed="{{s.isUsed}}">Б/у</button>
+            <button type="button" class="control" data-source="auto" aria-pressed="{{s.isAuto}}">Авто</button>
           </div>
-          <div style="{{s.usedBox}}">
-            <span style="font-size: var(--text-small); color: var(--used); font-weight: 600">{{s.usedLabel}}</span>
-            <span style="font-size: var(--text-model); font-weight: 600; font-variant-numeric: tabular-nums">{{s.usedPrice}}</span>
-            <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{s.usedNote}}</span>
-            <sc-if value="{{s.searches}}" hint-placeholder-val="{{false}}">
-              <a href="Ads.dc.html" style="font-size: var(--text-small); font-weight: 600">{{s.searches}}</a>
-            </sc-if>
-          </div>
-        </article>
-      </sc-for>
+        </sc-if>
+        <sc-if value="{{s.empty}}">
+          <div class="part-empty"><h2>{{s.slot}}</h2><a class="control" data-pick href="{{s.pick}}">Выбрать</a></div>
+        </sc-if>
+      </article>
+    </sc-for>
     </section>
 
     <aside aria-label="Итог сборки" style="flex: 1 1 300px; max-width: 360px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-20)">
       <div style="display: flex; flex-direction: column; gap: var(--space-8)">
-        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)" data-total-label>Лучшее сочетание</span>
         <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total-large); line-height: 1.1; font-variant-numeric: tabular-nums">160 240 ₽</span>
         <span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums">экономия 20 480 ₽, 11%</span>
       </div>
@@ -103,10 +109,6 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
 class Component extends DCLogic {
 renderVals() {
-  const on = 'display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-12);border-radius:var(--radius-control);';
-  const pick = (src, mine) => on + (src === mine
-    ? (mine === 'new' ? 'background:var(--new-soft);box-shadow:inset 0 0 0 2px var(--new);' : 'background:var(--used-soft);box-shadow:inset 0 0 0 2px var(--used);')
-    : 'background:transparent;');
   const rows = [
     ['Процессор','AMD Ryzen 7 7800X3D','AM5, 8 ядер, 120 Вт','38 990 ₽','KNS, 40 мин назад','31 500 ₽','по 23 объявл., 2 дня назад','used','2 поиска Авито',''],
     ['Видеокарта','MSI RTX 4070 Super Ventus 2X','12 ГБ, 242 мм, 220 Вт','64 990 ₽','Регард, −2 400 ₽ вчера','52 000 ₽','по 41 объявл., 2 ч назад','used','3 поиска Авито',''],
@@ -117,17 +119,12 @@ renderVals() {
     ['Корпус','Lian Li Lancool 216','ATX, кулер до 160 мм','9 990 ₽','CompDay, 3 ч назад','7 000 ₽','мало данных: 3 объявл.','new','',''],
     ['Кулер','Thermalright Phantom Spirit 120 SE','башня 154 мм','3 990 ₽','KNS, 40 мин назад','нет данных','добавьте поиск Авито','new','','запас по высоте 6 мм']
   ];
-  return {
-    slots: rows.map((r) => ({
-      slot: r[0], model: r[1], spec: r[2],
-      newLabel: r[7] === 'new' ? 'Новое, выбрано' : 'Новое',
-      newPrice: r[3], newNote: r[4],
-      usedLabel: r[7] === 'used' ? 'Б/у, выбрано' : 'Б/у, медиана',
-      usedPrice: r[5], usedNote: r[6],
-      newBox: pick(r[7], 'new'), usedBox: pick(r[7], 'used'),
-      searches: r[8], warn: r[9]
-    }))
-  };
+  return { slots: rows.map(([slot, model, spec, newPrice, newNote, usedPrice, usedNote, source, searches, warn]) => ({
+    filled: true, slot, model, spec, newPrice, newNote, usedPrice, usedNote, searches, warn,
+    newChoice: source === 'new' ? ' · в расчёте' : '', usedChoice: source === 'used' ? ' · в расчёте' : '',
+    isNew: source === 'new', isUsed: source === 'used', isAuto: source === 'auto',
+    href: 'Model.dc.html', pick: 'PickDesk.dc.html', ads: 'Ads.dc.html'
+  })) };
 }
 }
 </script>

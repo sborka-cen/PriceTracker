@@ -32,4 +32,4 @@
 .\.venv\Scripts\python.exe tests\contract.py
 ```
 
-Браузерный сценарий tests/ui.cjs использует Node.js, Playwright и Google Chrome. Переменная PRICE_TEST_URL задаёт адрес тестового экземпляра.
+Браузерный сценарий `tests/ui.cjs` использует Node.js, Playwright и Chromium. Переменная `PRICE_TEST_URL` задаёт адрес тестового экземпляра, `PRICE_TEST_BROWSER` позволяет указать путь к установленному браузеру.

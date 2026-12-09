@@ -1,4 +1,5 @@
 import os,secrets,hashlib,re,json
+from decimal import Decimal
 from fastapi import FastAPI,Depends,Request,Response,HTTPException,Body,APIRouter
 from fastapi.responses import FileResponse,JSONResponse,RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -7,7 +8,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 import psycopg
 from database import ROOT,conn,SLOTS
-from pricing import build,model,required,owner,issues,snapshot,slot_checks,blocks_selection
+from pricing import build,model,required,owner,issues,snapshot,slot_checks,blocks_selection,notification_payload
 from market import attach, check_search_limit, lock_search_owner
 app=FastAPI(title='Сборка Цен')
 api=APIRouter(prefix='/api')
@@ -144,8 +145,12 @@ def putslot(bid:int,slot:str,d:dict,uid=U,db=DB):
     if mid!=r['model_id']:db.execute('delete from tracked_listing where build_id=%s and slot=%s',(bid,slot))
     db.execute('update build_slot set model_id=%s,source=%s where build_id=%s and slot=%s',(mid,source,bid,slot))
     db.execute('update build set updated_at=now() where id=%s',(bid,));b=build(db,uid,bid);snapshot(db,b,'Изменён состав: '+slot)
-    if b['compat_issues'] and db.execute("select 1 from notification_rule where user_id=%s and kind='incompatible_swap' and is_enabled and (build_id is null or build_id=%s)",(uid,bid)).fetchone():
-        db.execute("insert into notification(user_id,kind,text,build_id) values(%s,'incompatible_swap',%s,%s)",(uid,b['compat_issues'][0]['text'],bid))
+    if b['compat_issues']:
+        rules = db.execute("""select id,to_telegram from notification_rule where user_id=%s
+            and kind='incompatible_swap' and is_enabled and scope in ('default','build')
+            and (build_id is null or build_id=%s)""",(uid,bid)).fetchall()
+        if rules:
+            db.execute("insert into notification(user_id,kind,text,build_id,payload) values(%s,'incompatible_swap',%s,%s,%s)",(uid,b['compat_issues'][0]['text'],bid,notification_payload(rules)))
     return next(s for s in b['slots'] if s['slot']==slot)
 @api.delete('/builds/{bid}/slots/{slot}',status_code=204)
 def clearslot(bid:int,slot:str,uid=U,db=DB):putslot(bid,slot,{'model_id':None,'source':'auto'},uid,db)
@@ -185,9 +190,18 @@ def rules(uid=U,db=DB):return db.execute('select * from notification_rule where 
 def ruledata(db,uid,d):
     scope=d.get('scope');kind=d.get('kind')
     if scope not in ('default','build','model','listing') or kind not in ('build_cheaper','target_reached','below_median','incompatible_swap','search_stale'):fail('Неизвестный тип правила')
-    if d.get('build_id'):owner(db,uid,d['build_id'])
-    for k in ('threshold_rub','target_price','threshold_pct'):
-        if d.get(k) is not None and not 0<=float(d[k])<= (100 if k=='threshold_pct' else 2000000000):fail('Порог вне диапазона')
+    for key in ('build_id','model_id','listing_id'):
+        value=d.get(key)
+        if value is not None and (type(value) is not int or not 1<=value<2**63):fail(f'{key}: нужен идентификатор')
+    if scope!='default' and d.get(scope+'_id') is None:fail(f'{scope}_id: обязательное поле')
+    if d.get('build_id') is not None:owner(db,uid,d['build_id'])
+    for key in ('threshold_rub','target_price'):
+        value=d.get(key)
+        if value is not None and (type(value) is not int or not 0<=value<=2000000000):fail(f'{key}: нужна сумма в рублях от 0 до 2 000 000 000')
+    pct=d.get('threshold_pct')
+    if pct is not None and (type(pct) not in (int,float,Decimal) or not 0<=pct<=100):fail('threshold_pct: нужно число от 0 до 100')
+    for key in ('is_enabled','to_telegram'):
+        if key in d and type(d[key]) is not bool:fail(f'{key}: нужно логическое значение')
     return [scope,kind,*[d.get(k) for k in ('build_id','model_id','listing_id','threshold_rub','threshold_pct','target_price')],d.get('to_telegram',True),d.get('is_enabled',True)]
 @api.post('/rules',status_code=201)
 def newrule(d:dict,uid=U,db=DB):return db.execute('insert into notification_rule(user_id,scope,kind,build_id,model_id,listing_id,threshold_rub,threshold_pct,target_price,to_telegram,is_enabled) values(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning *',(uid,*ruledata(db,uid,d))).fetchone()

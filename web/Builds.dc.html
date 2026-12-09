@@ -6,6 +6,7 @@
 <title>Мои сборки</title>
 
 <link href="/assets/design-tokens.css" rel="stylesheet"/>
+<link href="/assets/build-picker.css" rel="stylesheet"/>
 
 
 <style>
@@ -16,74 +17,40 @@ a{color:var(--new)}a:hover{color:var(--foreground)}
 <body data-page="Builds">
 <x-dc>
 
-<div style="min-height: 980px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); display: flex; flex-wrap: wrap">
-<nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: var(--space-24) var(--space-16); display: flex; flex-direction: column; gap: var(--space-4); border-right: 1px solid var(--border); background: var(--card)">
-<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-model); padding: 0 var(--space-12) var(--space-20)">Сборка Цен</span>
-<a href="#" style="display: flex; align-items: center; gap: var(--space-12); height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); background: var(--muted); color: var(--foreground); text-decoration: none; font-weight: 600"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M9 9h6v6H9z"></path></svg>Сборки</a>
-<a href="#" style="display: flex; align-items: center; gap: var(--space-12); height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-caption); font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
-<a href="#" style="display: flex; align-items: center; gap: var(--space-12); height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Импорт объявлений</a>
-<a href="#" style="display: flex; align-items: center; gap: var(--space-12); height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="9"></circle></svg>Настройки</a>
+<div class="build-shell">
+<nav aria-label="Основное меню" class="build-nav">
+<strong>Сборка Цен</strong>
+<a aria-current="page" href="Builds.dc.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M9 9h6v6H9z"></path></svg>Сборки</a>
+<a href="NotifDesk.dc.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Уведомления <span></span></a>
+<a href="Avito.dc.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Импорт</a>
+<a href="SettingsDesk.dc.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="9"></circle></svg>Настройки</a>
 </nav>
-<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-32); display: flex; flex-direction: column; gap: var(--space-24); max-width: 1200px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-16)">
-<div style="display: flex; flex-direction: column; gap: var(--space-8)">
-<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-total)">Мои сборки</h1>
-<span style="font-size: var(--text-body); color: var(--muted-foreground)">3 сборки. Суммы пересчитываются при каждом обновлении цен.</span>
+<main class="build-main">
+<header class="screen-heading">
+<h1>Мои сборки</h1>
+<button class="control primary" data-create="" type="button">Создать сборку</button>
+</header>
+<div class="build-list">
+<template as="b" data-as="b" data-loop="builds" list="{{builds}}">
+<article class="build-card">
+<div class="build-title">
+<h2><a href="Editor.dc.html">{{b.name}}</a></h2>
+<p>{{b.note}}</p>
+<small>{{b.filled}} · {{b.compat}}</small>
 </div>
-<button style="height: var(--touch-target); padding: 0 var(--space-20); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; gap: var(--space-8)"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="18"><path d="M12 5v14M5 12h14"></path></svg>Создать сборку</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: var(--space-8)">
-<template as="b" data-as="b" data-loop="builds" hint-placeholder-count="3" list="{{builds}}">
-<article style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20) var(--space-24); display: flex; flex-wrap: wrap; gap: var(--space-24); align-items: center">
-<div style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-8)">
-<a href="Editor.dc.html" style="font-size: var(--text-model); font-weight: 600; color: var(--foreground); text-decoration: none">{{b.name}}</a>
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{b.note}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-4)">
-<span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); color: var(--foreground); font-size: var(--text-small); font-weight: 600">{{b.filled}}</span>
-<span style="{{b.compatStyle}}">{{b.compat}}</span>
-</div>
-</div>
-<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: var(--space-4)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">Всё новое</span>
-<span style="font-size: var(--text-model); font-weight: 600; font-variant-numeric: tabular-nums">{{b.allNew}}</span>
-</div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: var(--space-4)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
-<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums">{{b.best}}</span>
-<span style="font-size: var(--text-small); color: var(--down); font-weight: 600; font-variant-numeric: tabular-nums">{{b.save}}</span>
-</div>
-<div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: var(--space-4)">
-<span style="font-size: var(--text-small); color: var(--muted-foreground)">За 7 дней</span>
-<span style="{{b.trendStyle}}">{{b.trend}}</span>
-</div>
-<div style="display: flex; gap: var(--space-8)">
-<button aria-label="Дублировать сборку {{b.name}}" style="width: 44px; height: var(--touch-target); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M4 16V5a1 1 0 0 1 1-1h11"></path></svg></button>
-<button aria-label="Ещё действия: {{b.name}}" style="width: 44px; height: var(--touch-target); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
-</div>
+<div class="build-cost"><small>Лучшее сочетание</small><strong>{{b.best}}</strong></div>
+<dl class="build-stats">
+<div><dt>Всё новое</dt><dd>{{b.allNew}}</dd></div>
+<div><dt>Экономия</dt><dd>{{b.save}}</dd></div>
+<div><dt>За 7 дней</dt><dd>{{b.trend}}</dd></div>
+</dl>
+<footer><small>{{b.updated}}</small><div class="build-actions">
+<button aria-label="Дублировать сборку {{b.name}}" class="control" data-duplicate="" type="button">Дублировать</button>
+<button aria-label="Изменить сборку {{b.name}}" class="control" data-edit="" type="button">Изменить</button>
+</div></footer>
 </article>
 </template>
 </div>
-<section aria-label="Дублировать сборку" style="align-self: flex-start; width: 100%; max-width: 520px; box-sizing: border-box; background: var(--card); border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16)">
-<h2 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Дублировать «Офис 60k»</h2>
-<div style="display: flex; flex-direction: column; gap: var(--space-8)">
-<label for="dup-name" style="font-size: var(--text-small); font-weight: 600">Название копии</label>
-<input id="dup-name" style="height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)" value="Для клиента: Иван"/>
-</div>
-<div style="display: flex; flex-direction: column; gap: var(--space-8)">
-<label for="dup-budget" style="font-size: var(--text-small); font-weight: 600">Бюджет клиента, ₽</label>
-<input id="dup-budget" style="height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground); font-variant-numeric: tabular-nums" value="70 000"/>
-</div>
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-12)">
-<legend style="font-size: var(--text-small); font-weight: 600; margin-bottom: var(--space-8)">Что скопировать</legend>
-<label style="display: flex; gap: var(--space-12); align-items: center; font-size: var(--text-body)"><input checked="checked" style="width: 20px; height: 20px" type="checkbox"/>Модели и выбранные источники</label>
-<label style="display: flex; gap: var(--space-12); align-items: center; font-size: var(--text-body)"><input checked="checked" style="width: 20px; height: 20px" type="checkbox"/>Сохранённые поиски Авито</label>
-<label style="display: flex; gap: var(--space-12); align-items: center; font-size: var(--text-body)"><input style="width: 20px; height: 20px" type="checkbox"/>Правила уведомлений</label>
-</fieldset>
-<div style="display: flex; justify-content: flex-end; gap: var(--space-8)">
-<button style="height: var(--touch-target); padding: 0 var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Отмена</button>
-<button style="height: var(--touch-target); padding: 0 var(--space-16); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Создать копию</button>
-</div>
-</section>
 </main>
 </div>
 </x-dc>

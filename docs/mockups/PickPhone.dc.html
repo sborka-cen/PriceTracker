@@ -5,6 +5,7 @@
 <title>Выбор модели</title>
 <script src="./support.js"></script>
 <link href="../../web/design-tokens.css" rel="stylesheet">
+<link href="../../web/build-picker.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -15,48 +16,36 @@ body{margin:0}
 a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1200px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-12)">
-  <div style="display: flex; align-items: center; gap: var(--space-8)">
-    <a href="EditorPhone.dc.html" aria-label="Закрыть выбор" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
-    <div style="display: flex; flex-direction: column">
-      <span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026</span>
-      <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Материнская плата</h1>
-    </div>
-  </div>
-
-  <div style="display: flex; flex-direction: column; gap: var(--space-8)">
-    <label for="pick-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Поиск модели</label>
-    <input id="pick-q" type="search" value="b650" style="height: 48px; box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground); background: var(--card)">
-  </div>
-
-  <div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
-    <button aria-pressed="true" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Подходят к сборке</button>
-    <button aria-pressed="false" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">ATX</button>
-    <button aria-pressed="false" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Wi-Fi</button>
-  </div>
-  <span style="font-size: var(--text-small); color: var(--muted-foreground)">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
-
-  <sc-for list="{{models}}" as="m" hint-placeholder-count="5">
-    <div style="{{m.box}}">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12)">
-        <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
-          <span style="font-size: var(--text-body); font-weight: 600">{{m.name}}</span>
-          <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{m.spec}}</span>
-        </div>
-        <div style="display: flex; flex-direction: column; align-items: flex-end; flex: none">
-          <span style="font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums">{{m.newPrice}}</span>
-          <span style="font-size: var(--text-small); color: var(--used); font-variant-numeric: tabular-nums">{{m.usedPrice}}</span>
-        </div>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
-        <span style="{{m.compatStyle}}">{{m.compat}}</span>
-        <button style="{{m.btnStyle}}">{{m.btn}}</button>
+<main class="pick-shell">
+  <section class="pick-panel" aria-labelledby="pick-title">
+    <header class="screen-heading">
+      <div><a class="pick-back" href="Editor.dc.html">К сборке</a><h1 id="pick-title">Выбор модели</h1></div>
+    </header>
+    <div class="pick-tools">
+      <label class="picker-search">Поиск модели<input type="search" placeholder="Название или характеристика"></label>
+      <div class="pick-filters" aria-label="Фильтры">
+        <button type="button" class="control" data-filter="compatible" aria-pressed="true">Подходят к сборке</button>
+        <button type="button" class="control" data-filter="atx" aria-pressed="false">ATX</button>
+        <button type="button" class="control" data-filter="wifi" aria-pressed="false">Wi-Fi</button>
       </div>
     </div>
-  </sc-for>
-
-  <span style="font-size: var(--text-small); color: var(--muted-foreground)">Не нашли модель? В каталоге пока около 200 популярных моделей. <a href="#">Предложить модель</a></span>
-</div>
+    <p class="pick-count" role="status"></p>
+    <table class="pick-table" aria-label="Модели каталога">
+      <thead><tr><th scope="col">Модель</th><th scope="col">Новое</th><th scope="col">Б/у · медиана</th><th scope="col" aria-label="Выбор"></th></tr></thead>
+      <tbody>
+        <sc-for list="{{models}}" as="m">
+          <tr>
+            <td class="model-cell"><a href="Model.dc.html">{{m.name}}</a><small>{{m.spec}}</small><small class="match-note" data-level="{{m.level}}">{{m.compat}}</small></td>
+            <td class="quote quote-new"><small class="mobile-label">Новое</small><strong>{{m.newPrice}}</strong><small>{{m.origin}}</small></td>
+            <td class="quote quote-used"><small class="mobile-label">Б/у · медиана</small><strong>{{m.usedPrice}}</strong><small>{{m.sample}}</small></td>
+            <td class="pick-action"><button type="button" class="control">{{m.btn}}</button></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+    <div class="pick-empty" hidden><h2>Подходящих моделей не найдено</h2><button class="control" type="button" data-reset>Сбросить поиск и фильтры</button></div>
+  </section>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
 class Component extends DCLogic {

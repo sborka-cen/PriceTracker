@@ -1,5 +1,4 @@
 import os,secrets,hashlib,re,json
-from urllib.parse import urlsplit
 from fastapi import FastAPI,Depends,Request,Response,HTTPException,Body,APIRouter
 from fastapi.responses import FileResponse,JSONResponse,RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -9,6 +8,7 @@ from argon2.exceptions import VerificationError
 import psycopg
 from database import ROOT,conn,SLOTS
 from pricing import build,model,required,owner,issues,snapshot,slot_checks,blocks_selection
+from market import attach, check_search_limit, lock_search_owner
 app=FastAPI(title='Сборка Цен')
 api=APIRouter(prefix='/api')
 ph=PasswordHasher()
@@ -28,8 +28,11 @@ async def error(req,e):return JSONResponse({'code':str(e.status_code),'message':
 async def constraint(req,e):return JSONResponse({'code':'conflict','message':'Значение уже существует или нарушает ограничение данных'},status_code=409)
 @app.middleware('http')
 async def guard(req,call):
-    if req.method not in ('GET','HEAD','OPTIONS') and req.headers.get('origin') and urlsplit(req.headers['origin']).netloc!=req.headers.get('host'):
-        return JSONResponse({'message':'Недопустимый источник запроса'},403)
+    origin = req.headers.get('origin')
+    if req.url.path.startswith('/api/') and req.method not in ('GET', 'HEAD', 'OPTIONS') and origin:
+        expected = f"{req.url.scheme}://{req.url.netloc}"
+        if origin.lower() != expected.lower():
+            return JSONResponse({'message': 'Недопустимый источник запроса'}, status_code=403)
     return await call(req)
 def profile(db,uid):
     r=db.execute('select * from app_user where id=%s',(uid,)).fetchone()
@@ -64,7 +67,8 @@ def settings(d:dict,uid=U,db=DB):
         if type(val)!=int or not 1<=val<=10:fail('Допустимо от 1 до 10 страниц')
         db.execute('update app_user set avito_pages_per_search=%s where id=%s',(val,uid))
     if 'quiet_hours' in d:
-        q=d['quiet_hours'] or {}
+        q=d['quiet_hours'] if d['quiet_hours'] is not None else {}
+        if not isinstance(q, dict):fail('Неверный формат тихих часов')
         if q and not all(re.fullmatch('(?:[01][0-9]|2[0-3]):[0-5][0-9]',str(q.get(k,''))) for k in ('from','to')):fail('Неверное время')
         db.execute('update app_user set quiet_from=%s,quiet_to=%s where id=%s',(q.get('from'),q.get('to'),uid))
     return profile(db,uid)
@@ -103,12 +107,17 @@ def create_build(d:dict,uid=U,db=DB):return build(db,uid,create(db,uid,d))
 def getbuild(bid:int,uid=U,db=DB):return build(db,uid,bid)
 @api.patch('/builds/{bid}')
 def edit(bid:int,d:dict,uid=U,db=DB):
-    old=owner(db,uid,bid);db.execute('update build set name=%s,note=%s,budget=%s,updated_at=now() where id=%s',(*info(d,old),bid));return build(db,uid,bid)
+    old=owner(db,uid,bid,for_update=True);db.execute('update build set name=%s,note=%s,budget=%s,updated_at=now() where id=%s',(*info(d,old),bid));return build(db,uid,bid)
 @api.delete('/builds/{bid}',status_code=204)
 def delete(bid:int,uid=U,db=DB):owner(db,uid,bid);db.execute('delete from build where id=%s',(bid,))
 @api.post('/builds/{bid}/duplicate',status_code=201)
 def duplicate(bid:int,d:dict,uid=U,db=DB):
-    old=owner(db,uid,bid);new=create(db,uid,{**old,**d})
+    old=owner(db,uid,bid)
+    if d.get('copy_searches'):
+        lock_search_owner(db, uid)
+        copied = db.execute('select count(*) n from build_slot_search where build_id=%s', (bid,)).fetchone()['n']
+        check_search_limit(db, uid, copied)
+    new=create(db,uid,{**old,**d})
     if d.get('copy_models',True):
         db.execute("""update build_slot dst set model_id=src.model_id,source=case when %s then src.source else 'auto' end from build_slot src where src.build_id=%s and dst.build_id=%s and dst.slot=src.slot""",(bool(d.get('copy_sources',True)),bid,new))
     if d.get('copy_searches'):db.execute('insert into build_slot_search(build_id,slot,search_id,label) select %s,slot,search_id,label from build_slot_search where build_id=%s',(new,bid))
@@ -116,11 +125,14 @@ def duplicate(bid:int,d:dict,uid=U,db=DB):
     b=build(db,uid,new);snapshot(db,b,'Сборка скопирована');return b
 @api.put('/builds/{bid}/slots/{slot}')
 def putslot(bid:int,slot:str,d:dict,uid=U,db=DB):
-    owner(db,uid,bid)
+    owner(db,uid,bid,for_update=True)
     if slot not in SLOTS:fail('Неизвестный слот')
-    db.execute('select id from build where id=%s for update',(bid,));r=db.execute('select * from build_slot where build_id=%s and slot=%s',(bid,slot)).fetchone()
+    r=required(db.execute('select * from build_slot where build_id=%s and slot=%s',(bid,slot)).fetchone())
     mid=d.get('model_id',r['model_id']);source=d.get('source',r['source'])
     if source not in ('new','used','auto'):fail('Неизвестный источник')
+    if mid is not None and (type(mid) is not int or not 1 <= mid < 2**63):fail('Неверный идентификатор модели')
+    if mid == r['model_id'] and source == r['source']:
+        return next(s for s in build(db, uid, bid)['slots'] if s['slot'] == slot)
     if mid is not None and mid != r['model_id']:
         candidate=model(db,mid)
         if candidate['slot']!=slot:fail('Модель относится к другой категории')
@@ -189,7 +201,6 @@ def delrule(rid:int,uid=U,db=DB):required(db.execute('delete from notification_r
 def health(db=DB):return {'status':'ok','db':db.execute('select 1 as ok').fetchone()['ok']==1}
 @api.get('/userscript/latest')
 def script():return {'version':'0.2.1','install_url':'/assets/avito.user.js'}
-from market import attach
 attach(api,U,DB)
 app.include_router(api)
 app.mount('/assets',StaticFiles(directory=ROOT/'web'),name='assets')

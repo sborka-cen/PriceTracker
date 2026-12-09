@@ -4,8 +4,11 @@ LABEL=dict(zip(SLOTS,['Процессор','Видеокарта','Матери�
 def required(row):
     if not row:raise HTTPException(404,'Не найдено')
     return row
-def owner(db,uid,bid):
-    return required(db.execute('select * from build where id=%s and user_id=%s',(bid,uid)).fetchone())
+def owner(db, uid, bid, *, for_update=False):
+    query = 'select * from build where id=%s and user_id=%s'
+    if for_update:
+        query += ' for update'
+    return required(db.execute(query, (bid, uid)).fetchone())
 def model(db,mid):
     m=required(db.execute('select * from model where id=%s',(mid,)).fetchone())
     offers=db.execute("""select s.name shop,o.url,o.price,o.in_stock,o.checked_at updated_at,coalesce(p.origin,'магазин') origin from shop_offer o join shop s on s.id=o.shop_id left join price_origin p on p.offer_id=o.id where o.model_id=%s order by o.price nulls last""",(mid,)).fetchall()

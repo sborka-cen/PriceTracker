@@ -135,7 +135,8 @@ async function summaryView() {
         compatibility.append(el('span', build.filled_slots ? 'Нет известных конфликтов' : 'Выберите детали для проверки'));
     }
     for (const issue of build.compat_issues) {
-        const part = build.slots.find(item => item.slot === issue.slots[0]);
+        const replacementSlot = issue.slots.includes('psu') ? 'psu' : issue.slots[0];
+        const part = build.slots.find(item => item.slot === replacementSlot);
         const line = el('p', issue.text + ' ');
         if (part) {
             const edit = el('a', 'Подобрать замену');

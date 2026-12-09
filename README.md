@@ -23,11 +23,19 @@
 - collector.py и worker.py — сбор данных и фоновые задачи.
 - catalog-snapshot.json — переносимый снимок предложений магазинов.
 
-После первого запуска на локальной базе проверки API можно выполнить из PowerShell. Тест создаёт временную схему PostgreSQL.
+Проверки API можно выполнить из PowerShell после первого запуска приложения или с `DATABASE_URL` для отдельной тестовой базы. Тест создаёт временную схему PostgreSQL.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install PyYAML
 .\.venv\Scripts\python.exe tests\contract.py
 ```
+
+Проверки совместимости и парсеров работают без БД и сети. Тесты парсеров используют сохранённые карточки пяти магазинов.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Два сценария помечены `expectedFailure` до исправления нормализации Mini-ITX и разбора фразы «Нет в наличии».
 
 Браузерный сценарий tests/ui.cjs использует Node.js, Playwright и Google Chrome. Переменная PRICE_TEST_URL задаёт адрес тестового экземпляра.

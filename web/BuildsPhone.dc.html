@@ -5,44 +5,45 @@
 <meta charset="utf-8"/>
 <title>Мои сборки, телефон</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="BuildsPhone">
 <x-dc>
 
-<div style="width: 390px; height: 1100px; position: relative; overflow: hidden; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif">
-<div style="box-sizing: border-box; padding: 24px 16px 120px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px">
-<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Мои сборки</h1>
-<button aria-label="Создать сборку" style="width: 44px; height: 44px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="20"><path d="M12 5v14M5 12h14"></path></svg></button>
+<div style="width: 390px; height: 1100px; position: relative; overflow: hidden; background: var(--background); color: var(--foreground); font-family: var(--font-ui)">
+<div style="box-sizing: border-box; padding: var(--space-24) var(--space-16) var(--space-120); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); margin-bottom: var(--space-4)">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Мои сборки</h1>
+<button aria-label="Создать сборку" style="width: 44px; height: var(--touch-target); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="20"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 <template as="b" data-as="b" data-loop="builds" hint-placeholder-count="3" list="{{builds}}">
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<a href="EditorPhone.dc.html" style="font-size: 17px; font-weight: 600; color: #1B1F24; text-decoration: none">{{b.name}}</a>
-<button aria-label="Действия: {{b.name}}" style="width: 44px; height: 44px; margin: -12px -12px 0 0; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-8)">
+<a href="EditorPhone.dc.html" style="font-size: var(--text-model); font-weight: 600; color: var(--foreground); text-decoration: none">{{b.name}}</a>
+<button aria-label="Действия: {{b.name}}" style="width: 44px; height: var(--touch-target); margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) 0 0; border: 0; background: transparent; color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums">{{b.best}}</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8)">
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); font-variant-numeric: tabular-nums">{{b.best}}</span>
 <span style="{{b.trendStyle}}">{{b.trend}}</span>
 </div>
-<span style="font-size: 14px; color: #5B6470">{{b.sub}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<span style="padding: 3px 10px; border-radius: 999px; background: #E8EBEE; font-size: 13px; font-weight: 600">{{b.filled}}</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{b.sub}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+<span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); font-size: var(--text-small); font-weight: 600">{{b.filled}}</span>
 <span style="{{b.compatStyle}}">{{b.compat}}</span>
 </div>
 </div>
 </template>
 </div>
-<nav aria-label="Основное меню" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 4px 18px; background: #FFFFFF; border-top: 1px solid #D9DEE3">
-<a aria-current="page" href="BuildsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #1B1F24; text-decoration: none; font-size: 13px; font-weight: 600">Сборки</a>
-<a href="NotifPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #5B6470; text-decoration: none; font-size: 13px">Уведомления, 3</a>
-<a href="SettingsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: #5B6470; text-decoration: none; font-size: 13px">Настройки</a>
+<nav aria-label="Основное меню" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-8) var(--space-4) var(--space-20); background: var(--card); border-top: 1px solid var(--border)">
+<a aria-current="page" href="BuildsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--foreground); text-decoration: none; font-size: var(--text-small); font-weight: 600">Сборки</a>
+<a href="NotifPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-small)">Уведомления, 3</a>
+<a href="SettingsPhone.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); text-decoration: none; font-size: var(--text-small)">Настройки</a>
 </nav>
 </div>
 </x-dc>

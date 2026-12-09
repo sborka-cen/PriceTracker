@@ -4,87 +4,88 @@
 <meta charset="utf-8">
 <title>Обновление с Авито</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#8A8F96}
-a{color:#2448C7}a:hover{color:#1B1F24}
+body{margin:0;background:var(--muted-foreground)}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="min-height: 1100px; background: rgb(20 23 27 / .45); color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 48px 16px; display: flex; justify-content: center; align-items: flex-start">
-  <section role="dialog" aria-label="Обновление с Авито" style="width: 100%; max-width: 760px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 28px; display: flex; flex-direction: column; gap: 18px">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <span style="font-size: 14px; color: #5B6470">Игровая 2026, видеокарта</span>
-        <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Обновление с Авито</h1>
+<div style="min-height: 1100px; background: rgb(20 23 27 / .45); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-48) var(--space-16); display: flex; justify-content: center; align-items: flex-start">
+  <section role="dialog" aria-label="Обновление с Авито" style="width: 100%; max-width: 760px; background: var(--card); border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); padding: var(--space-28); display: flex; flex-direction: column; gap: var(--space-20)">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-16)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026, видеокарта</span>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Обновление с Авито</h1>
       </div>
-      <a href="Ads.dc.html" aria-label="Закрыть" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a href="Ads.dc.html" aria-label="Закрыть" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     </div>
 
-    <ol aria-label="Шаги" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <ol aria-label="Шаги" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8)">
       <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
         <li style="{{s.style}}">{{s.label}}</li>
       </sc-for>
     </ol>
 
     <sc-if value="{{isCheck}}" hint-placeholder-val="{{true}}">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; flex-direction: column; border: 1px solid #D9DEE3; border-radius: 10px">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #E8EBEE"><span><b>4070 Super, по дате</b><br><span style="font-size: 14px; color: #5B6470">обновлён 2 ч назад другим пользователем</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E8EBEE; font-size: 13px; font-weight: 600">из базы</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #E8EBEE"><span><b>MSI Ventus 4070 Super</b><br><span style="font-size: 14px; color: #5B6470">обновлён вами 40 мин назад</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E8EBEE; font-size: 13px; font-weight: 600">из базы</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px"><span><b>4070 Super до 50 000 ₽</b><br><span style="font-size: 14px; color: #5B6470">3 дня не обновлялся</span></span><span style="align-self: center; padding: 3px 10px; border-radius: 999px; background: #E6ECFD; color: #2448C7; font-size: 13px; font-weight: 600">откроем, 3 стр.</span></div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-16)">
+        <div style="display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-card)">
+          <div style="display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-16) var(--space-16); border-bottom: 1px solid var(--muted)"><span><b>4070 Super, по дате</b><br><span style="font-size: var(--text-small); color: var(--muted-foreground)">обновлён 2 ч назад другим пользователем</span></span><span style="align-self: center; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); font-size: var(--text-small); font-weight: 600">из базы</span></div>
+          <div style="display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-16) var(--space-16); border-bottom: 1px solid var(--muted)"><span><b>MSI Ventus 4070 Super</b><br><span style="font-size: var(--text-small); color: var(--muted-foreground)">обновлён вами 40 мин назад</span></span><span style="align-self: center; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--muted); font-size: var(--text-small); font-weight: 600">из базы</span></div>
+          <div style="display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-16) var(--space-16)"><span><b>4070 Super до 50 000 ₽</b><br><span style="font-size: var(--text-small); color: var(--muted-foreground)">3 дня не обновлялся</span></span><span style="align-self: center; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--new-soft); color: var(--new); font-size: var(--text-small); font-weight: 600">откроем, 3 стр.</span></div>
         </div>
-        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px">Обновить всё равно, даже свежие</label>
-        <span style="font-size: 14px; color: #5B6470">Авито откроется в новой вкладке вашего браузера, скрипт сам пролистает страницы и вернёт объявления сюда. Проверку на Авито проходите сами.</span>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-          <button onClick="{{goImport}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Вставить из скрипта вручную</button>
-          <button onClick="{{goRun}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Начать</button>
+        <label style="display: flex; gap: var(--space-12); align-items: center; font-size: var(--text-body); min-height: var(--touch-target)"><input type="checkbox" style="width: 20px; height: 20px">Обновить всё равно, даже свежие</label>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Авито откроется в новой вкладке вашего браузера, скрипт сам пролистает страницы и вернёт объявления сюда. Проверку на Авито проходите сами.</span>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8)">
+          <button onClick="{{goImport}}" style="height: var(--touch-target); padding: 0 var(--space-4); border: 0; background: transparent; font: 600 var(--text-body) var(--font-ui); color: var(--new)">Вставить из скрипта вручную</button>
+          <button onClick="{{goRun}}" style="height: var(--touch-target); padding: 0 var(--space-20); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Начать</button>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{isRun}}" hint-placeholder-val="{{false}}">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; font-size: 15px"><span>«4070 Super до 50 000 ₽»</span><span style="color: #5B6470; font-variant-numeric: tabular-nums">страница 2 из 3</span></div>
-        <div role="progressbar" aria-label="Страницы поиска" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" style="height: 8px; border-radius: 999px; background: #E8EBEE; overflow: hidden"><div style="width: 66%; height: 100%; background: #2448C7"></div></div>
-        <span style="font-size: 14px; color: #5B6470">Найдено 34 объявления, из отслеживаемых 3 из 4. Если Авито покажет проверку, перейдите во вкладку и пройдите её.</span>
-        <div style="display: flex; justify-content: flex-end; gap: 8px">
-          <button onClick="{{goCheck}}" style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif">Остановить</button>
-          <button onClick="{{goReport}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Готово (демо)</button>
+      <div style="display: flex; flex-direction: column; gap: var(--space-16)">
+        <div style="display: flex; justify-content: space-between; font-size: var(--text-body)"><span>«4070 Super до 50 000 ₽»</span><span style="color: var(--muted-foreground); font-variant-numeric: tabular-nums">страница 2 из 3</span></div>
+        <div role="progressbar" aria-label="Страницы поиска" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" style="height: 8px; border-radius: var(--radius-pill); background: var(--muted); overflow: hidden"><div style="width: 66%; height: 100%; background: var(--new)"></div></div>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">Найдено 34 объявления, из отслеживаемых 3 из 4. Если Авито покажет проверку, перейдите во вкладку и пройдите её.</span>
+        <div style="display: flex; justify-content: flex-end; gap: var(--space-8)">
+          <button onClick="{{goCheck}}" style="height: var(--touch-target); padding: 0 var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Остановить</button>
+          <button onClick="{{goReport}}" style="height: var(--touch-target); padding: 0 var(--space-16); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Готово (демо)</button>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{isImport}}" hint-placeholder-val="{{false}}">
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <label for="av-json" style="font-size: 14px; font-weight: 600">Данные из скрипта</label>
-        <textarea id="av-json" rows="5" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 14px Onest, sans-serif; color: #5B6470">{"source":"sborka-cen-userscript","searchUrl":"https://www.avito.ru/moskva/…?q=4070+super","pages":[1,2],"ads":[…]}</textarea>
-        <span style="font-size: 14px; color: #5B6470">На Авито нажмите кнопку скрипта «Скопировать для Сборки Цен». Поиск определится по ссылке: «4070 Super, по дате», 2 страницы, 98 объявлений.</span>
-        <div style="display: flex; justify-content: space-between; gap: 8px">
-          <button onClick="{{goCheck}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Назад</button>
-          <button onClick="{{goReport}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Разобрать и показать изменения</button>
+      <div style="display: flex; flex-direction: column; gap: var(--space-12)">
+        <label for="av-json" style="font-size: var(--text-small); font-weight: 600">Данные из скрипта</label>
+        <textarea id="av-json" rows="5" style="box-sizing: border-box; padding: var(--space-12) var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-small) var(--font-ui); color: var(--muted-foreground)">{"source":"sborka-cen-userscript","searchUrl":"https://www.avito.ru/moskva/…?q=4070+super","pages":[1,2],"ads":[…]}</textarea>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">На Авито нажмите кнопку скрипта «Скопировать для Сборки Цен». Поиск определится по ссылке: «4070 Super, по дате», 2 страницы, 98 объявлений.</span>
+        <div style="display: flex; justify-content: space-between; gap: var(--space-8)">
+          <button onClick="{{goCheck}}" style="height: var(--touch-target); padding: 0 var(--space-4); border: 0; background: transparent; font: 600 var(--text-body) var(--font-ui); color: var(--new)">Назад</button>
+          <button onClick="{{goReport}}" style="height: var(--touch-target); padding: 0 var(--space-20); border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Разобрать и показать изменения</button>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{isReport}}" hint-placeholder-val="{{false}}">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px; border-radius: 10px; background: #F2F4F3">
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #5B6470">Сборка, лучшее сочетание</span><span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">159 240 ₽</span><span style="font-size: 14px; color: #5B6470">было 160 240 ₽, медиана б/у 52 000 → 51 000 ₽</span></div>
-          <span style="padding: 4px 10px; border-radius: 999px; background: #E2F5EC; color: #0B7A52; font-size: 14px; font-weight: 600">−1 000 ₽</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-16)">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-card); background: var(--background)">
+          <div style="display: flex; flex-direction: column; gap: var(--space-4)"><span style="font-size: var(--text-small); color: var(--muted-foreground)">Сборка, лучшее сочетание</span><span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums">159 240 ₽</span><span style="font-size: var(--text-small); color: var(--muted-foreground)">было 160 240 ₽, медиана б/у 52 000 → 51 000 ₽</span></div>
+          <span style="padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600">−1 000 ₽</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #0B7A52">Подешевело, 2</b><span style="font-size: 14px">MSI Ventus, чек: 52 000 → 49 000 ₽</span><span style="font-size: 14px">Ventus 2X, коробка: 56 000 → 54 500 ₽</span></div>
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #B42A20">Подорожало, 1</b><span style="font-size: 14px">MSI 4070 Super 12GB: 57 800 → 58 900 ₽</span></div>
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b>Новые, 4</b><span style="font-size: 14px">в т. ч. «MSI 4070 super срочно», 38 000 ₽, ниже рынка на 27%</span><a href="Ads.dc.html" style="font-size: 14px; font-weight: 600">Смотреть</a></div>
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #8F5200">Забронировано, 1</b><span style="font-size: 14px">Gigabyte Windforce, 51 000 ₽. В медиану не берём.</span></div>
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><b>Не найдено в 3 страницах, 1</b><span style="font-size: 14px">4070 Super Palit, 50 500 ₽, видели 3 дня назад</span><span style="display: flex; gap: 8px"><a href="#" style="font-size: 14px; font-weight: 600">Проверить</a><button style="padding: 0; border: 0; background: transparent; font: 600 14px Onest, sans-serif; color: #1B1F24; text-decoration: underline">Отметить снятым</button></span></div>
-          <div style="border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><b style="color: #5B6470">Без изменений, 27</b><span style="font-size: 14px; color: #5B6470">свёрнуто</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-12)">
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b style="color: var(--down)">Подешевело, 2</b><span style="font-size: var(--text-small)">MSI Ventus, чек: 52 000 → 49 000 ₽</span><span style="font-size: var(--text-small)">Ventus 2X, коробка: 56 000 → 54 500 ₽</span></div>
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b style="color: var(--up)">Подорожало, 1</b><span style="font-size: var(--text-small)">MSI 4070 Super 12GB: 57 800 → 58 900 ₽</span></div>
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b>Новые, 4</b><span style="font-size: var(--text-small)">в т. ч. «MSI 4070 super срочно», 38 000 ₽, ниже рынка на 27%</span><a href="Ads.dc.html" style="font-size: var(--text-small); font-weight: 600">Смотреть</a></div>
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b style="color: var(--used)">Забронировано, 1</b><span style="font-size: var(--text-small)">Gigabyte Windforce, 51 000 ₽. В медиану не берём.</span></div>
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b>Не найдено в 3 страницах, 1</b><span style="font-size: var(--text-small)">4070 Super Palit, 50 500 ₽, видели 3 дня назад</span><span style="display: flex; gap: var(--space-8)"><a href="#" style="font-size: var(--text-small); font-weight: 600">Проверить</a><button style="padding: 0; border: 0; background: transparent; font: 600 var(--text-small) var(--font-ui); color: var(--foreground); text-decoration: underline">Отметить снятым</button></span></div>
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)"><b style="color: var(--muted-foreground)">Без изменений, 27</b><span style="font-size: var(--text-small); color: var(--muted-foreground)">свёрнуто</span></div>
         </div>
-        <div style="display: flex; justify-content: flex-end"><a href="Editor.dc.html" style="height: 44px; padding: 0 20px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif; display: flex; align-items: center; text-decoration: none">Вернуться к сборке</a></div>
+        <div style="display: flex; justify-content: flex-end"><a href="Editor.dc.html" style="height: var(--touch-target); padding: 0 var(--space-20); border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; text-decoration: none">Вернуться к сборке</a></div>
       </div>
     </sc-if>
   </section>
@@ -95,10 +96,10 @@ class Component extends DCLogic {
 renderVals() {
   const step = (this.state && this.state.step) || 'check';
   const idx = { check: 0, import: 0, run: 1, report: 2 }[step];
-  const base = 'padding:10px 12px;border-radius:6px;font-size:14px;font-weight:600;';
+  const base = 'padding:var(--space-12) var(--space-12);border-radius:var(--radius-control);font-size:var(--text-small);font-weight:600;';
   const labels = [step === 'import' ? '1 Вставка из скрипта' : '1 Что откроем', '2 Обновляем', '3 Что изменилось'];
   return {
-    steps: labels.map((label, i) => ({ label, style: base + (i === idx ? 'background:#1B1F24;color:#FFFFFF;' : i < idx ? 'background:#E2F5EC;color:#0B7A52;' : 'background:#E8EBEE;color:#5B6470;') })),
+    steps: labels.map((label, i) => ({ label, style: base + (i === idx ? 'background:var(--primary);color:var(--primary-foreground);' : i < idx ? 'background:var(--down-soft);color:var(--down);' : 'background:var(--muted);color:var(--muted-foreground);') })),
     isCheck: step === 'check', isRun: step === 'run', isImport: step === 'import', isReport: step === 'report',
     goCheck: () => this.setState({ step: 'check' }), goRun: () => this.setState({ step: 'run' }),
     goImport: () => this.setState({ step: 'import' }), goReport: () => this.setState({ step: 'report' })

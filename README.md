@@ -20,6 +20,8 @@
 
 - app.py и market.py — API. pricing.py — расчёт цен и правила совместимости.
 - web/ — клиент. docs/mockups/ — оригинальные макеты. docs/openapi.yaml и docs/schema.sql — исходный контракт и схема базы.
+- [Таблица дизайн-токенов](docs/DESIGN_SYSTEM.md) описывает общие роли цветов, размеров и компонентов. Их значения заданы в `web/design-tokens.css`.
+- [План, хендофф и аудит MVP](docs/MVP-2026-12-10.md) описывает работу двух веток и проверки к показу 10 декабря.
 - collector.py и worker.py — сбор данных и фоновые задачи.
 - catalog-snapshot.json — переносимый снимок предложений магазинов.
 
@@ -36,6 +38,4 @@
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Два сценария помечены `expectedFailure` до исправления нормализации Mini-ITX и разбора фразы «Нет в наличии».
-
-Браузерный сценарий tests/ui.cjs использует Node.js, Playwright и Google Chrome. Переменная PRICE_TEST_URL задаёт адрес тестового экземпляра.
+Браузерный сценарий `tests/ui.cjs` использует Node.js, Playwright и Chromium. Переменная `PRICE_TEST_URL` задаёт адрес тестового экземпляра, `PRICE_TEST_BROWSER` позволяет указать путь к установленному браузеру.

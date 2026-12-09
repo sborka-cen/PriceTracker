@@ -5,53 +5,54 @@
 <meta charset="utf-8"/>
 <title>Выбор модели</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="PickPhone">
 <x-dc>
 
-<div style="width: 390px; height: 1200px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 8px">
-<a aria-label="Закрыть выбор" href="EditorPhone.dc.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+<div style="width: 390px; height: 1200px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: flex; align-items: center; gap: var(--space-8)">
+<a aria-label="Закрыть выбор" href="EditorPhone.dc.html" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
 <div style="display: flex; flex-direction: column">
-<span style="font-size: 13px; color: #5B6470">Игровая 2026</span>
-<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Материнская плата</h1>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026</span>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Материнская плата</h1>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
 <label for="pick-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Поиск модели</label>
-<input id="pick-q" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24; background: #FFFFFF" type="search" value="b650"/>
+<input id="pick-q" style="height: 48px; box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground); background: var(--card)" type="search" value="b650"/>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button aria-pressed="true" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Подходят к сборке</button>
-<button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">ATX</button>
-<button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Wi-Fi</button>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+<button aria-pressed="true" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Подходят к сборке</button>
+<button aria-pressed="false" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">ATX</button>
+<button aria-pressed="false" style="height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Wi-Fi</button>
 </div>
-<span style="font-size: 14px; color: #5B6470">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Процессор Ryzen 7 7800X3D: нужны сокет AM5 и память DDR5.</span>
 <template as="m" data-as="m" data-loop="models" hint-placeholder-count="5" list="{{models}}">
 <div style="{{m.box}}">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
-<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<span style="font-size: 16px; font-weight: 600">{{m.name}}</span>
-<span style="font-size: 13px; color: #5B6470">{{m.spec}}</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+<span style="font-size: var(--text-body); font-weight: 600">{{m.name}}</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{m.spec}}</span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; flex: none">
-<span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{m.newPrice}}</span>
-<span style="font-size: 13px; color: #8F5200; font-variant-numeric: tabular-nums">{{m.usedPrice}}</span>
+<span style="font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums">{{m.newPrice}}</span>
+<span style="font-size: var(--text-small); color: var(--used); font-variant-numeric: tabular-nums">{{m.usedPrice}}</span>
 </div>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
 <span style="{{m.compatStyle}}">{{m.compat}}</span>
 <button style="{{m.btnStyle}}">{{m.btn}}</button>
 </div>
 </div>
 </template>
-<span style="font-size: 13px; color: #5B6470">Не нашли модель? В каталоге пока около 200 популярных моделей. <a href="#">Предложить модель</a></span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Не нашли модель? В каталоге пока около 200 популярных моделей. <a href="#">Предложить модель</a></span>
 </div>
 </x-dc>
 

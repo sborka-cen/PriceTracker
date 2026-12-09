@@ -4,47 +4,48 @@
 <meta charset="utf-8">
 <title>Уведомления, десктоп</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F4F3}
-a{color:#2448C7}a:hover{color:#1B1F24}
+body{margin:0;background:var(--background)}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="min-height: 1000px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; display: flex; flex-wrap: wrap">
-  <nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #D9DEE3; background: #FFFFFF">
-    <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 18px; padding: 0 12px 20px">Сборка Цен</span>
-    <a href="Builds.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Сборки</a>
-    <a href="NotifDesk.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; background: #E8EBEE; color: #1B1F24; text-decoration: none; font-weight: 600">Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #1B1F24; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
-    <a href="SettingsDesk.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; color: #1B1F24; text-decoration: none">Настройки</a>
+<div style="min-height: 1000px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); display: flex; flex-wrap: wrap">
+  <nav aria-label="Основное меню" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: var(--space-24) var(--space-16); display: flex; flex-direction: column; gap: var(--space-4); border-right: 1px solid var(--border); background: var(--card)">
+    <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-model); padding: 0 var(--space-12) var(--space-20)">Сборка Цен</span>
+    <a href="Builds.dc.html" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none">Сборки</a>
+    <a href="NotifDesk.dc.html" aria-current="page" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); background: var(--muted); color: var(--foreground); text-decoration: none; font-weight: 600">Уведомления<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-caption); font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
+    <a href="SettingsDesk.dc.html" style="display: flex; align-items: center; height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--foreground); text-decoration: none">Настройки</a>
   </nav>
 
-  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 16px; max-width: 920px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 26px">Уведомления</h1>
-        <span style="font-size: 15px; color: #5B6470">3 непрочитанных. Telegram не привязан: <a href="SettingsDesk.dc.html">привязать</a></span>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-32); display: flex; flex-direction: column; gap: var(--space-16); max-width: 920px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-12)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-total)">Уведомления</h1>
+        <span style="font-size: var(--text-body); color: var(--muted-foreground)">3 непрочитанных. Telegram не привязан: <a href="SettingsDesk.dc.html">привязать</a></span>
       </div>
-      <button style="height: 44px; padding: 0 16px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 15px Onest, sans-serif">Прочитать все</button>
+      <button style="height: var(--touch-target); padding: 0 var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Прочитать все</button>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px">
-      <button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Все</button>
-      <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Цены</button>
-      <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Авито</button>
-      <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Совместимость</button>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+      <button aria-pressed="true" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Все</button>
+      <button aria-pressed="false" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Цены</button>
+      <button aria-pressed="false" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Авито</button>
+      <button aria-pressed="false" style="height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Совместимость</button>
     </div>
     <sc-for list="{{items}}" as="n" hint-placeholder-count="5">
       <a href="{{n.href}}" style="{{n.box}}">
         <span style="{{n.dot}}" aria-hidden="true"></span>
-        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
-          <span style="font-size: 16px; font-weight: 600">{{n.title}}</span>
-          <span style="font-size: 15px; color: #5B6470">{{n.text}}</span>
-          <span style="font-size: 13px; color: #5B6470">{{n.where}}, {{n.channel}}</span>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; flex: 1">
+          <span style="font-size: var(--text-body); font-weight: 600">{{n.title}}</span>
+          <span style="font-size: var(--text-body); color: var(--muted-foreground)">{{n.text}}</span>
+          <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{n.where}}, {{n.channel}}</span>
         </div>
-        <span style="font-size: 14px; color: #5B6470; flex: none">{{n.when}}</span>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground); flex: none">{{n.when}}</span>
       </a>
     </sc-for>
   </main>
@@ -53,14 +54,14 @@ a{color:#2448C7}a:hover{color:#1B1F24}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
 class Component extends DCLogic {
 renderVals() {
-  const box = (u) => 'display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border:1px solid ' + (u ? '#1B1F24' : '#D9DEE3') + ';border-radius:10px;padding:16px 20px;color:#1B1F24;text-decoration:none;';
-  const dot = (c) => 'flex:none;width:10px;height:10px;border-radius:999px;margin-top:6px;background:' + c + ';';
+  const box = (u) => 'display:flex;gap:var(--space-16);align-items:flex-start;background:var(--card);border:1px solid ' + (u ? 'var(--foreground)' : 'var(--border)') + ';border-radius:var(--radius-card);padding:var(--space-16) var(--space-20);color:var(--foreground);text-decoration:none;';
+  const dot = (c) => 'flex:none;width:10px;height:10px;border-radius:var(--radius-pill);margin-top:var(--space-8);background:' + c + ';';
   const rows = [
-    [true,'#0B7A52','Игровая 2026','2 ч назад','Сборка подешевела на 3 100 ₽','Видеокарта в Регарде −2 400 ₽, процессор б/у −700 ₽. Теперь 160 240 ₽.','сайт и Telegram','Editor.dc.html'],
-    [true,'#8F5200','Видеокарта, 4070 Super','2 ч назад','Объявление ниже рынка на 27%','«MSI 4070 super срочно», 38 000 ₽. У продавца нет отзывов, проверьте перед покупкой.','сайт и Telegram','Ads.dc.html'],
-    [true,'#B42A20','Апгрейд видеокарты','вчера','Замена несовместима','БП 550 Вт слабее нужного: сборке нужно около 650 Вт.','только сайт','Editor.dc.html'],
-    [false,'#0B7A52','Офис 60k','3 дня назад','Деталь дошла до цели','Ryzen 5 7600 стоит 14 990 ₽, ваша цель 15 000 ₽.','сайт и Telegram','Model.dc.html'],
-    [false,'#5B6470','Игровая 2026','4 дня назад','Поиск давно не обновлялся','«4070 Super до 50 000 ₽» не обновлялся 3 дня.','только сайт','Avito.dc.html']
+    [true,'var(--down)','Игровая 2026','2 ч назад','Сборка подешевела на 3 100 ₽','Видеокарта в Регарде −2 400 ₽, процессор б/у −700 ₽. Теперь 160 240 ₽.','сайт и Telegram','Editor.dc.html'],
+    [true,'var(--used)','Видеокарта, 4070 Super','2 ч назад','Объявление ниже рынка на 27%','«MSI 4070 super срочно», 38 000 ₽. У продавца нет отзывов, проверьте перед покупкой.','сайт и Telegram','Ads.dc.html'],
+    [true,'var(--up)','Апгрейд видеокарты','вчера','Замена несовместима','БП 550 Вт слабее нужного: сборке нужно около 650 Вт.','только сайт','Editor.dc.html'],
+    [false,'var(--down)','Офис 60k','3 дня назад','Деталь дошла до цели','Ryzen 5 7600 стоит 14 990 ₽, ваша цель 15 000 ₽.','сайт и Telegram','Model.dc.html'],
+    [false,'var(--muted-foreground)','Игровая 2026','4 дня назад','Поиск давно не обновлялся','«4070 Super до 50 000 ₽» не обновлялся 3 дня.','только сайт','Avito.dc.html']
   ];
   return { items: rows.map((r) => ({ box: box(r[0]), dot: dot(r[1]), where: r[2], when: r[3], title: r[4], text: r[5], channel: r[6], href: r[7] })) };
 }

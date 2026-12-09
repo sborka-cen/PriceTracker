@@ -26,6 +26,15 @@ def nested(x):
         for v in x.values():yield from nested(v)
     elif isinstance(x,list):
         for v in x:yield from nested(v)
+
+def availability(value):
+    text = str(value).strip().lower()
+    if re.search(r'outofstock|soldout|discontinued|preorder|presale|backorder|нет\s+в\s+наличии|отсутствует|под\s+заказ', text):
+        return False
+    if re.search(r'instock|limitedavailability|в\s+наличии|на\s+складе', text):
+        return True
+    return None
+
 def parse(html,shop):
     soup=BeautifulSoup(html,'html.parser')
     h=soup.select_one('h1');name=' '.join(h.stripped_strings) if h else ''
@@ -38,14 +47,15 @@ def parse(html,shop):
                 name=x.get('name') or name
                 for offer in nested(x.get('offers',{})):
                     if offer.get('priceCurrency','RUB') in ('RUB','RUR') and (pr:=number(offer.get('price') or offer.get('lowPrice'))):
-                        price=pr; avail=str(offer.get('availability',''));stock=('InStock' in avail) if avail else None;break
+                        price=pr;stock=availability(offer.get('availability'));break
                 if price:break
         if price:break
     for node in soup.select('[itemprop="price"], meta[property="product:price:amount"]'):
         if not price:price=number(node.get('content') or node.get_text(strip=True))
     av=soup.select_one('[itemprop="availability"]')
     if av:
-        val=av.get('href') or av.get('content') or av.get_text();stock=bool(re.search('InStock|в наличии',val,re.I))
+        marked=availability(av.get('href') or av.get('content') or av.get_text())
+        if marked is not None:stock=marked
     raw=' '.join(soup.stripped_strings)
     if stock is None:
         if re.search('нет в наличии|товар отсутствует',raw[:4500],re.I):stock=False

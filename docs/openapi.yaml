@@ -426,6 +426,7 @@ paths:
     get:
       tags: [avito]
       summary: Объявления поиска (S12б) с пояснением медианы
+      description: Поиск должен быть сохранён в одном из слотов сборок текущего пользователя.
       parameters:
         - { $ref: '#/components/parameters/ListingSort' }
         - { $ref: '#/components/parameters/OnlyPrivate' }
@@ -440,6 +441,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ListingPage' }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   # ---------------- Обновление с Авито ----------------
   /avito/refresh-plan:
@@ -876,6 +878,7 @@ components:
         total_best: { type: [integer, 'null'], example: 148320 }
         savings: { type: [integer, 'null'], example: 17260 }
         savings_pct: { type: [number, 'null'], example: 10.4 }
+        contains_example_prices: { type: boolean, description: В сравнении используются цены из примера каталога }
     BuildListItem:
       allOf:
         - { $ref: '#/components/schemas/BuildTotals' }
@@ -1092,7 +1095,8 @@ components:
         view: { type: string, enum: [list, gallery, unknown] }
         pages:
           type: array
-          items: { type: integer }
+          maxItems: 10
+          items: { type: integer, minimum: 1 }
         stoppedBecause: { $ref: '#/components/schemas/StopReason' }
         copiedAt: { type: string, format: date-time }
         ads:
@@ -1135,8 +1139,8 @@ components:
           description: Только для import, куда привязать
         model_overrides:
           type: object
-          description: Только для import, исправленные модели «avito_id → model_id»
-          additionalProperties: { type: integer }
+          description: Исправленные модели «avito_id → model_id». Значение null явно снимает привязку.
+          additionalProperties: { type: [integer, 'null'] }
         searches:
           type: array
           minItems: 1

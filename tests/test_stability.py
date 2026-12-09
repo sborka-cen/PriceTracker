@@ -64,7 +64,6 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(problems[0]['slots'], ['cpu', 'gpu', 'psu'])
         self.assertFalse(blocks_selection(problems[0]))
 
-    @unittest.expectedFailure
     def test_mini_itx_form_factor_is_normalized_consistently(self):
         html = '<table><tr><th>Форм-фактор</th><td>Mini-ITX</td></tr></table>'
         parts = {
@@ -105,7 +104,6 @@ class CollectorTests(unittest.TestCase):
         )
         self.assertIs(parse(html, 'compday')[2], False)
 
-    @unittest.expectedFailure
     def test_availability_text_can_report_out_of_stock(self):
         html = (
             '<h1>Карточка товара</h1>'

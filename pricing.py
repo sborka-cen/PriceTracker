@@ -1,11 +1,17 @@
+import re
+
 from database import SLOTS
 from fastapi import HTTPException
+from psycopg.types.json import Jsonb
 LABEL=dict(zip(SLOTS,['Процессор','Видеокарта','Материнская плата','Память','Накопитель','Блок питания','Корпус','Кулер']))
 def required(row):
     if not row:raise HTTPException(404,'Не найдено')
     return row
-def owner(db,uid,bid):
-    return required(db.execute('select * from build where id=%s and user_id=%s',(bid,uid)).fetchone())
+def owner(db, uid, bid, *, for_update=False):
+    query = 'select * from build where id=%s and user_id=%s'
+    if for_update:
+        query += ' for update'
+    return required(db.execute(query, (bid, uid)).fetchone())
 def model(db,mid):
     m=required(db.execute('select * from model where id=%s',(mid,)).fetchone())
     offers=db.execute("""select s.name shop,o.url,o.price,o.in_stock,o.checked_at updated_at,coalesce(p.origin,'магазин') origin from shop_offer o join shop s on s.id=o.shop_id left join price_origin p on p.offer_id=o.id where o.model_id=%s order by o.price nulls last""",(mid,)).fetchall()
@@ -21,6 +27,15 @@ def blocks_selection(issue):
     return issue['level'] == 'error' or issue['slots'] == ['cpu', 'motherboard']
 
 
+def form_factor(value):
+    normalized = re.sub(r'[\s_-]+', '', value).upper()
+    return {'MINIITX': 'ITX', 'MICROATX': 'MATX'}.get(normalized, normalized)
+
+
+def notification_payload(rules):
+    return Jsonb({'telegram_rule_ids': [rule['id'] for rule in rules if rule['to_telegram']]})
+
+
 def issues(models):
     s={k:v['specs'] for k,v in models.items() if v}
     out=[]
@@ -31,7 +46,7 @@ def issues(models):
         elif not check(x,y):out.append(dict(level='error',slots=[a,b],text=msg+f' ({x} / {y})'))
     pair('cpu','socket','motherboard','socket',lambda a,b:a==b,'Разные сокеты')
     pair('ram','memory','motherboard','memory',lambda a,b:a==b,'Разные типы памяти')
-    pair('motherboard','form','case','forms',lambda a,b:a.upper() in [f.upper() for f in b],'Форм-фактор платы не поддерживается')
+    pair('motherboard','form','case','forms',lambda a,b:form_factor(a) in {form_factor(f) for f in b},'Форм-фактор платы не поддерживается')
     pair('gpu','length','case','length',lambda a,b:a<=b,'Видеокарта длиннее допустимого')
     pair('cooler','height','case','height',lambda a,b:a<=b,'Кулер не помещается по высоте')
     pair('cpu','socket','cooler','sockets',lambda a,b:a in b,'Кулер не поддерживает сокет')
@@ -59,27 +74,32 @@ def build(db,uid,bid):
         r['compat']='error' if 'error' in pr else 'warning' if pr else 'ok' if r['model'] else None
     def total(k):return sum(i[k] for i in lines) if lines and all(i[k] is not None for i in lines) else None
     n=total('new');v=total('price');saving=n-v if n is not None and v is not None else None
+    contains_example_prices = any(s['best_new'] and s['best_new']['origin']=='пример каталога' for s in slots)
     estimate=b['name']+'\n'+'\n'.join(f"{LABEL[i['slot']]}: {i['model_name']} — {i['price'] if i['price'] is not None else 'нет цены'} · {i['where']}" for i in lines)+'\nИтого: '+(str(v)+' ₽' if v is not None else 'нет полной цены')
+    if contains_example_prices:
+        estimate += '\nВ сравнении есть демонстрационные цены.'
     old=db.execute("select total_best from build_daily where build_id=%s and day<=current_date-7 order by day desc limit 1",(bid,)).fetchone()
-    return dict(**b,slots=slots,compat_issues=problems,filled_slots=len(lines),total_new=n,total_best=v,savings=saving,savings_pct=round(100*saving/n,1) if n and saving is not None else None,lines=lines,estimate_text=estimate,oldest_data_at=min(dates,default=None),change_7d=v-old['total_best'] if old and old['total_best'] is not None and v is not None else None)
+    return dict(**b,slots=slots,compat_issues=problems,filled_slots=len(lines),total_new=n,total_best=v,savings=saving,savings_pct=round(100*saving/n,1) if n and saving is not None else None,lines=lines,estimate_text=estimate,oldest_data_at=min(dates,default=None),change_7d=v-old['total_best'] if old and old['total_best'] is not None and v is not None else None,contains_example_prices=contains_example_prices)
 def snapshot(db,b,reason):
     old=db.execute('select total_best from build_daily where build_id=%s order by day desc limit 1',(b['id'],)).fetchone()
     v=b['total_best'];prev=old['total_best'] if old else None;delta=v-prev if prev is not None and v is not None else None
     db.execute('insert into build_daily values(%s,current_date,%s,%s) on conflict(build_id,day) do update set total_new=excluded.total_new,total_best=excluded.total_best',(b['id'],b['total_new'],v))
     db.execute('insert into price_event(build_id,label,delta) values(%s,%s,%s)',(b['id'],reason,delta))
-    if delta is not None and delta<0 and reason=='Обновление цен':
+    if delta is not None and delta<0 and reason=='Обновление цен' and not b['contains_example_prices']:
         rules=db.execute("select * from notification_rule where user_id=%s and kind='build_cheaper' and is_enabled and (build_id is null or build_id=%s)",(b['user_id'],b['id'])).fetchall()
-        if any(-delta>=int(r['threshold_rub'] or 1) and (-delta*100/prev)>=float(r['threshold_pct'] or 0) for r in rules):
-            db.execute("insert into notification(user_id,kind,text,build_id) values(%s,'build_cheaper',%s,%s)",(b['user_id'],f"{b['name']}: дешевле на {-delta} ₽",b['id']))
+        matched = [r for r in rules if -delta>=int(r['threshold_rub'] or 1) and (-delta*100/prev)>=float(r['threshold_pct'] or 0)]
+        if matched:
+            db.execute("insert into notification(user_id,kind,text,build_id,payload) values(%s,'build_cheaper',%s,%s,%s)",(b['user_id'],f"{b['name']}: дешевле на {-delta} ₽",b['id'],notification_payload(matched)))
 def refresh_model(db,mid):
     m=model(db,mid);u=m['used']
-    db.execute("""insert into model_price_daily values(%s,1,current_date,%s,%s,%s,%s,%s) on conflict(model_id,city_id,day) do update set new_min=excluded.new_min,used_median=excluded.used_median,used_min=excluded.used_min,used_max=excluded.used_max,used_count=excluded.used_count""",(mid,m['price_from'],u['median'],u['min'],u['max'],u['count']))
+    confirmed_new = m['price_from'] if m['best_new'] and m['best_new']['origin']=='магазин' else None
+    db.execute("""insert into model_price_daily values(%s,1,current_date,%s,%s,%s,%s,%s) on conflict(model_id,city_id,day) do update set new_min=excluded.new_min,used_median=excluded.used_median,used_min=excluded.used_min,used_max=excluded.used_max,used_count=excluded.used_count""",(mid,confirmed_new,u['median'],u['min'],u['max'],u['count']))
     for r in db.execute('select b.id,b.user_id from build b join build_slot s on s.build_id=b.id where s.model_id=%s order by b.id for update of b',(mid,)).fetchall():
         snapshot(db,build(db,r['user_id'],r['id']),'Обновление цен')
     from maintenance import below_market
     below_market(db,mid)
-    vals=[v for v in [m['price_from'],m['used_median']] if v is not None]
+    vals=[v for v in [confirmed_new,m['used_median']] if v is not None]
     if vals:
         for r in db.execute("select * from notification_rule where scope='model' and model_id=%s and kind='target_reached' and is_enabled and target_price>=%s for update",(mid,min(vals))).fetchall():
-            db.execute("insert into notification(user_id,kind,text,model_id) values(%s,'target_reached',%s,%s)",(r['user_id'],f"{m['name']}: достигнута цена {min(vals)} ₽",mid))
+            db.execute("insert into notification(user_id,kind,text,model_id,payload) values(%s,'target_reached',%s,%s,%s)",(r['user_id'],f"{m['name']}: достигнута цена {min(vals)} ₽",mid,notification_payload([r])))
             db.execute('update notification_rule set is_enabled=false where id=%s',(r['id'],))

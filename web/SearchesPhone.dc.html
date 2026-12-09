@@ -5,89 +5,90 @@
 <meta charset="utf-8"/>
 <title>Сохранённые поиски и обновление с Авито</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="SearchesPhone">
 <x-dc>
 
-<div style="width: 390px; height: 1640px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 8px">
-<a aria-label="Назад к сборке" href="EditorPhone.dc.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
+<div style="width: 390px; height: 1640px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: flex; align-items: center; gap: var(--space-8)">
+<a aria-label="Назад к сборке" href="EditorPhone.dc.html" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
 <div style="display: flex; flex-direction: column">
-<span style="font-size: 13px; color: #5B6470">Игровая 2026, видеокарта</span>
-<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Поиски Авито</h1>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026, видеокарта</span>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Поиски Авито</h1>
 </div>
 </div>
-<nav aria-label="Разделы детали" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3; margin-bottom: 4px"><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Цены</a><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Объявления</a><a aria-current="page" href="SearchesPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #1B1F24; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">Поиски</a></nav>
+<nav aria-label="Разделы детали" style="display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border); margin-bottom: var(--space-4)"><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Цены</a><a href="DetailPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Объявления</a><a aria-current="page" href="SearchesPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); border-bottom: 2px solid var(--foreground); margin-bottom: -1px; font: 600 var(--text-body) var(--font-ui); color: var(--foreground); text-decoration: none">Поиски</a></nav>
 <template data-if="isList" hint-placeholder-val="{{true}}" value="{{isList}}">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 15px; color: #5B6470">Сохраните ссылку на выдачу Авито по Москве. Кнопка «Обновить» откроет её в вашем браузере, пролистает страницы и сама вернёт объявления сюда.</p>
+<div style="display: flex; flex-direction: column; gap: var(--space-12)">
+<p style="margin: 0; font-size: var(--text-body); color: var(--muted-foreground)">Сохраните ссылку на выдачу Авито по Москве. Кнопка «Обновить» откроет её в вашем браузере, пролистает страницы и сама вернёт объявления сюда.</p>
 <template as="q" data-as="q" data-loop="searches" hint-placeholder-count="3" list="{{searches}}">
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-<span style="font-size: 16px; font-weight: 600">{{q.name}}</span>
-<button aria-label="Действия с поиском {{q.name}}" style="width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
+<span style="font-size: var(--text-body); font-weight: 600">{{q.name}}</span>
+<button aria-label="Действия с поиском {{q.name}}" style="width: 44px; height: var(--touch-target); margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) calc(var(--space-12) * -1) 0; border: 0; background: transparent; color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
 </div>
-<span style="font-size: 13px; color: #5B6470; word-break: break-all">{{q.url}}</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground); word-break: break-all">{{q.url}}</span>
 <span style="{{q.freshStyle}}">{{q.fresh}}</span>
-<a href="Ads.dc.html" style="font-size: 14px; font-weight: 600; min-height: 32px; display: flex; align-items: center">{{q.ads}}</a>
+<a href="Ads.dc.html" style="font-size: var(--text-small); font-weight: 600; min-height: 32px; display: flex; align-items: center">{{q.ads}}</a>
 </div>
 </template>
-<div style="display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border: 1px dashed #D9DEE3; border-radius: 10px; padding: 14px 16px">
-<label for="new-search" style="font-size: 14px; font-weight: 600">Добавить поиск</label>
-<input id="new-search" placeholder="Вставьте ссылку из адресной строки" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 15px Onest, sans-serif; color: #1B1F24"/>
-<span style="font-size: 13px; color: #5B6470">Совет: на Авито включите вид «список» и сортировку «по дате». Так видно продавца и описание, а новые объявления всегда на первой странице. Ещё можно добавить 2 поиска.</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-8); background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16)">
+<label for="new-search" style="font-size: var(--text-small); font-weight: 600">Добавить поиск</label>
+<input id="new-search" placeholder="Вставьте ссылку из адресной строки" style="height: var(--touch-target); box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)"/>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Совет: на Авито включите вид «список» и сортировку «по дате». Так видно продавца и описание, а новые объявления всегда на первой странице. Ещё можно добавить 2 поиска.</span>
 </div>
-<button onclick="{{goCheck}}" style="height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Обновить с Авито</button>
-<button style="height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><rect height="4" rx="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>Вставить из скрипта</button>
-<span style="font-size: 13px; color: #5B6470">Если автоматическое обновление не сработало: на Авито нажмите кнопку скрипта «Скопировать для Сборки Цен» и вставьте сюда. Поиск определится по ссылке.</span>
+<button onclick="{{goCheck}}" style="height: 48px; border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Обновить с Авито</button>
+<button style="height: 48px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; justify-content: center; gap: var(--space-8)"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><rect height="4" rx="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>Вставить из скрипта</button>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Если автоматическое обновление не сработало: на Авито нажмите кнопку скрипта «Скопировать для Сборки Цен» и вставьте сюда. Поиск определится по ссылке.</span>
 </div>
 </template>
 <template data-if="isCheck" hint-placeholder-val="{{false}}" value="{{isCheck}}">
-<div style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 20px">
-<h2 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Что откроем</h2>
-<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px">
-<svg aria-hidden="true" fill="none" height="20" stroke="#5B6470" stroke-width="2" style="flex: none; margin-top: 1px" viewBox="0 0 24 24" width="20"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
+<div style="display: flex; flex-direction: column; gap: var(--space-12); background: var(--card); border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); padding: var(--space-20)">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Что откроем</h2>
+<div style="display: flex; gap: var(--space-12); align-items: flex-start; font-size: var(--text-body)">
+<svg aria-hidden="true" fill="none" height="20" stroke="var(--muted-foreground)" stroke-width="2" style="flex: none; margin-top: 1px" viewBox="0 0 24 24" width="20"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
 <span><b>2 поиска свежие</b>, возьмём из базы: обновлены 2 ч назад другим пользователем и 40 мин назад вами.</span>
 </div>
-<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px">
-<svg aria-hidden="true" fill="none" height="20" stroke="#2448C7" stroke-width="2" style="flex: none; margin-top: 1px" viewBox="0 0 24 24" width="20"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+<div style="display: flex; gap: var(--space-12); align-items: flex-start; font-size: var(--text-body)">
+<svg aria-hidden="true" fill="none" height="20" stroke="var(--new)" stroke-width="2" style="flex: none; margin-top: 1px" viewBox="0 0 24 24" width="20"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
 <span><b>1 поиск откроем на Авито</b> в новой вкладке: до 3 страниц, пауза между страницами.</span>
 </div>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px"><input style="width: 20px; height: 20px" type="checkbox"/>Обновить всё равно, даже свежие</label>
-<span style="font-size: 13px; color: #5B6470">Страниц на поиск меняется в настройках. Капчу на Авито проходите сами, скрипт её не трогает.</span>
-<div style="display: flex; gap: 8px">
-<button onclick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif">Отмена</button>
-<button onclick="{{goRun}}" style="flex: 1; height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Начать</button>
+<label style="display: flex; gap: var(--space-12); align-items: center; font-size: var(--text-body); min-height: var(--touch-target)"><input style="width: 20px; height: 20px" type="checkbox"/>Обновить всё равно, даже свежие</label>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Страниц на поиск меняется в настройках. Капчу на Авито проходите сами, скрипт её не трогает.</span>
+<div style="display: flex; gap: var(--space-8)">
+<button onclick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Отмена</button>
+<button onclick="{{goRun}}" style="flex: 1; height: 48px; border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Начать</button>
 </div>
 </div>
 </template>
 <template data-if="isRun" hint-placeholder-val="{{false}}" value="{{isRun}}">
-<div style="display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 20px">
-<h2 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Обновляем</h2>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; font-size: 15px"><span>«4070 Super, Москва, по дате»</span><span style="font-variant-numeric: tabular-nums; color: #5B6470">стр. 2 из 3</span></div>
-<div aria-label="Страницы поиска" aria-valuemax="3" aria-valuemin="0" aria-valuenow="2" role="progressbar" style="height: 8px; border-radius: 999px; background: #E8EBEE; overflow: hidden"><div style="width: 66%; height: 100%; background: #2448C7"></div></div>
-<span style="font-size: 13px; color: #5B6470">Найдено 34 объявления, из отслеживаемых 3 из 4</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-16); background: var(--card); border-radius: var(--radius-dialog); box-shadow: var(--shadow-dialog); padding: var(--space-20)">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Обновляем</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<div style="display: flex; justify-content: space-between; font-size: var(--text-body)"><span>«4070 Super, Москва, по дате»</span><span style="font-variant-numeric: tabular-nums; color: var(--muted-foreground)">стр. 2 из 3</span></div>
+<div aria-label="Страницы поиска" aria-valuemax="3" aria-valuemin="0" aria-valuenow="2" role="progressbar" style="height: 8px; border-radius: var(--radius-pill); background: var(--muted); overflow: hidden"><div style="width: 66%; height: 100%; background: var(--new)"></div></div>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Найдено 34 объявления, из отслеживаемых 3 из 4</span>
 </div>
-<div role="alert" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FFF1D6; color: #8F5200; font-size: 15px">
+<div role="alert" style="display: flex; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-card); background: var(--used-soft); color: var(--used); font-size: var(--text-body)">
 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" style="flex: none; margin-top: 1px" viewBox="0 0 24 24" width="20"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
 <span>Если Авито покажет проверку, перейдите во вкладку и пройдите её. Мы подождём.</span>
 </div>
-<div style="display: flex; gap: 8px">
-<button onclick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif">Остановить</button>
-<a href="ReportPhone.dc.html" style="flex: 1; height: 48px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Показать отчёт</a>
+<div style="display: flex; gap: var(--space-8)">
+<button onclick="{{goList}}" style="flex: 1; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Остановить</button>
+<a href="ReportPhone.dc.html" style="flex: 1; height: 48px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; justify-content: center; text-decoration: none">Показать отчёт</a>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px">
-<span style="font-size: 15px; font-weight: 600">Если скрипт не установлен</span>
-<span style="font-size: 14px; color: #5B6470">Обновление работает через расширение Tampermonkey и наш скрипт: он открывает Авито в вашем браузере и читает только видимые объявления.</span>
-<a href="#" style="font-size: 15px; font-weight: 600">Как установить скрипт</a>
+<div style="display: flex; flex-direction: column; gap: var(--space-12); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16)">
+<span style="font-size: var(--text-body); font-weight: 600">Если скрипт не установлен</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Обновление работает через расширение Tampermonkey и наш скрипт: он открывает Авито в вашем браузере и читает только видимые объявления.</span>
+<a href="#" style="font-size: var(--text-body); font-weight: 600">Как установить скрипт</a>
 </div>
 </template>
 </div>

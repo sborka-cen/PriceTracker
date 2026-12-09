@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Уведомления</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -11,49 +12,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1100px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 12px">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-    <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Уведомления</h1>
-    <button style="height: 44px; padding: 0 4px; border: 0; background: transparent; font: 600 15px Onest, sans-serif; color: #2448C7">Прочитать все</button>
+<div style="width: 390px; height: 1100px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-24) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-12)">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-8)">
+    <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Уведомления</h1>
+    <button style="height: var(--touch-target); padding: 0 var(--space-4); border: 0; background: transparent; font: 600 var(--text-body) var(--font-ui); color: var(--new)">Прочитать все</button>
   </div>
-  <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
-    <button aria-pressed="true" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Все</button>
-    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Цены</button>
-    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Авито</button>
-    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Совместимость</button>
+  <div style="display: flex; gap: var(--space-8); overflow-x: auto; padding-bottom: var(--space-4)">
+    <button aria-pressed="true" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Все</button>
+    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Цены</button>
+    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Авито</button>
+    <button aria-pressed="false" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Совместимость</button>
   </div>
 
   <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
     <a href="{{n.href}}" style="{{n.box}}">
       <span style="{{n.dot}}" aria-hidden="true"></span>
-      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
-        <div style="display: flex; justify-content: space-between; gap: 8px">
-          <span style="font-size: 13px; color: #5B6470">{{n.where}}</span>
-          <span style="font-size: 13px; color: #5B6470; flex: none">{{n.when}}</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; flex: 1">
+        <div style="display: flex; justify-content: space-between; gap: var(--space-8)">
+          <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{n.where}}</span>
+          <span style="font-size: var(--text-small); color: var(--muted-foreground); flex: none">{{n.when}}</span>
         </div>
-        <span style="font-size: 15px; font-weight: 600">{{n.title}}</span>
-        <span style="font-size: 14px; color: #5B6470">{{n.text}}</span>
-        <span style="font-size: 12px; color: #5B6470">{{n.channel}}</span>
+        <span style="font-size: var(--text-body); font-weight: 600">{{n.title}}</span>
+        <span style="font-size: var(--text-small); color: var(--muted-foreground)">{{n.text}}</span>
+        <span style="font-size: var(--text-caption); color: var(--muted-foreground)">{{n.channel}}</span>
       </div>
     </a>
   </sc-for>
-  <span style="font-size: 13px; color: #5B6470; text-align: center">Уведомления хранятся 90 дней.</span>
+  <span style="font-size: var(--text-small); color: var(--muted-foreground); text-align: center">Уведомления хранятся 90 дней.</span>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
 class Component extends DCLogic {
 renderVals() {
-  const box = (unread) => 'display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid ' + (unread ? '#1B1F24' : '#D9DEE3') + ';border-radius:10px;padding:14px 16px;color:#1B1F24;text-decoration:none;';
-  const dot = (c) => 'flex:none;width:10px;height:10px;border-radius:999px;margin-top:5px;background:' + c + ';';
+  const box = (unread) => 'display:flex;gap:var(--space-12);align-items:flex-start;background:var(--card);border:1px solid ' + (unread ? 'var(--foreground)' : 'var(--border)') + ';border-radius:var(--radius-card);padding:var(--space-16) var(--space-16);color:var(--foreground);text-decoration:none;';
+  const dot = (c) => 'flex:none;width:10px;height:10px;border-radius:var(--radius-pill);margin-top:var(--space-4);background:' + c + ';';
   const rows = [
-    [true,'#0B7A52','Игровая 2026','2 ч назад','Сборка подешевела на 3 100 ₽','Видеокарта в Регарде −2 400 ₽, процессор б/у −700 ₽. Теперь 160 240 ₽.','сайт и Telegram','EditorPhone.dc.html'],
-    [true,'#8F5200','Видеокарта, 4070 Super','2 ч назад','Объявление ниже рынка на 27%','«MSI 4070 super срочно», 38 000 ₽. У продавца нет отзывов, проверьте перед покупкой.','сайт и Telegram','Ads.dc.html'],
-    [true,'#B42A20','Апгрейд видеокарты','вчера','Замена несовместима','БП 550 Вт слабее нужного: сборке нужно около 650 Вт.','только сайт','SummaryPhone.dc.html'],
-    [false,'#0B7A52','Офис 60k','3 дня назад','Деталь дошла до цели','Ryzen 5 7600 стоит 14 990 ₽, ваша цель 15 000 ₽.','сайт и Telegram','EditorPhone.dc.html'],
-    [false,'#5B6470','Игровая 2026','4 дня назад','Поиск давно не обновлялся','«4070 Super до 50 000 ₽» не обновлялся 3 дня. Нажмите «Обновить с Авито».','только сайт','SearchesPhone.dc.html']
+    [true,'var(--down)','Игровая 2026','2 ч назад','Сборка подешевела на 3 100 ₽','Видеокарта в Регарде −2 400 ₽, процессор б/у −700 ₽. Теперь 160 240 ₽.','сайт и Telegram','EditorPhone.dc.html'],
+    [true,'var(--used)','Видеокарта, 4070 Super','2 ч назад','Объявление ниже рынка на 27%','«MSI 4070 super срочно», 38 000 ₽. У продавца нет отзывов, проверьте перед покупкой.','сайт и Telegram','Ads.dc.html'],
+    [true,'var(--up)','Апгрейд видеокарты','вчера','Замена несовместима','БП 550 Вт слабее нужного: сборке нужно около 650 Вт.','только сайт','SummaryPhone.dc.html'],
+    [false,'var(--down)','Офис 60k','3 дня назад','Деталь дошла до цели','Ryzen 5 7600 стоит 14 990 ₽, ваша цель 15 000 ₽.','сайт и Telegram','EditorPhone.dc.html'],
+    [false,'var(--muted-foreground)','Игровая 2026','4 дня назад','Поиск давно не обновлялся','«4070 Super до 50 000 ₽» не обновлялся 3 дня. Нажмите «Обновить с Авито».','только сайт','SearchesPhone.dc.html']
   ];
   return { items: rows.map((r) => ({ box: box(r[0]), dot: dot(r[1]), where: r[2], when: r[3], title: r[4], text: r[5], channel: r[6], href: r[7] })) };
 }

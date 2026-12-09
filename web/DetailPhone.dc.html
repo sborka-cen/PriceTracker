@@ -5,105 +5,106 @@
 <meta charset="utf-8"/>
 <title>Деталь, телефон</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="DetailPhone">
 <x-dc>
 
-<div style="width: 390px; height: 1500px; position: relative; overflow: hidden; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif">
-<div style="box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 8px">
-<a aria-label="Назад к сборке" href="EditorPhone.dc.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F24; margin-left: -10px"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
+<div style="width: 390px; height: 1500px; position: relative; overflow: hidden; background: var(--background); color: var(--foreground); font-family: var(--font-ui)">
+<div style="box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: flex; align-items: center; gap: var(--space-8)">
+<a aria-label="Назад к сборке" href="EditorPhone.dc.html" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
 <div style="display: flex; flex-direction: column; min-width: 0">
-<span style="font-size: 13px; color: #5B6470">Игровая 2026, видеокарта</span>
-<h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 17px">MSI RTX 4070 Super Ventus 2X</h1>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026, видеокарта</span>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">MSI RTX 4070 Super Ventus 2X</h1>
 </div>
 </div>
-<nav aria-label="Разделы детали" style="display: flex; gap: 4px; border-bottom: 1px solid #D9DEE3">
+<nav aria-label="Разделы детали" style="display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border)">
 <button aria-pressed="{{isPricesStr}}" style="{{tabPrices}}">Цены</button>
 <button aria-pressed="{{isAdsStr}}" style="{{tabAds}}">Объявления</button>
-<a href="SearchesPhone.dc.html" style="flex: 1; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #5B6470; text-decoration: none">Поиски</a>
+<a href="SearchesPhone.dc.html" style="flex: 1; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Поиски</a>
 </nav>
 <template data-if="isPrices" hint-placeholder-val="{{true}}" value="{{isPrices}}">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; color: #2448C7; font-weight: 600">Новое</span>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums">64 990 ₽</span>
-<span style="font-size: 13px; color: #5B6470">Регард, 40 мин назад</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8)">
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--text-small); color: var(--new); font-weight: 600">Новое</span>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); font-variant-numeric: tabular-nums">64 990 ₽</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Регард, 40 мин назад</span>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; color: #8F5200; font-weight: 600">Б/у, медиана</span>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums">52 000 ₽</span>
-<span style="font-size: 13px; color: #5B6470">27 частников, 2 ч назад</span>
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--text-small); color: var(--used); font-weight: 600">Б/у, медиана</span>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading); font-variant-numeric: tabular-nums">52 000 ₽</span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">27 частников, 2 ч назад</span>
 </div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 15px; font-weight: 600">30 дней</span>
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+<span style="font-size: var(--text-body); font-weight: 600">30 дней</span>
 <svg aria-label="Новое подешевело с 69 990 до 64 990 рублей, б/у с 55 000 до 52 000 рублей" role="img" style="width: 100%; height: auto" viewBox="0 0 360 140">
-<g stroke="#E8EBEE"><line x1="0" x2="360" y1="20" y2="20"></line><line x1="0" x2="360" y1="70" y2="70"></line><line x1="0" x2="360" y1="120" y2="120"></line></g>
-<polyline fill="none" points="0,22 80,22 110,34 200,34 230,46 300,46 330,50 360,52" stroke="#2448C7" stroke-width="3"></polyline>
-<polyline fill="none" points="0,96 70,92 120,100 190,104 250,102 300,108 360,110" stroke="#8F5200" stroke-dasharray="7 5" stroke-width="3"></polyline>
+<g stroke="var(--muted)"><line x1="0" x2="360" y1="20" y2="20"></line><line x1="0" x2="360" y1="70" y2="70"></line><line x1="0" x2="360" y1="120" y2="120"></line></g>
+<polyline fill="none" points="0,22 80,22 110,34 200,34 230,46 300,46 330,50 360,52" stroke="var(--new)" stroke-width="3"></polyline>
+<polyline fill="none" points="0,96 70,92 120,100 190,104 250,102 300,108 360,110" stroke="var(--used)" stroke-dasharray="7 5" stroke-width="3"></polyline>
 </svg>
-<div style="display: flex; gap: 14px; font-size: 13px"><span style="color: #2448C7; font-weight: 600">— новое</span><span style="color: #8F5200; font-weight: 600">- - б/у</span></div>
+<div style="display: flex; gap: var(--space-16); font-size: var(--text-small)"><span style="color: var(--new); font-weight: 600">— новое</span><span style="color: var(--used); font-weight: 600">- - б/у</span></div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 4px 14px">
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #E8EBEE"><div style="display: flex; flex-direction: column; gap: 2px"><a href="#">Регард</a><span style="font-size: 13px; color: #5B6470">в наличии, 40 мин назад</span></div><b style="font-variant-numeric: tabular-nums; color: #2448C7">64 990 ₽</b></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #E8EBEE"><div style="display: flex; flex-direction: column; gap: 2px"><a href="#">KNS</a><span style="font-size: 13px; color: #5B6470">в наличии, 1 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: #2448C7">65 490 ₽</span></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #E8EBEE"><div style="display: flex; flex-direction: column; gap: 2px"><a href="#">XCOM-shop</a><span style="font-size: 13px; color: #5B6470">в наличии, 2 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: #2448C7">66 490 ₽</span></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #E8EBEE"><div style="display: flex; flex-direction: column; gap: 2px"><a href="#">НИКС</a><span style="font-size: 13px; color: #5B6470">в наличии, 2 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: #2448C7">66 990 ₽</span></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 0"><div style="display: flex; flex-direction: column; gap: 2px"><a href="#">CompDay</a><span style="font-size: 13px; color: #5B6470">под заказ, 3 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: #2448C7">67 900 ₽</span></div>
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-4) var(--space-16)">
+<div style="display: flex; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="#">Регард</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">в наличии, 40 мин назад</span></div><b style="font-variant-numeric: tabular-nums; color: var(--new)">64 990 ₽</b></div>
+<div style="display: flex; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="#">KNS</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">в наличии, 1 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: var(--new)">65 490 ₽</span></div>
+<div style="display: flex; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="#">XCOM-shop</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">в наличии, 2 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: var(--new)">66 490 ₽</span></div>
+<div style="display: flex; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="#">НИКС</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">в наличии, 2 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: var(--new)">66 990 ₽</span></div>
+<div style="display: flex; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) 0"><div style="display: flex; flex-direction: column; gap: var(--space-4)"><a href="#">CompDay</a><span style="font-size: var(--text-small); color: var(--muted-foreground)">под заказ, 3 ч назад</span></div><span style="font-variant-numeric: tabular-nums; color: var(--new)">67 900 ₽</span></div>
 </div>
-<button style="height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; color: #1B1F24; font: 600 16px Onest, sans-serif">Сообщить, когда дешевле</button>
+<button style="height: 48px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--foreground); font: 600 var(--text-body) var(--font-ui)">Сообщить, когда дешевле</button>
 </div>
 </template>
 <template data-if="isAds" hint-placeholder-val="{{false}}" value="{{isAds}}">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 14px; color: #5B6470">Медиана 52 000 ₽ по 27 частникам. Не учтены: 9 магазинов, 4 из других городов, 1 забронировано.</span>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5B6470">Поиск
-        <select style="height: 44px; padding: 0 10px; border: 1px solid #1B1F24; border-radius: 6px; background: #FFFFFF; font: 600 15px Onest, sans-serif; color: #1B1F24"><option>4070 Super, по дате (34)</option><option>Все поиски (41)</option><option>MSI Ventus 4070 Super (9)</option></select>
+<div style="display: flex; flex-direction: column; gap: var(--space-12)">
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Медиана 52 000 ₽ по 27 частникам. Не учтены: 9 магазинов, 4 из других городов, 1 забронировано.</span>
+<label style="display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-small); color: var(--muted-foreground)">Поиск
+        <select style="height: var(--touch-target); padding: 0 var(--space-12); border: 1px solid var(--foreground); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-body) var(--font-ui); color: var(--foreground)"><option>4070 Super, по дате (34)</option><option>Все поиски (41)</option><option>MSI Ventus 4070 Super (9)</option></select>
 </label>
-<div style="display: flex; gap: 8px; overflow-x: auto">
-<button aria-pressed="true" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font: 600 14px Onest, sans-serif">Частники</button>
-<button aria-pressed="false" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Ниже рынка</button>
-<button style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9DEE3; background: #FFFFFF; color: #1B1F24; font: 600 14px Onest, sans-serif">Сначала дешевле</button>
+<div style="display: flex; gap: var(--space-8); overflow-x: auto">
+<button aria-pressed="true" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--foreground); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-small) var(--font-ui)">Частники</button>
+<button aria-pressed="false" style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Ниже рынка</button>
+<button style="flex: none; height: 36px; padding: 0 var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: 600 var(--text-small) var(--font-ui)">Сначала дешевле</button>
 </div>
 <template as="a" data-as="a" data-loop="ads" hint-placeholder-count="4" list="{{ads}}">
-<button onclick="{{a.open}}" style="text-align: left; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-family: Onest, sans-serif; color: #1B1F24; cursor: pointer">
-<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><b style="font-size: 15px">{{a.title}}</b><b style="font-size: 15px; font-variant-numeric: tabular-nums; flex: none">{{a.price}}</b></span>
-<span style="font-size: 13px; color: #5B6470">{{a.snippet}}</span>
-<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><span style="font-size: 13px; color: #5B6470">{{a.seller}}</span><span style="{{a.deltaStyle}}">{{a.delta}}</span></span>
+<button onclick="{{a.open}}" style="text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8); font-family: var(--font-ui); color: var(--foreground); cursor: pointer">
+<span style="display: flex; justify-content: space-between; gap: var(--space-8); width: 100%"><b style="font-size: var(--text-body)">{{a.title}}</b><b style="font-size: var(--text-body); font-variant-numeric: tabular-nums; flex: none">{{a.price}}</b></span>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">{{a.snippet}}</span>
+<span style="display: flex; justify-content: space-between; gap: var(--space-8); width: 100%"><span style="font-size: var(--text-small); color: var(--muted-foreground)">{{a.seller}}</span><span style="{{a.deltaStyle}}">{{a.delta}}</span></span>
 </button>
 </template>
 </div>
 </template>
 </div>
 <template data-if="sheetOpen" hint-placeholder-val="{{false}}" value="{{sheetOpen}}">
-<div style="position: absolute; inset: 0; background: rgb(20 23 27 / .4)"></div>
-<div aria-label="Объявление" role="dialog" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 16px 16px 0 0; box-shadow: 0 8px 24px rgb(20 23 27 / .14); padding: 12px 16px 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D9DEE3"></div>
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; color: #5B6470">Москва, м. Люблино</span>
-<b style="font-size: 17px">MSI 4070 super срочно</b>
+<div style="position: absolute; inset: 0; background: var(--overlay)"></div>
+<div aria-label="Объявление" role="dialog" style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: var(--radius-dialog) var(--radius-dialog) 0 0; box-shadow: var(--shadow-dialog); padding: var(--space-12) var(--space-16) var(--space-28); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-8)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Москва, м. Люблино</span>
+<b style="font-size: var(--text-model)">MSI 4070 super срочно</b>
 </div>
-<button aria-label="Закрыть" onclick="{{close}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="20"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+<button aria-label="Закрыть" onclick="{{close}}" style="width: 44px; height: var(--touch-target); border: 0; background: transparent; color: var(--foreground); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="20"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
 </div>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums">38 000 ₽</span>
-<div role="note" style="padding: 12px; border-radius: 10px; background: #FFF1D6; color: #8F5200; font-size: 14px">Ниже рынка на 27%, у продавца нет отзывов, в описании «только предоплата». Встречайтесь лично или берите с Авито Гарантией.</div>
-<div style="display: flex; gap: 8px">
-<button style="flex: 1; height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 15px Onest, sans-serif">Отслеживать</button>
-<a href="#" style="flex: 1; height: 48px; border: 1px solid #D9DEE3; border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 600 15px Onest, sans-serif; color: #1B1F24; text-decoration: none">На Авито</a>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); font-variant-numeric: tabular-nums">38 000 ₽</span>
+<div role="note" style="padding: var(--space-12); border-radius: var(--radius-card); background: var(--used-soft); color: var(--used); font-size: var(--text-small)">Ниже рынка на 27%, у продавца нет отзывов, в описании «только предоплата». Встречайтесь лично или берите с Авито Гарантией.</div>
+<div style="display: flex; gap: var(--space-8)">
+<button style="flex: 1; height: 48px; border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Отслеживать</button>
+<a href="#" style="flex: 1; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-control); display: flex; align-items: center; justify-content: center; font: 600 var(--text-body) var(--font-ui); color: var(--foreground); text-decoration: none">На Авито</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Это магазин</button>
-<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Другая модель</button>
-<button style="height: 36px; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 600 14px Onest, sans-serif; color: #1B1F24">Снято</button>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+<button style="height: 36px; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">Это магазин</button>
+<button style="height: 36px; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">Другая модель</button>
+<button style="height: 36px; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-small) var(--font-ui); color: var(--foreground)">Снято</button>
 </div>
 </div>
 </template>

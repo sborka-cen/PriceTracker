@@ -33,6 +33,19 @@ tags:
 
 paths:
   # ---------------- Вход и профиль ----------------
+  /auth/guest:
+    post:
+      tags: [auth]
+      summary: Войти гостем или продолжить действующую сессию
+      security: []
+      responses:
+        '200':
+          description: Текущий профиль
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
   /auth/register:
     post:
       tags: [auth]
@@ -793,8 +806,9 @@ components:
       required: [email, password, accept_terms]
       properties:
         email: { type: string, format: email }
-        password: { type: string, minLength: 8 }
+        password: { type: string, minLength: 10, maxLength: 256 }
         accept_terms: { type: boolean, const: true }
+        upgrade_guest: { type: boolean, description: Требуется действующая гостевая сессия }
     LoginRequest:
       type: object
       required: [email, password]
@@ -806,7 +820,8 @@ components:
       required: [id, email, city, avito_pages_per_search, unread_notifications]
       properties:
         id: { type: integer }
-        email: { type: string }
+        email: { type: [string, 'null'] }
+        is_guest: { type: boolean }
         city: { type: string, example: moskva }
         telegram:
           type: [object, 'null']

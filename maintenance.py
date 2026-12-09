@@ -19,6 +19,8 @@ def maintain(db):
                    (row['user_id'],'Пора обновить поиск: '+row['label'],row['search_id'],Jsonb({'telegram_rule_ids':row['telegram_rule_ids'] or []})))
     db.execute("delete from notification where created_at<now()-interval '90 days'")
     db.execute("delete from user_session where expires_at<now()")
+    db.execute("""delete from app_user u where u.email is null and not exists
+        (select 1 from user_session s where s.user_id=u.id)""")
     db.execute("delete from telegram_link_code where expires_at<now()")
     db.execute("update listing set status='stale' where status='active' and last_seen_at<now()-interval '14 days'")
     db.execute("""delete from avito_search s where coalesce(s.last_synced_at,s.created_at)<now()-interval '21 days' and not exists(select 1 from build_slot_search ss where ss.search_id=s.id)""")

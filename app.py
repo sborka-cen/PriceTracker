@@ -17,8 +17,11 @@ def dbdep():
     with conn() as db:yield db
 DB=Depends(dbdep)
 def token(req):return hashlib.sha256(req.cookies.get('session','').encode()).digest()
+def active_session(req,db):
+    return db.execute('select user_id from user_session where token_hash=%s and expires_at>now()',(token(req),)).fetchone()
+
 def user(req:Request,db=DB):
-    a=db.execute('select user_id from user_session where token_hash=%s and expires_at>now()',(token(req),)).fetchone()
+    a=active_session(req,db)
     if not a:raise HTTPException(401,'Войдите в аккаунт')
     return a['user_id']
 U=Depends(user)
@@ -38,16 +41,37 @@ async def guard(req,call):
 def profile(db,uid):
     r=db.execute('select * from app_user where id=%s',(uid,)).fetchone()
     unread=db.execute('select count(*) n from notification where user_id=%s and read_at is null',(uid,)).fetchone()['n']
-    return dict(id=uid,email=r['email'],city='moskva',telegram={'username':r['tg_username'],'linked_at':r['tg_linked_at']} if r['tg_chat_id'] else None,avito_pages_per_search=r['avito_pages_per_search'],quiet_hours={'from':str(r['quiet_from'])[:5],'to':str(r['quiet_to'])[:5]} if r['quiet_from'] else None,userscript=r['userscript_version'],unread_notifications=unread)
+    return dict(id=uid,email=r['email'],is_guest=r['email'] is None,city='moskva',telegram={'username':r['tg_username'],'linked_at':r['tg_linked_at']} if r['tg_chat_id'] else None,avito_pages_per_search=r['avito_pages_per_search'],quiet_hours={'from':str(r['quiet_from'])[:5],'to':str(r['quiet_to'])[:5]} if r['quiet_from'] else None,userscript=r['userscript_version'],unread_notifications=unread)
 def sess(db,uid,res):
     t=secrets.token_urlsafe(32);db.execute("insert into user_session(token_hash,user_id,expires_at) values(%s,%s,now()+interval '30 days')",(hashlib.sha256(t.encode()).digest(),uid))
     res.set_cookie('session',t,max_age=2592000,httponly=True,samesite='lax',secure=os.getenv('HTTPS_ONLY')=='1')
+@api.post('/auth/guest')
+def guest(req:Request,res:Response,db=DB):
+    session=active_session(req,db)
+    if session:
+        return profile(db,session['user_id'])
+    uid=db.execute('insert into app_user(city_id) values(1) returning id').fetchone()['id']
+    sess(db,uid,res)
+    return profile(db,uid)
+
 @api.post('/auth/register',status_code=201)
-def register(d:dict,res:Response,db=DB):
+def register(d:dict,req:Request,res:Response,db=DB):
     email=str(d.get('email','')).strip().lower();pw=d.get('password','')
     if not re.fullmatch(r'[^@\s]{1,100}@[^@\s]{1,100}\.[^@\s]+',email) or not isinstance(pw,str) or not 10<=len(pw)<=256 or d.get('accept_terms') is not True:fail('Проверьте почту, пароль (10–256 символов) и согласие с правилами')
-    id=db.execute('insert into app_user(email,password_hash,city_id,terms_accepted_at) values(%s,%s,1,now()) returning id',(email,ph.hash(pw))).fetchone()['id']
-    db.execute("insert into notification_rule(user_id,scope,kind,threshold_rub) values(%s,'default','build_cheaper',1000)",(id,))
+    session=active_session(req,db)
+    if d.get('upgrade_guest') and not session:
+        raise HTTPException(401,'Гостевая сессия завершилась. Откройте страницу входа.')
+    if session:
+        id=session['user_id']
+        row=db.execute('update app_user set email=%s,password_hash=%s,terms_accepted_at=now() where id=%s and email is null returning id',(email,ph.hash(pw),id)).fetchone()
+        if not row:
+            raise HTTPException(409,'Вы уже вошли в аккаунт')
+        db.execute('delete from user_session where user_id=%s',(id,))
+    else:
+        id=db.execute('insert into app_user(email,password_hash,city_id,terms_accepted_at) values(%s,%s,1,now()) returning id',(email,ph.hash(pw))).fetchone()['id']
+    db.execute("""insert into notification_rule(user_id,scope,kind,threshold_rub)
+        select %s,'default','build_cheaper',1000 where not exists
+        (select 1 from notification_rule where user_id=%s and scope='default' and kind='build_cheaper')""",(id,id))
     sess(db,id,res);return profile(db,id)
 @api.post('/auth/login')
 def login(d:dict,res:Response,db=DB):
@@ -76,6 +100,7 @@ def settings(d:dict,uid=U,db=DB):
 @api.post('/me/password',status_code=204)
 def password(d:dict,req:Request,uid=U,db=DB):
     u=db.execute('select password_hash from app_user where id=%s',(uid,)).fetchone()
+    if not u['password_hash']:fail('Сначала зарегистрируйтесь в настройках аккаунта')
     try:ph.verify(u['password_hash'],str(d.get('current_password','')))
     except VerificationError:fail('Неверный текущий пароль')
     pw=str(d.get('new_password',''))

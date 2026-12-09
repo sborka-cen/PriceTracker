@@ -27,6 +27,10 @@ def boot():
     with conn() as db:
         if not db.execute("select to_regclass('app_user') x").fetchone()['x']:
             db.execute((ROOT/'docs/schema.sql').read_text(encoding='utf-8-sig'))
+        if not db.execute("select 1 from pg_constraint where conrelid='app_user'::regclass and conname='account_credentials'").fetchone():
+            db.execute("""alter table app_user alter email drop not null,
+                alter password_hash drop not null, alter terms_accepted_at drop not null,
+                add constraint account_credentials check (num_nonnulls(email,password_hash,terms_accepted_at) in (0,3))""")
         db.execute("""CREATE TABLE IF NOT EXISTS price_origin (offer_id bigint primary key references shop_offer on delete cascade, origin text not null);
         CREATE TABLE IF NOT EXISTS price_event (id bigserial primary key,build_id bigint references build on delete cascade,at timestamptz not null default now(),label text not null,delta integer);
         CREATE TABLE IF NOT EXISTS tg_cursor(id integer primary key,offset_id bigint not null);""")

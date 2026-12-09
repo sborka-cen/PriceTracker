@@ -30,6 +30,7 @@ def boot():
         db.execute("""CREATE TABLE IF NOT EXISTS price_origin (offer_id bigint primary key references shop_offer on delete cascade, origin text not null);
         CREATE TABLE IF NOT EXISTS price_event (id bigserial primary key,build_id bigint references build on delete cascade,at timestamptz not null default now(),label text not null,delta integer);
         CREATE TABLE IF NOT EXISTS tg_cursor(id integer primary key,offset_id bigint not null);""")
+        db.execute('alter table build_daily add column if not exists confirmed_total_best integer')
         if not db.execute('select 1 from model limit 1').fetchone():
             seed(db)
             from portable import restore

@@ -267,6 +267,7 @@ CREATE TABLE build_daily (                       -- S03 «за 7 дней», S08
   day         date NOT NULL,
   total_new   integer,                           -- «всё новое»
   total_best  integer,                           -- «лучшее сочетание»
+  confirmed_total_best integer,                  -- сумма по подтверждённым ценам для уведомлений
   PRIMARY KEY (build_id, day)
 );
 

@@ -81,15 +81,26 @@ def build(db,uid,bid):
     old=db.execute("select total_best from build_daily where build_id=%s and day<=current_date-7 order by day desc limit 1",(bid,)).fetchone()
     return dict(**b,slots=slots,compat_issues=problems,filled_slots=len(lines),total_new=n,total_best=v,savings=saving,savings_pct=round(100*saving/n,1) if n and saving is not None else None,lines=lines,estimate_text=estimate,oldest_data_at=min(dates,default=None),change_7d=v-old['total_best'] if old and old['total_best'] is not None and v is not None else None,contains_example_prices=contains_example_prices)
 def snapshot(db,b,reason):
-    old=db.execute('select total_best from build_daily where build_id=%s order by day desc limit 1',(b['id'],)).fetchone()
+    old=db.execute('select total_best,confirmed_total_best from build_daily where build_id=%s order by day desc limit 1',(b['id'],)).fetchone()
     v=b['total_best'];prev=old['total_best'] if old else None;delta=v-prev if prev is not None and v is not None else None
-    db.execute('insert into build_daily values(%s,current_date,%s,%s) on conflict(build_id,day) do update set total_new=excluded.total_new,total_best=excluded.total_best',(b['id'],b['total_new'],v))
+    uses_example_price = any(
+        slot['chosen'] == 'new' and slot['best_new'] and slot['best_new']['origin'] == 'пример каталога'
+        for slot in b['slots']
+    )
+    confirmed_total = None if uses_example_price else v
+    db.execute('''insert into build_daily(build_id,day,total_new,total_best,confirmed_total_best)
+        values(%s,current_date,%s,%s,%s) on conflict(build_id,day) do update
+        set total_new=excluded.total_new,total_best=excluded.total_best,
+            confirmed_total_best=excluded.confirmed_total_best''',
+        (b['id'],b['total_new'],v,confirmed_total))
     db.execute('insert into price_event(build_id,label,delta) values(%s,%s,%s)',(b['id'],reason,delta))
-    if delta is not None and delta<0 and reason=='Обновление цен' and not b['contains_example_prices']:
+    previous_confirmed_total = old['confirmed_total_best'] if old else None
+    if reason=='Обновление цен' and previous_confirmed_total is not None and confirmed_total is not None and confirmed_total < previous_confirmed_total:
+        decrease = previous_confirmed_total - confirmed_total
         rules=db.execute("select * from notification_rule where user_id=%s and kind='build_cheaper' and is_enabled and (build_id is null or build_id=%s)",(b['user_id'],b['id'])).fetchall()
-        matched = [r for r in rules if -delta>=int(r['threshold_rub'] or 1) and (-delta*100/prev)>=float(r['threshold_pct'] or 0)]
+        matched = [r for r in rules if decrease>=int(r['threshold_rub'] or 1) and (decrease*100/previous_confirmed_total)>=float(r['threshold_pct'] or 0)]
         if matched:
-            db.execute("insert into notification(user_id,kind,text,build_id,payload) values(%s,'build_cheaper',%s,%s,%s)",(b['user_id'],f"{b['name']}: дешевле на {-delta} ₽",b['id'],notification_payload(matched)))
+            db.execute("insert into notification(user_id,kind,text,build_id,payload) values(%s,'build_cheaper',%s,%s,%s)",(b['user_id'],f"{b['name']}: дешевле на {decrease} ₽",b['id'],notification_payload(matched)))
 def refresh_model(db,mid):
     m=model(db,mid);u=m['used']
     confirmed_new = m['price_from'] if m['best_new'] and m['best_new']['origin']=='магазин' else None

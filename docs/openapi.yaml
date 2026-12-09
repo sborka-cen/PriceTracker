@@ -878,6 +878,7 @@ components:
         total_best: { type: [integer, 'null'], example: 148320 }
         savings: { type: [integer, 'null'], example: 17260 }
         savings_pct: { type: [number, 'null'], example: 10.4 }
+        contains_example_prices: { type: boolean, description: В сравнении используются цены из примера каталога }
     BuildListItem:
       allOf:
         - { $ref: '#/components/schemas/BuildTotals' }

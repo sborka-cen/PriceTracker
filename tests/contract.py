@@ -2,16 +2,18 @@
 import sys,os,re,uuid,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from database import conn,boot
+from database import DATA,PORT,conn,boot
 from psycopg import sql
-from psycopg.conninfo import make_conninfo
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 schema='check_'+uuid.uuid4().hex
+base_dsn = os.environ.get('DATABASE_URL')
+if not base_dsn:
+    base_dsn = make_conninfo(host='127.0.0.1', port=PORT, dbname='postgres', user='priceapp', password=(DATA/'db.key').read_text().strip())
+base_options = conninfo_to_dict(base_dsn).get('options', '')
 admin=conn();admin.autocommit=True
 admin.execute(sql.SQL("create schema {}").format(sql.Identifier(schema)))
 try:
-    from urllib.parse import quote
-    from database import DATA,PORT
-    os.environ['DATABASE_URL']=make_conninfo(host='127.0.0.1',port=PORT,dbname='postgres',user='priceapp',password=(DATA/'db.key').read_text().strip(),options='-c search_path='+schema)
+    os.environ['DATABASE_URL']=make_conninfo(base_dsn, options=f'{base_options} -c search_path={schema}'.strip())
     boot()
     from fastapi.testclient import TestClient
     from app import app
@@ -45,6 +47,8 @@ try:
     patch(bp, {'name': 'Чужая сборка'}, client=b, status=404)
     cat=get('/models?slot=cpu');cpu=next(x for x in cat['items'] if x['name']=='AMD Ryzen 7 7800X3D');mid=cpu['id'];mp='/models/'+str(mid);get(mp);get(mp+'/history');sp=bp+'/slots/cpu'
     put(sp,dict(model_id=mid,source='auto'));get(bp);assert get(bp+'/summary')['total_best']==38990
+    assert get(bp+'/summary')['contains_example_prices']
+    assert 'демонстрационные цены' in get(bp+'/summary')['estimate_text']
     events_before = get(bp+'/history')['events']
     put(sp, {'model_id': mid, 'source': 'auto'})
     put(sp, {'model_id': []}, status=422)
@@ -62,7 +66,9 @@ try:
     put(sp,dict(model_id=ryzen['id']),status=422)
     delete(mb)
     put(sp,dict(model_id=mid))
-    with conn() as db:db.execute("insert into notification_rule(user_id,scope,kind,threshold_rub) values(%s,'default','build_cheaper',1)",(me['id'],))
+    with conn() as db:
+        db.execute("insert into notification_rule(user_id,scope,kind,threshold_rub,to_telegram) values(%s,'default','build_cheaper',1,false)",(me['id'],))
+        db.execute("update price_origin p set origin='магазин' from shop_offer o where p.offer_id=o.id and o.model_id=%s",(mid,))
     s=post(sp+'/searches',dict(url='https://www.avito.ru/moskva?q=ryzen',label='Ryzen'),status=201)
     get(sp+'/searches');sr='/slot-searches/'+str(s['id']);patch(sr,dict(label='AM5'));assert post('/avito/refresh-plan',dict(build_id=build['id']))['to_open']
     ads=[dict(id=str(90001+i),url='https://www.avito.ru/moskva/test_'+str(90001+i),title=cpu['name']+' б/у',price=10000+i*2000,condition='used',is_shop=False) for i in range(3)]
@@ -96,6 +102,26 @@ try:
     assert get(mp)['used_median'] is None
     history=get(bp+'/history');assert history['points'] and history['events']
     ns=get('/notifications');assert ns['unread_count']>=1;post('/notifications/'+str(ns['items'][0]['id'])+'/read',status=204);post('/notifications/read-all',status=204)
+    assert post('/rules', {'scope':'default','kind':'below_median','threshold_pct':[]}, status=422)['message'].startswith('threshold_pct')
+    post('/rules', {'scope':'default','kind':'build_cheaper','to_telegram':'false'}, status=422)
+    post('/rules', {'scope':'model','kind':'target_reached','model_id':None}, status=422)
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from pricing import notification_payload
+    from worker import send_notifications
+    bot = Mock()
+    bot.post.return_value = SimpleNamespace(json=lambda: {'ok':True})
+    with conn() as db:
+        db.execute('update app_user set tg_chat_id=%s where id=%s',(101,me['id']))
+        rows=db.execute("select id,to_telegram from notification_rule where user_id=%s and kind='build_cheaper'",(me['id'],)).fetchall()
+        opted_out=next(row for row in rows if not row['to_telegram'])
+        opted_in=next(row for row in rows if row['to_telegram'])
+        for label, matched in [('Только на сайте', [opted_out]), ('С отправкой', [opted_in]), ('Старое уведомление', [])]:
+            db.execute("insert into notification(user_id,kind,text,payload) values(%s,'build_cheaper',%s,%s)",(me['id'],label,notification_payload(matched)))
+        db.execute("update notification set tg_sent_at=now() where user_id=%s and build_id is not null",(me['id'],))
+        send_notifications(db,bot,'mock://')
+        send_notifications(db,bot,'mock://')
+    bot.post.assert_called_once_with('mock://sendMessage',json={'chat_id':101,'text':'С отправкой'})
     rule=post('/rules',dict(scope='model',model_id=mid,kind='target_reached',target_price=20000),status=201);rp='/rules/'+str(rule['id']);get('/rules');patch(rp,dict(is_enabled=False));delete(rp)
     dup=post(bp+'/duplicate',dict(name='Copy',copy_models=True,copy_sources=True,copy_searches=True,copy_rules=False),status=201);assert dup['filled_slots']==1 and dup['slots'][0]['searches_count']==1
     with conn() as db:
@@ -110,6 +136,12 @@ try:
     from collector import parse
     shop_html = '<h1>Тестовая деталь</h1><meta itemprop="price" content="2000"><span itemprop="availability">Нет в наличии</span>'
     assert parse(shop_html, 'regard') == ('Тестовая деталь', 2000, False)
+    from pricing import issues
+    from specs import read_specs
+    mini_itx_html = '<table><tr><th>Форм-фактор</th><td>Mini-ITX</td></tr></table>'
+    parts = {slot: {'specs': read_specs(mini_itx_html, slot, '')} for slot in ('motherboard','case')}
+    assert all(part['specs'] for part in parts.values())
+    assert issues(parts) == []
     expected={(m,k) for k,v in contract['paths'].items() for m in v if m in ('get','put','post','patch','delete')};assert expected==covered,expected-covered
     print('PASS',len(covered),'contract method/path combinations; 8 slots, auth isolation, import deduplication, median, history, alerts, copy and CRUD')
 finally:

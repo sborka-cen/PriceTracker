@@ -133,7 +133,7 @@ async function run() {
         await page.waitForURL(/PickPhone/);
         assert.equal(new URL(page.url()).searchParams.get('slot'), 'motherboard');
         const replacement = boards.find(m => m.name === 'ASRock B650M-HDV/M.2');
-        await page.locator('#pick-q').fill(replacement.name);
+        await page.getByRole('searchbox').fill(replacement.name);
         await page.locator('[data-key="' + replacement.id + '"] button').click();
         await page.waitForURL(/EditorPhone/);
         await row.getByRole('link', {name: replacement.name}).waitFor();

@@ -5,44 +5,45 @@
 <meta charset="utf-8"/>
 <title>Вход, десктоп</title>
 
+<link href="/assets/design-tokens.css" rel="stylesheet"/>
 
 
 <style>
-body{margin:0;background:#F2F4F3}
-a{color:#2448C7}a:hover{color:#1B1F24}
+body{margin:0;background:var(--background)}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/><link href="/assets/ui.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><link href="data:," rel="icon"/><script defer="" src="/assets/pages.js"></script><script defer="" src="/assets/mobile.js"></script><script defer="" src="/assets/automation.js"></script><script defer="" src="/assets/settings.js"></script></head>
 <body data-page="LoginDesk">
 <x-dc>
 
-<div style="min-height: 900px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; justify-content: center">
-<div style="flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 22px">Сборка Цен</span>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 16px; color: #5B6470">Игровая сборка, всё новое</span>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 28px; color: #5B6470; font-variant-numeric: tabular-nums"><s>180 720 ₽</s></span>
-<span style="font-size: 16px; color: #5B6470; margin-top: 8px">Процессор и видеокарта б/у, остальное в магазинах</span>
-<span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 56px; line-height: 1.05; font-variant-numeric: tabular-nums">160 240 ₽</span>
+<div style="min-height: 900px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-64) var(--space-32); display: flex; flex-wrap: wrap; gap: var(--space-64); align-items: center; justify-content: center">
+<div style="flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: var(--space-20)">
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-heading)">Сборка Цен</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--text-body); color: var(--muted-foreground)">Игровая сборка, всё новое</span>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total); color: var(--muted-foreground); font-variant-numeric: tabular-nums"><s>180 720 ₽</s></span>
+<span style="font-size: var(--text-body); color: var(--muted-foreground); margin-top: var(--space-8)">Процессор и видеокарта б/у, остальное в магазинах</span>
+<span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total-featured); line-height: 1.05; font-variant-numeric: tabular-nums">160 240 ₽</span>
 </div>
-<p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 52ch">Соберите ПК из моделей каталога. Мы следим за ценами в магазинах и на Авито в Москве, проверяем совместимость и пишем на сайт и в Telegram, когда сборка подешевела.</p>
+<p style="margin: 0; font-size: var(--text-model); line-height: 1.5; max-width: 52ch">Соберите ПК из моделей каталога. Мы следим за ценами в магазинах и на Авито в Москве, проверяем совместимость и пишем на сайт и в Telegram, когда сборка подешевела.</p>
 </div>
-<section aria-label="Вход" style="flex: 0 1 420px; background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<div aria-label="Вход или регистрация" role="tablist" style="display: flex; gap: 4px; padding: 4px; background: #E8EBEE; border-radius: 8px">
-<button aria-selected="false" role="tab" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; font: 600 15px Onest, sans-serif; color: #1B1F24">Вход</button>
-<button aria-selected="true" role="tab" style="flex: 1; height: 40px; border: 0; border-radius: 6px; background: #FFFFFF; font: 600 15px Onest, sans-serif; color: #1B1F24">Регистрация</button>
+<section aria-label="Вход" style="flex: 0 1 420px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-dialog); padding: var(--space-32); display: flex; flex-direction: column; gap: var(--space-20)">
+<div aria-label="Вход или регистрация" role="tablist" style="display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--muted); border-radius: var(--radius-card)">
+<button aria-selected="false" role="tab" style="flex: 1; height: 40px; border: 0; border-radius: var(--radius-control); background: transparent; font: 600 var(--text-body) var(--font-ui); color: var(--foreground)">Вход</button>
+<button aria-selected="true" role="tab" style="flex: 1; height: 40px; border: 0; border-radius: var(--radius-control); background: var(--card); font: 600 var(--text-body) var(--font-ui); color: var(--foreground)">Регистрация</button>
 </div>
-<form style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="r-email" style="font-size: 14px; font-weight: 600">Почта</label>
-<input autocomplete="email" id="r-email" placeholder="name@example.ru" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif; color: #1B1F24" type="email"/>
+<form style="display: flex; flex-direction: column; gap: var(--space-16)">
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<label for="r-email" style="font-size: var(--text-small); font-weight: 600">Почта</label>
+<input autocomplete="email" id="r-email" placeholder="name@example.ru" style="height: 48px; box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui); color: var(--foreground)" type="email"/>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="r-pass" style="font-size: 14px; font-weight: 600">Пароль</label>
-<input autocomplete="new-password" id="r-pass" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 16px Onest, sans-serif" type="password"/>
-<span style="font-size: 13px; color: #5B6470">Не короче 10 символов.</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-8)">
+<label for="r-pass" style="font-size: var(--text-small); font-weight: 600">Пароль</label>
+<input autocomplete="new-password" id="r-pass" style="height: 48px; box-sizing: border-box; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-body) var(--font-ui)" type="password"/>
+<span style="font-size: var(--text-small); color: var(--muted-foreground)">Не короче 10 символов.</span>
 </div>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input style="width: 20px; height: 20px; margin: 0" type="checkbox"/>Согласен с <a href="#">правилами сервиса</a></label>
-<a href="Builds.dc.html" style="height: 48px; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Создать аккаунт</a>
+<label style="display: flex; gap: var(--space-12); align-items: flex-start; font-size: var(--text-small)"><input style="width: 20px; height: 20px; margin: 0" type="checkbox"/>Согласен с <a href="#">правилами сервиса</a></label>
+<a href="Builds.dc.html" style="height: 48px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui); display: flex; align-items: center; justify-content: center; text-decoration: none">Создать аккаунт</a>
 </form>
 </section>
 </div>

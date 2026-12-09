@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Импорт объявлений</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -11,53 +12,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2448C7}a:hover{color:#1B1F24}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1300px; background: #F2F4F3; color: #1B1F24; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 14px">
-  <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 22px">Импорт объявлений</h1>
-  <p style="margin: 0; font-size: 15px; color: #5B6470">На Авито нажмите кнопку скрипта «Скопировать для Сборки Цен» и вставьте сюда. Поиск и город определятся по ссылке.</p>
+<div style="width: 390px; height: 1300px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-24) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+  <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading)">Импорт объявлений</h1>
+  <p style="margin: 0; font-size: var(--text-body); color: var(--muted-foreground)">На Авито нажмите кнопку скрипта «Скопировать для Сборки Цен» и вставьте сюда. Поиск и город определятся по ссылке.</p>
 
-  <div style="display: flex; flex-direction: column; gap: 6px">
-    <label for="imp" style="font-size: 14px; font-weight: 600">Данные из скрипта</label>
-    <textarea id="imp" rows="4" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D9DEE3; border-radius: 6px; font: 14px Onest, sans-serif; color: #5B6470; resize: vertical">{"source":"sborka-cen-userscript","searchUrl":"https://www.avito.ru/moskva/…?q=4070+super&amp;s=104","pages":[1,2],"ads":[…]}</textarea>
+  <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+    <label for="imp" style="font-size: var(--text-small); font-weight: 600">Данные из скрипта</label>
+    <textarea id="imp" rows="4" style="box-sizing: border-box; padding: var(--space-12) var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); font: var(--text-small) var(--font-ui); color: var(--muted-foreground); resize: vertical">{"source":"sborka-cen-userscript","searchUrl":"https://www.avito.ru/moskva/…?q=4070+super&amp;s=104","pages":[1,2],"ads":[…]}</textarea>
   </div>
 
-  <div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 16px; font-weight: 600">Поиск «4070 super», Москва</span>
-    <span style="font-size: 14px; color: #5B6470">2 страницы, 98 объявлений. Такой поиск уже есть у вас в «Игровая 2026, видеокарта»: обновим его.</span>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
-      <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 6px; background: #E2F5EC"><span style="font-size: 20px; font-weight: 600; color: #0B7A52">71</span><span style="font-size: 13px; color: #1B1F24">распознано</span></div>
-      <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 6px; background: #FFF1D6"><span style="font-size: 20px; font-weight: 600; color: #8F5200">19</span><span style="font-size: 13px; color: #1B1F24">другая модель</span></div>
-      <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 6px; background: #E8EBEE"><span style="font-size: 20px; font-weight: 600; color: #5B6470">8</span><span style="font-size: 13px; color: #1B1F24">отброшено</span></div>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+    <span style="font-size: var(--text-body); font-weight: 600">Поиск «4070 super», Москва</span>
+    <span style="font-size: var(--text-small); color: var(--muted-foreground)">2 страницы, 98 объявлений. Такой поиск уже есть у вас в «Игровая 2026, видеокарта»: обновим его.</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-4)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); border-radius: var(--radius-control); background: var(--down-soft)"><span style="font-size: var(--text-heading); font-weight: 600; color: var(--down)">71</span><span style="font-size: var(--text-small); color: var(--foreground)">распознано</span></div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); border-radius: var(--radius-control); background: var(--used-soft)"><span style="font-size: var(--text-heading); font-weight: 600; color: var(--used)">19</span><span style="font-size: var(--text-small); color: var(--foreground)">другая модель</span></div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); border-radius: var(--radius-control); background: var(--muted)"><span style="font-size: var(--text-heading); font-weight: 600; color: var(--muted-foreground)">8</span><span style="font-size: var(--text-small); color: var(--foreground)">отброшено</span></div>
     </div>
   </div>
 
-  <section aria-label="Проверьте распознавание" style="display: flex; flex-direction: column; gap: 8px">
-    <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 600">Проверьте спорные</h2>
+  <section aria-label="Проверьте распознавание" style="display: flex; flex-direction: column; gap: var(--space-8)">
+    <h2 style="margin: var(--space-4) 0 0; font-size: var(--text-body); font-weight: 600">Проверьте спорные</h2>
     <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
-      <div style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-        <div style="display: flex; justify-content: space-between; gap: 10px">
-          <span style="font-size: 15px; font-weight: 600">{{r.title}}</span>
-          <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; flex: none">{{r.price}}</span>
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16) var(--space-16); display: flex; flex-direction: column; gap: var(--space-8)">
+        <div style="display: flex; justify-content: space-between; gap: var(--space-12)">
+          <span style="font-size: var(--text-body); font-weight: 600">{{r.title}}</span>
+          <span style="font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; flex: none">{{r.price}}</span>
         </div>
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5B6470">Модель
-          <select style="height: 40px; padding: 0 8px; border: 1px solid #D9DEE3; border-radius: 6px; background: #FFFFFF; font: 15px Onest, sans-serif; color: #1B1F24"><option>{{r.model}}</option><option>Не та модель, пропустить</option></select>
+        <label style="display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-small); color: var(--muted-foreground)">Модель
+          <select style="height: 40px; padding: 0 var(--space-8); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); font: var(--text-body) var(--font-ui); color: var(--foreground)"><option>{{r.model}}</option><option>Не та модель, пропустить</option></select>
         </label>
       </div>
     </sc-for>
   </section>
 
-  <details style="background: #FFFFFF; border: 1px solid #D9DEE3; border-radius: 10px; padding: 0 16px">
-    <summary style="min-height: 48px; display: flex; align-items: center; font-size: 15px; font-weight: 600; cursor: pointer">Отброшено 8: почему</summary>
-    <ul style="margin: 0 0 14px; padding-left: 18px; font-size: 14px; color: #5B6470; display: flex; flex-direction: column; gap: 4px">
+  <details style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 0 var(--space-16)">
+    <summary style="min-height: 48px; display: flex; align-items: center; font-size: var(--text-body); font-weight: 600; cursor: pointer">Отброшено 8: почему</summary>
+    <ul style="margin: 0 0 var(--space-16); padding-left: var(--space-20); font-size: var(--text-small); color: var(--muted-foreground); display: flex; flex-direction: column; gap: var(--space-4)">
       <li>5 не из Москвы (Тольятти, Уфа, без города)</li>
       <li>2 без цены или цена «договорная»</li>
       <li>1 повтор того же объявления</li>
     </ul>
   </details>
 
-  <button style="height: 48px; border: 0; border-radius: 6px; background: #1B1F24; color: #FFFFFF; font: 600 16px Onest, sans-serif">Импортировать 71 объявление</button>
+  <button style="height: 48px; border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Импортировать 71 объявление</button>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>

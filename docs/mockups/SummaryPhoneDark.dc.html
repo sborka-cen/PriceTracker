@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Итог сборки, тёмная</title>
 <script src="./support.js"></script>
+<link href="../../web/design-tokens.css" rel="stylesheet">
 </head>
 <body>
 <x-dc>
@@ -11,63 +12,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#8FA8FF}a:hover{color:#E8EBEE}
+a{color:var(--new)}a:hover{color:var(--foreground)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1400px; background: #14171B; color: #E8EBEE; font-family: Onest, system-ui, sans-serif; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 14px">
-  <div style="display: flex; align-items: center; gap: 8px">
-    <a href="EditorPhone.dc.html" aria-label="Назад к сборке" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #E8EBEE; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<div style="width: 390px; height: 1400px; background: var(--background); color: var(--foreground); font-family: var(--font-ui); box-sizing: border-box; padding: var(--space-20) var(--space-16) var(--space-32); display: flex; flex-direction: column; gap: var(--space-16)">
+  <div style="display: flex; align-items: center; gap: var(--space-8)">
+    <a href="EditorPhone.dc.html" aria-label="Назад к сборке" style="width: 44px; height: var(--touch-target); display: flex; align-items: center; justify-content: center; color: var(--foreground); margin-left: calc(var(--space-12) * -1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
     <div style="display: flex; flex-direction: column">
-      <span style="font-size: 13px; color: #9AA3AD">Игровая 2026</span>
-      <h1 style="margin: 0; font-family: Unbounded, Onest, sans-serif; font-weight: 500; font-size: 19px">Итог сборки</h1>
+      <span style="font-size: var(--text-small); color: var(--muted-foreground)">Игровая 2026</span>
+      <h1 style="margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-model)">Итог сборки</h1>
     </div>
   </div>
 
-  <nav aria-label="Разделы сборки" style="display: flex; gap: 4px; border-bottom: 1px solid #2E343C; margin-bottom: 4px"><a href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #9AA3AD; text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-bottom: 2px solid #E8EBEE; margin-bottom: -1px; font: 600 15px Onest, sans-serif; color: #E8EBEE; text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; font: 500 15px Onest, sans-serif; color: #9AA3AD; text-decoration: none">История</a></nav>
-  <div style="background: #1D2127; border: 1px solid #2E343C; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-    <div style="display: flex; flex-direction: column; gap: 4px">
-      <span style="font-size: 14px; color: #9AA3AD">Лучшее сочетание</span>
-      <span style="font-family: Unbounded, Onest, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums">160 240 ₽</span>
-      <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #17352A; color: #4FD19A; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">дешевле на 20 480 ₽, 11%</span>
+  <nav aria-label="Разделы сборки" style="display: flex; gap: var(--space-4); border-bottom: 1px solid var(--border); margin-bottom: var(--space-4)"><a href="EditorPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">Детали</a><a href="SummaryPhone.dc.html" aria-current="page" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); border-bottom: 2px solid var(--muted); margin-bottom: -1px; font: 600 var(--text-body) var(--font-ui); color: var(--foreground); text-decoration: none">Итог</a><a href="HistoryPhone.dc.html" style="flex: 1 0 auto; text-align: center; min-height: var(--touch-target); box-sizing: border-box; padding: var(--space-12) var(--space-12); font: 500 var(--text-body) var(--font-ui); color: var(--muted-foreground); text-decoration: none">История</a></nav>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-16)">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+      <span style="font-size: var(--text-small); color: var(--muted-foreground)">Лучшее сочетание</span>
+      <span style="font-family: var(--font-display); font-weight: 600; font-size: var(--text-total-mobile); line-height: 1.1; font-variant-numeric: tabular-nums">160 240 ₽</span>
+      <span style="align-self: flex-start; padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--down-soft); color: var(--down); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums">дешевле на 20 480 ₽, 11%</span>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">
-      <span style="font-size: 13px; color: #9AA3AD">Из чего складывается</span>
-      <div role="img" aria-label="Новое 76 740 рублей, б/у 83 500 рублей" style="display: flex; height: 12px; border-radius: 999px; overflow: hidden"><div style="width: 48%; background: #8FA8FF"></div><div style="width: 52%; background: #F2B451"></div></div>
-      <div style="display: flex; justify-content: space-between"><span style="color: #8FA8FF; font-weight: 600">Новое, 6 деталей</span><span style="font-variant-numeric: tabular-nums">76 740 ₽</span></div>
-      <div style="display: flex; justify-content: space-between"><span style="color: #F2B451; font-weight: 600">Б/у, 2 детали</span><span style="font-variant-numeric: tabular-nums">83 500 ₽</span></div>
-      <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #262B32"><span>Всё новое</span><span style="font-variant-numeric: tabular-nums">180 720 ₽</span></div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-8); font-size: var(--text-body)">
+      <span style="font-size: var(--text-small); color: var(--muted-foreground)">Из чего складывается</span>
+      <div role="img" aria-label="Новое 76 740 рублей, б/у 83 500 рублей" style="display: flex; height: 12px; border-radius: var(--radius-pill); overflow: hidden"><div style="width: 48%; background: var(--new)"></div><div style="width: 52%; background: var(--used)"></div></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: var(--new); font-weight: 600">Новое, 6 деталей</span><span style="font-variant-numeric: tabular-nums">76 740 ₽</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: var(--used); font-weight: 600">Б/у, 2 детали</span><span style="font-variant-numeric: tabular-nums">83 500 ₽</span></div>
+      <div style="display: flex; justify-content: space-between; padding-top: var(--space-8); border-top: 1px solid var(--muted)"><span>Всё новое</span><span style="font-variant-numeric: tabular-nums">180 720 ₽</span></div>
     </div>
   </div>
 
-  <section aria-label="Совместимость" style="background: #1D2127; border: 1px solid #2E343C; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Совместимость</h2>
-    <div style="display: flex; gap: 10px; font-size: 14px; color: #F2B451"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Кулер и корпус:</b> башня 154 мм, корпус до 160 мм. Влезет, запас 6 мм. <a href="#">К слоту</a></span></div>
+  <section aria-label="Совместимость" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12)">
+    <h2 style="margin: 0; font-size: var(--text-body); font-weight: 600">Совместимость</h2>
+    <div style="display: flex; gap: var(--space-12); font-size: var(--text-small); color: var(--used)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Кулер и корпус:</b> башня 154 мм, корпус до 160 мм. Влезет, запас 6 мм. <a href="#">К слоту</a></span></div>
     <sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
-      <div style="display: flex; gap: 10px; font-size: 14px; color: #4FD19A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M20 6 9 17l-5-5"/></svg><span style="color: #E8EBEE">{{c}}</span></div>
+      <div style="display: flex; gap: var(--space-12); font-size: var(--text-small); color: var(--down)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M20 6 9 17l-5-5"/></svg><span style="color: var(--foreground)">{{c}}</span></div>
     </sc-for>
   </section>
 
-  <section aria-label="Детали" style="background: #1D2127; border: 1px solid #2E343C; border-radius: 10px; padding: 8px 16px; display: flex; flex-direction: column">
+  <section aria-label="Детали" style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-8) var(--space-16); display: flex; flex-direction: column">
     <sc-for list="{{parts}}" as="p" hint-placeholder-count="8">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #262B32">
-        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-          <span style="font-size: 15px; font-weight: 600">{{p.model}}</span>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--muted)">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+          <span style="font-size: var(--text-body); font-weight: 600">{{p.model}}</span>
           <span style="{{p.srcStyle}}">{{p.src}}</span>
         </div>
-        <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; flex: none">{{p.price}}</span>
+        <span style="font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; flex: none">{{p.price}}</span>
       </div>
     </sc-for>
   </section>
 
-  <button style="height: 48px; border: 0; border-radius: 6px; background: #E8EBEE; color: #1D2127; font: 600 16px Onest, sans-serif">Скопировать смету</button>
-  <span style="font-size: 13px; color: #9AA3AD">Смета скопируется текстом со ссылками: удобно отправить клиенту. Цены магазинов на 40 мин назад, б/у по медиане за 14 дней.</span>
+  <button style="height: 48px; border: 0; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font: 600 var(--text-body) var(--font-ui)">Скопировать смету</button>
+  <span style="font-size: var(--text-small); color: var(--muted-foreground)">Смета скопируется текстом со ссылками: удобно отправить клиенту. Цены магазинов на 40 мин назад, б/у по медиане за 14 дней.</span>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1400}}'>
 class Component extends DCLogic {
 renderVals() {
-  const n = 'font-size:13px;font-weight:600;color:#8FA8FF;';
-  const u = 'font-size:13px;font-weight:600;color:#F2B451;';
+  const n = 'font-size:var(--text-small);font-weight:600;color:var(--new);';
+  const u = 'font-size:var(--text-small);font-weight:600;color:var(--used);';
   const rows = [
     ['AMD Ryzen 7 7800X3D','б/у, медиана Авито','31 500 ₽',u],
     ['MSI RTX 4070 Super Ventus 2X','б/у, медиана Авито','52 000 ₽',u],

@@ -1,6 +1,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const rawPage=document.body.dataset.page, page=rawPage.replace(/Dark$/,''), params=new URLSearchParams(location.search);
+if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 const bid=+params.get('build')||0, mid=+params.get('model')||0, slot=params.get('slot')||'cpu';
 const names={cpu:'Процессор',gpu:'Видеокарта',motherboard:'Материнская плата',ram:'Память',storage:'Накопитель',psu:'Блок питания',case:'Корпус',cooler:'Кулер'};
 const mobile=matchMedia('(max-width:639px)').matches, phoneMap={LoginDesk:'LoginPhone',Builds:'BuildsPhone',Editor:'EditorPhone',PickDesk:'PickPhone',BuildHistory:'HistoryPhone',NotifDesk:'NotifPhone',Model:'DetailPhone',SettingsDesk:'SettingsPhone',SearchesDesk:'SearchesPhone'};
@@ -54,8 +55,8 @@ function usedNote(used) {
     return count<3?'Для медианы Б/У: '+count+' из 3 частных объявлений за 14 дней':'Частных объявлений за 14 дней: '+count;
 }
 function link(screen,changes={}){const p=new URLSearchParams(params);for(const [k,v] of Object.entries(changes))if(v==null)p.delete(k);else p.set(k,v);
-const dest=mobile&&phoneMap[screen]||screen;const dark=localStorage.getItem('theme')==='dark'&&['Editor','BuildsPhone','SummaryPhone','Main'].includes(dest);return '/'+dest+(dark?'Dark':'')+'.dc.html'+(p.size?'?'+p:'')}
-const go=(s,p)=>location.assign(link(s,p)), rub=v=>v==null?'нет цены':Number(v).toLocaleString('ru-RU')+' ₽', date=v=>v?new Date(v).toLocaleDateString('ru-RU'):'—';
+const dest=mobile&&phoneMap[screen]||screen;return '/'+dest+'.dc.html'+(p.size?'?'+p:'')}
+const go=(s,p)=>location.assign(link(s,p)), rub=v=>v==null?'нет цены':Number(v).toLocaleString('ru-RU')+'\u00a0₽', date=v=>v?new Date(v).toLocaleDateString('ru-RU'):'—';
 const txt=(n,v)=>{if(n)n.textContent=v??''};
 const state={me:null};let timer;
 function message(s){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');txt(d,s);document.body.append(d);clearTimeout(timer);timer=setTimeout(()=>d.remove(),5500)}
@@ -91,25 +92,49 @@ const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg
 const add=(tag,attrs,s)=>{let n=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(s)n.textContent=s;svg.append(n)};
 const vs=points.flatMap(p=>keys.map(k=>p[k])).filter(x=>x!=null);
 if(!vs.length){add('text',{x:20,y:90},'За выбранный период данных нет');return}const lo=Math.min(...vs),hi=Math.max(...vs);
-for(const [i,k] of keys.entries()){const pts=points.map((p,j)=>p[k]==null?null:[50+j*550/Math.max(1,points.length-1),140-(p[k]-lo)*115/Math.max(1,hi-lo)]).filter(Boolean);
-add('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:i?'#8f5200':'#2448c7','stroke-width':3});for(const [cx,cy] of pts)add('circle',{cx,cy,r:3,fill:i?'#8f5200':'#2448c7'})}
+const seriesColors = { total_best: 'var(--foreground)', used_median: 'var(--used)' };
+for (const [index, key] of keys.entries()) {
+    const color = seriesColors[key] || 'var(--new)';
+    const coords = points.map((point, position) => point[key] == null ? null : [
+        50 + position * 550 / Math.max(1, points.length - 1),
+        140 - (point[key] - lo) * 115 / Math.max(1, hi - lo),
+    ]);
+    let segment = [];
+    function drawSegment() {
+        if (segment.length > 1) {
+            add('polyline', {
+                points: segment.map(point => point.join(',')).join(' '),
+                fill: 'none', stroke: color, 'stroke-width': 3,
+                'stroke-dasharray': index ? '8 5' : 'none',
+            });
+        }
+        segment = [];
+    }
+    for (const point of coords) {
+        if (!point) { drawSegment(); continue; }
+        const [cx, cy] = point;
+        add('circle', {cx, cy, r: 3, fill: color});
+        segment.push(point);
+    }
+    drawSegment();
+}
 add('text',{x:5,y:16},rub(hi));add('text',{x:45,y:173},date(points[0].day));add('text',{x:540,y:173},date(points.at(-1).day))}
 async function login(){const form=$('form')||$('section');const tabs=$$('[role=tab]');let reg=page==='LoginDesk';const email=$('input[type=email]')||$('input'),pw=$('input[type=password]');
 if(page==='LoginPhone'){email.value='';pw.value=''}let consent=$('input[type=checkbox]');if(!consent){const l=el('label','Согласен с правилами сервиса ');consent=el('input');consent.type='checkbox';l.append(consent);form.append(l)}
 let submit=$('a[href*="Builds"]',form)||$$('button',form).find(x=>x.textContent.trim()==='Войти');
 if(submit.tagName==='A'){const b=el('button');b.style.cssText=submit.style.cssText;b.style.border='0';submit.replaceWith(b);submit=b}
 const confirm=pw.parentElement.cloneNode(true);const cp=$('input',confirm);cp.id='repeat-password';cp.value='';txt($('label',confirm),'Повтор пароля');$('label',confirm)?.setAttribute('for',cp.id);$('span',confirm)?.remove();pw.parentElement.after(confirm);
-const draw=()=>{tabs.forEach((v,i)=>{v.setAttribute('aria-selected',String(i===Number(reg)));v.style.background=i===Number(reg)?'#fff':'transparent'});consent.closest('label').hidden=!reg;consent.closest('label').style.display=reg?'':'none';confirm.style.display=reg?'':'none';txt(submit,reg?'Создать аккаунт':'Войти');pw.autocomplete=reg?'new-password':'current-password'};
+const draw=()=>{tabs.forEach((v,i)=>{v.setAttribute('aria-selected',String(i===Number(reg)));v.style.background=i===Number(reg)?'var(--card)':'transparent'});consent.closest('label').hidden=!reg;consent.closest('label').style.display=reg?'':'none';confirm.style.display=reg?'':'none';txt(submit,reg?'Создать аккаунт':'Войти');pw.autocomplete=reg?'new-password':'current-password'};
 tabs.forEach((v,i)=>act(v,()=>{reg=!!i;draw()}));async function send(){if(!email.value.includes('@'))throw Error('Введите почту');if(reg&&pw.value!==cp.value)throw Error('Пароли различаются');await api('auth/'+(reg?'register':'login'),'POST',{email:email.value,password:pw.value,accept_terms:consent.checked});location.replace(link('Builds',{}))}
 act(submit,send);form.onsubmit=e=>{e.preventDefault();send().catch(e=>message(e.message))};act(findText('a','правилами сервиса'),()=>message('Учебный сервис хранит адрес почты и ваши личные сборки. Цены зависят от источников.'));findText('a','Забыли пароль?')?.remove();for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Почта или пароль не подходят'))n.remove();draw()}
 function buildForm(mode,b={}){const dup=mode==='duplicate',create=mode==='new';const title=dup?'Дублировать сборку':create?'Создать сборку':'Изменить сборку';fieldDialog(title,[['name','Название',dup?b.name+' — копия':b.name||''],['note','Заметка',b.note],['budget','Бюджет, ₽',b.budget,'number'],...(dup?[['copy_models','Копировать модели',true,'checkbox'],['copy_sources','Копировать источники цен',true,'checkbox'],['copy_searches','Копировать поиски Авито',true,'checkbox'],['copy_rules','Копировать правила',false,'checkbox']]:[])],async d=>{let r=await api(dup?'builds/'+b.id+'/duplicate':create?'builds':'builds/'+b.id,create||dup?'POST':'PATCH',{...d,budget:d.budget?+d.budget:null});go('Editor',{build:r.id,model:null})})}
-const chip='padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;';
+const chip='padding:var(--space-4) var(--space-12);border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:600;';
 async function builds(){let data=await api('builds');$('section[aria-label="Дублировать сборку"]')?.remove();
-bind($('x-dc'),{builds:data.map(b=>({...b,best:rub(b.total_best),allNew:rub(b.total_new),filled:b.filled_slots+' из 8 слотов',compat:b.compat_issues?b.compat_issues+' замечаний':'Без замечаний',compatStyle:chip+'background:#e2f5ec',save:'экономия '+rub(b.savings),trend:b.change_7d==null?'нет истории':rub(b.change_7d),sub:b.note||'',trendStyle:'color:#5b6470'}))});nav();const h=$('h1');if(h.nextElementSibling?.tagName==='SPAN')txt(h.nextElementSibling,data.length+' сборок. Суммы пересчитываются при обновлении цен.');
+bind($('x-dc'),{builds:data.map(b=>({...b,best:rub(b.total_best),allNew:rub(b.total_new),filled:b.filled_slots+' из 8 слотов',compat:b.compat_issues?b.compat_issues+' замечаний':'Без замечаний',compatStyle:chip+'background:var(--down-soft)',save:'экономия '+rub(b.savings),trend:b.change_7d==null?'нет истории':rub(b.change_7d),sub:b.note||'',trendStyle:'color:var(--muted-foreground)'}))});nav();const h=$('h1');if(h.nextElementSibling?.tagName==='SPAN')txt(h.nextElementSibling,data.length+' сборок. Суммы пересчитываются при обновлении цен.');
 let plus=findText('button','Создать сборку')||$('button[aria-label*="оздать"]')||$('a[aria-label*="оздать"]');if(!plus)plus=btn(h.parentElement,'Создать сборку',()=>buildForm('new'));act(plus,()=>buildForm('new'));
 for(const row of $$('[data-key]')){let b=data.find(x=>x.id===+row.dataset.key);const a=row.matches('a')?row:$('a',row);if(a)a.href=link('Editor',{build:b.id,model:null});act($('button[aria-label^="Дублировать"]',row),()=>buildForm('duplicate',b));act($('button[aria-label^="Ещё"],button[aria-label^="Действия"]',row),()=>fieldDialog('Изменить сборку',[['name','Название',b.name],['note','Заметка',b.note],['delete','Удалить эту сборку',false,'checkbox']],async d=>{if(d.delete){if(!confirm('Удалить «'+b.name+'»?'))return;await api('builds/'+b.id,'DELETE')}else await api('builds/'+b.id,'PATCH',d);location.reload()}))}
 if(!data.length)empty($('main')||h.parentElement,'Создайте первую сборку, затем выберите комплектующие.')}
-const box=on=>'display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:6px;'+(on?'background:#e6ecfd;box-shadow:inset 0 0 0 2px #2448c7':'');
+const box=on=>'display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-12);border-radius:var(--radius-control);'+(on?'background:var(--new-soft);box-shadow:inset 0 0 0 2px var(--new)':'');
 async function editor(){const b=await api('builds/'+bid);const rows=b.slots.map((s,i)=>({id:i+1,slot:names[s.slot],model:s.model?.name||'Выбрать модель',spec:describeModel(s.model),warn:b.compat_issues.filter(x=>x.slots.includes(s.slot)).map(x=>x.text).join(' · '),newLabel:'Новое'+(s.chosen==='new'?', выбрано':''),usedLabel:'Б/у'+(s.chosen==='used'?', выбрано':''),newPrice:rub(s.best_new?.price),usedPrice:rub(s.used?.median),newNote:s.best_new?[s.best_new.shop,s.best_new.origin,date(s.best_new.updated_at)].join(' · '):'Нет предложения',usedNote:s.model?usedNote(s.used):'',newBox:box(s.chosen==='new'),usedBox:box(s.chosen==='used'),searches:s.searches_count?s.searches_count+' поисков':'',badge:s.source,price:rub(b.lines.find(x=>x.slot===s.slot)?.price),other:s.best_new?.origin||''}));
 bind($('x-dc'),{slots:rows});nav();txt($('h1'),b.name);let next=$('h1').nextElementSibling;if(next?.tagName==='SPAN')txt(next,b.filled_slots+' из 8 слотов'+(b.note?' · '+b.note:''));
 const status=$('[role=status]');if(status)status.remove();repl('−2 400 ₽ со вчера: видеокарта в Регарде','Заполнено слотов: '+b.filled_slots+' из 8');
@@ -127,16 +152,16 @@ groups[2].replaceChildren(el('b','Совместимость'),...((b.compat_iss
 repl('160 240 ₽',rub(b.total_best));repl('−20 480 ₽',rub(b.savings));repl('1 предупреждение','Замечаний: '+b.compat_issues.length);
 act($('button[aria-label="Ещё действия"]'),()=>buildForm('edit',b));act(findText('button','Дублировать'),()=>buildForm('duplicate',b));act(findText('button','Скопировать смету'),()=>copy(b.estimate_text));act(findText('button','Открыть итог'),()=>go('SummaryPhone'));btn($('h1').parentElement,'Изменить название и бюджет',()=>buildForm('edit',b))}
 async function picker(){let data=await api('models?slot='+slot+'&limit=500&build_id='+bid),b=await api('builds/'+bid),selection=b.slots.find(x=>x.slot===slot);const q=$('input[type=search]')||$('input');q.value='';txt($('h1'),names[slot]);repl('Игровая 2026',b.name);for(const n of $$('span,p'))if(!n.children.length&&n.textContent.includes('Процессор Ryzen 7'))txt(n,'Сравнение с выбранными компонентами сборки');
-const template=$('template[data-loop=models]'),parent=template.parentElement;let orig=template.cloneNode(true);template.remove();const filters=$$('button[aria-pressed]');const flags=filters.map(f=>f.getAttribute('aria-pressed')==='true');function draw(){parent.querySelectorAll('[data-key],.empty').forEach(e=>e.remove());const ms=data.items.filter(m=>[m.name,m.key_specs,...(m.aliases||[])].join(' ').toLowerCase().includes(q.value.toLowerCase())&&(!flags[0]||(!m.incompatible.length&&!m.warnings?.length))&&(!flags[1]||m.specs.form==='ATX')&&(!flags[2]||/wi.?fi/i.test(m.name+' '+m.key_specs)));let t=orig.cloneNode(true);parent.append(t);bind(t,{models:ms.map(m=>({id:m.id,name:m.name,spec:describeModel(m),newPrice:rub(m.price_from),usedPrice:rub(m.used_median),compat:[...m.incompatible,...(m.warnings||[])].map(x=>x.text).join('; ')||'Нет известных конфликтов',compatStyle:chip+'color:'+(m.incompatible.length?'#b42a20':m.warnings?.length?'#8f5200':'#0b7a52'),btn:selection.model_id===m.id?'Выбрана':m.incompatible.length?'Недоступно':'Выбрать',btnStyle:'padding:9px 14px;border:0;border-radius:6px;background:#1b1f24;color:white',row:'border-top:1px solid #e8ebee'}))});for(let r of $$('[data-key]',parent)){const id=+r.dataset.key;showPhoto($('td a',r)||$('span',r),ms.find(m=>m.id===id));for(const a of $$('a',r))a.href=link('Model',{model:id});const button=$('button',r);if(ms.find(m=>m.id===id)?.incompatible.length){button.disabled=true;button.style.opacity='.5';continue}act(button||r,async()=>{await api('builds/'+bid+'/slots/'+slot,'PUT',{model_id:id,source:'auto'});go('Editor')})}if(!ms.length)empty(parent,'Подходящих моделей не найдено')}
+const template=$('template[data-loop=models]'),parent=template.parentElement;let orig=template.cloneNode(true);template.remove();const filters=$$('button[aria-pressed]');const flags=filters.map(f=>f.getAttribute('aria-pressed')==='true');function draw(){parent.querySelectorAll('[data-key],.empty').forEach(e=>e.remove());const ms=data.items.filter(m=>[m.name,m.key_specs,...(m.aliases||[])].join(' ').toLowerCase().includes(q.value.toLowerCase())&&(!flags[0]||(!m.incompatible.length&&!m.warnings?.length))&&(!flags[1]||m.specs.form==='ATX')&&(!flags[2]||/wi.?fi/i.test(m.name+' '+m.key_specs)));let t=orig.cloneNode(true);parent.append(t);bind(t,{models:ms.map(m=>({id:m.id,name:m.name,spec:describeModel(m),newPrice:rub(m.price_from),usedPrice:rub(m.used_median),compat:[...m.incompatible,...(m.warnings||[])].map(x=>x.text).join('; ')||'Нет известных конфликтов',compatStyle:chip+'color:'+(m.incompatible.length?'var(--up)':m.warnings?.length?'var(--used)':'var(--down)'),btn:selection.model_id===m.id?'Выбрана':m.incompatible.length?'Недоступно':'Выбрать',btnStyle:'padding:var(--space-8) var(--space-16);border:0;border-radius:var(--radius-control);background:var(--primary);color:var(--primary-foreground)',row:'border-top:1px solid var(--muted)'}))});for(let r of $$('[data-key]',parent)){const id=+r.dataset.key;showPhoto($('td a',r)||$('span',r),ms.find(m=>m.id===id));for(const a of $$('a',r))a.href=link('Model',{model:id});const button=$('button',r);if(ms.find(m=>m.id===id)?.incompatible.length){button.disabled=true;button.style.opacity='.5';continue}act(button||r,async()=>{await api('builds/'+bid+'/slots/'+slot,'PUT',{model_id:id,source:'auto'});go('Editor')})}if(!ms.length)empty(parent,'Подходящих моделей не найдено')}
 q.oninput=draw;
 filters.forEach((f,i)=>{
     if(i>0&&slot!=='motherboard')f.hidden=true;
     act(f,()=>{
         flags[i]=!flags[i];
         f.setAttribute('aria-pressed',String(flags[i]));
-        f.style.background=flags[i]?'#1B1F24':'#FFFFFF';
-        f.style.color=flags[i]?'#FFFFFF':'#1B1F24';
-        f.style.borderColor=flags[i]?'#1B1F24':'#D9DEE3';
+        f.style.background=flags[i]?'var(--primary)':'var(--card)';
+        f.style.color=flags[i]?'var(--primary-foreground)':'var(--foreground)';
+        f.style.borderColor=flags[i]?'var(--primary)':'var(--border)';
         draw();
     });
 });
